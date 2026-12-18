@@ -1,0 +1,208 @@
+/**
+ * The conversation engine behind every channel. A text comes in from a phone; the engine reads it against the
+ * screen that phone is showing, answers what it can by itself (the next question of a form, a number that is not
+ * on the list), and otherwise asks the model for the next screen and renders it into texts.
+ */
+import { describeTurn, type Brain, type Turn } from "./brain";
+import { askField, fieldButtons, startForm, stepForm } from "./form";
+import { replyHint, type ChoiceItem, type Interaction } from "./library";
+import { DailyBudget, RateLimiter, senderLimiter, waitWords } from "./limits";
+import { tag } from "./privacy";
+import { systemPrompt } from "./prompt";
+import { readReply } from "./reply";
+import { render, type Rendered } from "./render";
+import { SessionStore, type Session } from "./session";
+import { plainText, splitMessage } from "./sms";
+import { styleFor, type Channel } from "./style";
+
+export interface Inbound {
+  channel: Channel;
+  /** The sender's address on its channel: a phone number, "whatsapp:+1...", a Telegram chat id, a browser id. */
+  from: string;
+  text: string;
+}
+
+export type Source = "screen" | "form" | "local" | "limited" | "busy" | "error";
+
+export interface Outbound {
+  messages: string[];
+  /** Quick replies for channels that can show buttons. */
+  buttons: string[];
+  source: Source;
+  /** The OpenUI Lang behind this reply, when one was written. */
+  lang?: string;
+  valid?: boolean;
+  errors?: string[];
+  note?: string;
+  ms?: number;
+}
+
+export interface EngineOptions {
+  brain: Brain;
+  sessions?: SessionStore;
+  limiter?: RateLimiter;
+  budget?: DailyBudget;
+  log?: (line: string) => void;
+  /** Longest a text may be before it is cut, to keep a pasted essay from reaching the model. */
+  maxInboundChars?: number;
+}
+
+const HELP =
+  "Brick builds little apps in your texts. Reply with a number to pick, YES or NO to answer, or just text what you need. Text MENU to start over.";
+const GARBLED = "Sorry, that screen came out garbled. Text it again, or text MENU to start over.";
+const BUSY = "One moment, still working on your last text.";
+const OUT_OF_BUDGET = "Brick has used up today's thinking. Try again tomorrow, or text MENU to see the home screen.";
+const TROUBLE = "Brick couldn't reach its brain just now. Try again in a minute.";
+
+export class Engine {
+  readonly brain: Brain;
+  readonly sessions: SessionStore;
+  private readonly limiter: RateLimiter;
+  private readonly budget: DailyBudget;
+  private readonly log: (line: string) => void;
+  private readonly maxInbound: number;
+  private readonly system = systemPrompt();
+
+  constructor(opts: EngineOptions) {
+    this.brain = opts.brain;
+    this.sessions = opts.sessions ?? new SessionStore();
+    this.limiter = opts.limiter ?? senderLimiter();
+    this.budget = opts.budget ?? new DailyBudget(Number(process.env.MODEL_CALLS_PER_DAY ?? 1500));
+    this.log = opts.log ?? (() => {});
+    this.maxInbound = opts.maxInboundChars ?? 500;
+  }
+
+  async handle(msg: Inbound): Promise<Outbound> {
+    const t0 = performance.now();
+    const who = tag(msg.from);
+    const verdict = this.limiter.hit(msg.from);
+    if (!verdict.ok) {
+      this.log(`${who} limited`);
+      const text = `That's a lot of texts. Brick will answer again in ${waitWords(verdict.retryMs)}.`;
+      return this.local(msg.channel, verdict.tell ? text : "", "limited");
+    }
+
+    const text = (msg.text ?? "").trim().slice(0, this.maxInbound);
+    if (!text) return this.local(msg.channel, "Brick reads text only. Text MENU to start.", "local");
+
+    const session = this.sessions.get(msg.from);
+    if (session.busy) return this.local(msg.channel, BUSY, "busy");
+
+    const out = await this.respond(session, msg.channel, text);
+    out.ms = Math.round(performance.now() - t0);
+    this.log(`${who} ${out.source}${out.valid === false ? " invalid" : ""} ${out.ms}ms`);
+    return out;
+  }
+
+  private async respond(session: Session, channel: Channel, text: string): Promise<Outbound> {
+    const style = styleFor(channel);
+    const reading = readReply(text, session.form ? undefined : session.screen?.interaction);
+
+    if (reading.kind === "command" && reading.command === "help") return this.local(channel, HELP, "local", this.buttonsFor(session));
+    if (reading.kind === "command" && reading.command === "menu") {
+      const fresh = this.sessions.reset(session.key);
+      return this.ask(fresh, channel, { kind: "start", text });
+    }
+
+    // Halfway through a form: the engine asks the next question itself.
+    if (session.form) {
+      const step = stepForm(session.form, text, style);
+      if (!step.done) return this.local(channel, step.reply, "form", fieldButtons(session.form));
+      const title = session.form.spec.title;
+      session.form = undefined;
+      return this.ask(session, channel, { kind: "form", title, values: step.values });
+    }
+
+    if (!session.screen) return this.ask(session, channel, { kind: "start", text });
+
+    switch (reading.kind) {
+      case "missing": {
+        const nums = session.screen.interaction.choices.map((c) => c.n);
+        const confirm = !!session.screen.interaction.confirm;
+        return this.local(channel, `There's no ${reading.n} on this one. ${replyHint(nums, confirm)}.`, "local", this.buttonsFor(session));
+      }
+      case "pick":
+        return this.follow(session, channel, reading.choice);
+      case "confirm": {
+        const c = session.screen.interaction.confirm!;
+        const does = reading.yes ? c.yes : c.no;
+        if (does.kind === "start-over") return this.ask(this.sessions.reset(session.key), channel, { kind: "start", text });
+        const message = does.kind === "assistant" ? does.message : reading.yes ? "Yes" : "No";
+        return this.ask(session, channel, { kind: "confirm", yes: reading.yes, question: c.question, message });
+      }
+      default:
+        return this.ask(session, channel, { kind: "text", text: reading.kind === "text" ? reading.text : text });
+    }
+  }
+
+  /** What picking a choice does: start over, show a link, or ask the model with the choice's message. */
+  private follow(session: Session, channel: Channel, choice: ChoiceItem): Promise<Outbound> | Outbound {
+    const does = choice.does;
+    if (does.kind === "start-over") return this.ask(this.sessions.reset(session.key), channel, { kind: "start", text: "menu" });
+    if (does.kind === "link") return this.local(channel, `${choice.label}: ${does.url}`, "local", this.buttonsFor(session));
+    return this.ask(session, channel, { kind: "pick", n: choice.n, label: choice.label, message: does.message, context: does.context });
+  }
+
+  /** Asks the brain for the next screen, renders it, and moves the session onto it. */
+  private async ask(session: Session, channel: Channel, turn: Turn): Promise<Outbound> {
+    const prompt = describeTurn(turn, channel);
+    session.busy = true;
+    try {
+      let rendered: Rendered | undefined;
+      let note: string | undefined;
+      let ask = prompt;
+      // A live model gets one more try, told what went wrong; a recording cannot change its answer.
+      for (let attempt = 0; attempt < (this.brain.live ? 2 : 1); attempt++) {
+        if (this.brain.live && !this.budget.take()) return this.local(channel, OUT_OF_BUDGET, "limited");
+        const reply = await this.brain.write({ system: this.system, history: session.history, turn, prompt: ask, channel, memo: session.memo });
+        note = reply.note;
+        rendered = render(reply.text, channel);
+        if (rendered.drawn) break;
+        const why = rendered.errors.join("; ").slice(0, 300) || "nothing to show";
+        ask = `${prompt}\n\nYour last answer could not be drawn (${why}). Answer again with OpenUI Lang only, starting with root = Sms([`;
+      }
+      if (!rendered?.drawn) {
+        return { ...this.local(channel, GARBLED, "error", this.buttonsFor(session)), lang: rendered?.source, valid: false, errors: rendered?.errors };
+      }
+      this.sessions.remember(session, prompt, rendered.source);
+      return this.show(session, channel, rendered, note);
+    } catch (e) {
+      this.log(`${tag(session.key)} model error: ${String(e).slice(0, 160)}`);
+      return this.local(channel, TROUBLE, "error", this.buttonsFor(session));
+    } finally {
+      session.busy = false;
+    }
+  }
+
+  /** Puts a rendered screen on the phone; a form on it starts with its first question. */
+  private show(session: Session, channel: Channel, r: Rendered, note?: string): Outbound {
+    const style = styleFor(channel);
+    session.screen = { source: r.source, interaction: r.interaction };
+    let messages = r.messages;
+    let buttons = this.buttonsFor(session);
+    if (r.interaction.form) {
+      session.form = startForm(r.interaction.form);
+      const question = askField(session.form, style);
+      const joiner = r.text.includes("\n") ? "\n\n" : "\n";
+      const whole = style.finish([r.text, question].filter(Boolean).join(joiner));
+      messages = splitMessage(whole, style.fits);
+      buttons = fieldButtons(session.form);
+    }
+    return { messages, buttons, source: "screen", lang: r.source, valid: r.valid, errors: r.errors, note };
+  }
+
+  private buttonsFor(session: Session): string[] {
+    if (session.form) return fieldButtons(session.form);
+    const i: Interaction | undefined = session.screen?.interaction;
+    if (!i) return [];
+    const buttons = i.choices.map((c) => `${c.n} ${c.label}`);
+    if (i.confirm) buttons.push("YES", "NO");
+    return buttons;
+  }
+
+  private local(channel: Channel, text: string, source: Source, buttons: string[] = []): Outbound {
+    const style = styleFor(channel);
+    const clean = channel === "sms" || channel === "web" ? plainText(text) : text.trim();
+    return { messages: clean ? splitMessage(clean, style.fits) : [], buttons, source };
+  }
+}

@@ -1,0 +1,90 @@
+/**
+ * One conversation per sender, kept in memory: the last few turns for the model, the screen on their phone now,
+ * and a form they are halfway through. Capped in number and forgotten after a quiet spell.
+ */
+import type { Interaction } from "./library";
+import type { FormState } from "./form";
+
+export interface ChatTurn {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface Session {
+  key: string;
+  createdAt: number;
+  seenAt: number;
+  history: ChatTurn[];
+  /** The screen on their phone now, and what it can take as a reply. */
+  screen?: { source: string; interaction: Interaction };
+  form?: FormState;
+  /** Scratch space for whatever writes the screens (the replay keeps its place here). */
+  memo: Record<string, unknown>;
+  /** A model answer is being written: a second text waits for it. */
+  busy: boolean;
+}
+
+export interface SessionOptions {
+  max?: number;
+  ttlMs?: number;
+  /** Turns of history (one turn is a text in and a screen out) kept for the model. */
+  keepTurns?: number;
+  now?: () => number;
+}
+
+export class SessionStore {
+  private readonly sessions = new Map<string, Session>();
+  readonly max: number;
+  readonly ttlMs: number;
+  readonly keepTurns: number;
+  private readonly now: () => number;
+
+  constructor(opts: SessionOptions = {}) {
+    this.max = opts.max ?? 5_000;
+    this.ttlMs = opts.ttlMs ?? 6 * 3_600_000;
+    this.keepTurns = opts.keepTurns ?? 6;
+    this.now = opts.now ?? Date.now;
+  }
+
+  get size(): number {
+    return this.sessions.size;
+  }
+
+  has(key: string): boolean {
+    const s = this.sessions.get(key);
+    return !!s && this.now() - s.seenAt <= this.ttlMs;
+  }
+
+  /** The sender's conversation, or a fresh one when there is none or it has gone quiet too long. */
+  get(key: string): Session {
+    const now = this.now();
+    let s = this.sessions.get(key);
+    if (s && now - s.seenAt > this.ttlMs) s = undefined;
+    if (!s) s = { key, createdAt: now, seenAt: now, history: [], memo: {}, busy: false };
+    // Re-inserting keeps the Map in least-recently-used order.
+    this.sessions.delete(key);
+    s.seenAt = now;
+    this.sessions.set(key, s);
+    this.prune();
+    return s;
+  }
+
+  reset(key: string): Session {
+    this.sessions.delete(key);
+    return this.get(key);
+  }
+
+  remember(s: Session, user: string, assistant: string): void {
+    s.history.push({ role: "user", content: user }, { role: "assistant", content: assistant });
+    const keep = this.keepTurns * 2;
+    if (s.history.length > keep) s.history.splice(0, s.history.length - keep);
+  }
+
+  private prune(): void {
+    while (this.sessions.size > this.max) {
+      const oldest = this.sessions.keys().next().value;
+      if (oldest === undefined) break;
+      this.sessions.delete(oldest);
+    }
+  }
+}
