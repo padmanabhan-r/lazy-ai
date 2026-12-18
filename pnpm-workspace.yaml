@@ -1,0 +1,7 @@
+# Brick is its own project: this file keeps pnpm from treating it as part of any folder above it.
+packages:
+  - "."
+onlyBuiltDependencies:
+  - esbuild
+ignoredBuiltDependencies:
+  - "@openuidev/lang-core"
