@@ -1,0 +1,62 @@
+/**
+ * The phone in the browser: the same engine over HTTP, so anyone can try Brick without a phone. Each browser
+ * tab is one sender. The sample needs no key; live mode uses the model when the server has one.
+ */
+import type { FastifyInstance } from "fastify";
+import type { Engine } from "../engine";
+import { RateLimiter } from "../limits";
+import { segmentInfo } from "../sms";
+
+export interface WebOptions {
+  sample: Engine;
+  live?: Engine;
+  /** What the page shows about reaching Brick from a real phone. */
+  reach: Reach;
+  /** Live answers per browser address an hour, on top of the per-sender limits. */
+  livePerHour?: number;
+}
+
+export interface Reach {
+  sms?: string;
+  whatsapp?: { number: string; join: string };
+  telegram?: string;
+}
+
+export function reachFromEnv(env: NodeJS.ProcessEnv = process.env): Reach {
+  return {
+    sms: env.PUBLIC_SMS_NUMBER || undefined,
+    whatsapp: env.PUBLIC_WHATSAPP_NUMBER && env.PUBLIC_WHATSAPP_JOIN ? { number: env.PUBLIC_WHATSAPP_NUMBER, join: env.PUBLIC_WHATSAPP_JOIN } : undefined,
+    telegram: env.PUBLIC_TELEGRAM_BOT?.replace(/^@/, "") || undefined,
+  };
+}
+
+const ID = /^[A-Za-z0-9_-]{8,64}$/;
+
+export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
+  const perAddress = new RateLimiter([{ ms: 3_600_000, max: opts.livePerHour ?? 40 }]);
+
+  app.get("/api/info", async () => ({
+    live: !!opts.live,
+    model: opts.live ? (opts.live.brain as { model?: string }).model : undefined,
+    reach: opts.reach,
+    script: (opts.sample.brain as { tape?: { script: string[] } }).tape?.script ?? [],
+  }));
+
+  app.post("/api/phone", async (req, reply) => {
+    const body = (req.body ?? {}) as { id?: unknown; text?: unknown; mode?: unknown };
+    const id = typeof body.id === "string" && ID.test(body.id) ? body.id : null;
+    if (!id || typeof body.text !== "string") return reply.code(400).send({ error: "Send { id, text, mode }" });
+    const wantLive = body.mode === "live";
+    if (wantLive && !opts.live) return reply.code(409).send({ error: "This server has no model key. Try the sample." });
+    if (wantLive) {
+      const v = perAddress.hit(req.ip);
+      if (!v.ok) return reply.code(429).send({ error: "That's a lot of live texts from here. Try the sample, or come back in an hour." });
+    }
+    const engine = wantLive ? opts.live! : opts.sample;
+    const out = await engine.handle({ channel: "web", from: `web:${wantLive ? "live" : "sample"}:${id}`, text: body.text });
+    return {
+      ...out,
+      segments: out.messages.map((m) => segmentInfo(m)),
+    };
+  });
+}
