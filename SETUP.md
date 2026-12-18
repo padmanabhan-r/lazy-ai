@@ -10,9 +10,8 @@ From a fresh clone to Brick answering texts. The first part needs no accounts at
 
 ## 2. Run it with no keys
 
-From the folder that holds this file:
-
 ```bash
+git clone https://github.com/padmanabhan-r/brick.git && cd brick
 pnpm install
 pnpm start
 ```

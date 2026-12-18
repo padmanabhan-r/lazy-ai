@@ -9,7 +9,8 @@ import { SAMPLE_TAPE } from "../src/tape";
 describe("the README", () => {
   it("shows OpenUI Lang beside the exact text it renders to", () => {
     const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
-    const table = readme.slice(readme.indexOf("<table>"), readme.indexOf("</table>"));
+    const start = readme.indexOf("<table>");
+    const table = readme.slice(start, readme.indexOf("</table>", start));
     const [lang, text] = [...table.matchAll(/```\n([\s\S]*?)```/g)].map((m) => m[1]!.trim());
     const r = render(lang!, "sms");
     expect(r.errors).toEqual([]);
