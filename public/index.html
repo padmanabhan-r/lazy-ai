@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brick: apps for any phone, by text</title>
+  <meta name="description" content="Text Brick from any phone, even one with no internet. The AI answers with an interface made of text: numbered choices, short forms, cards. Reply 2 to press button 2." />
+  <meta name="theme-color" content="#16110e" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="stage">
+    <section class="story">
+      <p class="kicker">Brick</p>
+      <h1>Apps for any phone.<br />Even the one in the drawer.</h1>
+      <p class="lede">
+        Text Brick from any phone. It answers with a little app made of text: numbered choices, short forms, cards
+        that fit a text message. Reply <strong>2</strong> to press button 2.
+      </p>
+      <p class="lede quiet">
+        Behind each text, the AI writes the screen in OpenUI Lang. Brick renders it for a phone that has no screen to
+        speak of.
+      </p>
+      <div class="controls">
+        <button id="watch" class="primary" type="button">Watch the sample</button>
+        <button id="restart" type="button">Start over</button>
+      </div>
+      <div class="mode" role="radiogroup" aria-label="Who answers">
+        <label><input type="radio" name="mode" value="sample" checked /> Sample conversation <span>no key needed</span></label>
+        <label id="live-option"><input type="radio" name="mode" value="live" /> Live model <span id="live-note">needs a key on the server</span></label>
+      </div>
+      <div id="reach" class="reach" hidden></div>
+    </section>
+
+    <section class="device-wrap" aria-label="A phone texting Brick">
+      <div class="device">
+        <div class="speaker" aria-hidden="true"></div>
+        <div class="screen">
+          <header class="thread-head">
+            <span class="avatar" aria-hidden="true">B</span>
+            <div>
+              <strong>Brick</strong>
+              <span id="thread-sub">Text message</span>
+            </div>
+          </header>
+          <ol id="thread" class="thread" aria-live="polite"></ol>
+          <div id="chips" class="chips" aria-label="Quick replies"></div>
+          <form id="compose" class="compose" autocomplete="off">
+            <input id="input" name="text" maxlength="300" placeholder="Text message" aria-label="Your text" />
+            <button type="submit" aria-label="Send">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="hood" aria-label="What the model wrote">
+      <div class="hood-head">
+        <h2>What the AI wrote</h2>
+        <span id="hood-status" class="status">OpenUI Lang</span>
+      </div>
+      <pre id="lang" class="lang"><code>Send a text to see the OpenUI Lang behind the reply.</code></pre>
+      <div class="hood-head">
+        <h2>What the phone got</h2>
+        <span id="cost" class="status"></span>
+      </div>
+      <p id="why" class="why">Each reply is cut into texts that fit the line. Forms are asked one question per text, with no AI call until the last answer is in.</p>
+    </section>
+  </main>
+  <script src="/phone.js" type="module"></script>
+</body>
+</html>
