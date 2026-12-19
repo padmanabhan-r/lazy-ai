@@ -80,6 +80,15 @@ describe("Engine", () => {
     expect(brain.asked[2]!.history).toEqual([]);
   });
 
+  it("keeps the person's language when they start over, so the home screen is in it too", async () => {
+    const { e, brain } = engine([HOME, HOME, HOME]);
+    const web = (text: string) => ({ channel: "web" as const, from: "web:live:tab", text, locale: "hi" });
+    await e.handle(web("menu"));
+    await e.handle({ channel: "web" as const, from: "web:live:tab", text: "menu" });
+    await e.handle({ channel: "web" as const, from: "web:live:tab", text: "3" });
+    for (const req of brain.asked) expect(req.prompt).toContain("Write everything in Hindi");
+  });
+
   it("passes free text through to the model", async () => {
     const { e, brain } = engine([HOME, HOME]);
     await e.handle(sms("hi"));

@@ -105,9 +105,13 @@ export class SessionStore {
     return s;
   }
 
+  /** Forgets the conversation, but not the language the person chose. */
   reset(key: string): Session {
+    const locale = this.sessions.get(key)?.locale;
     this.sessions.delete(key);
-    return this.get(key);
+    const fresh = this.get(key);
+    if (locale) fresh.locale = locale;
+    return fresh;
   }
 
   remember(s: Session, user: string, assistant: string): void {
