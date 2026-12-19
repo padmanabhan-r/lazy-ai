@@ -6,7 +6,7 @@
 import OpenAI from "openai";
 import type { ChatTurn } from "./session";
 import type { Channel } from "./style";
-import type { ToolBox } from "./tools";
+import { zoneCity, type ToolBox } from "./tools";
 
 /** What the person just did, read against the screen on their phone. */
 export type Turn =
@@ -25,6 +25,8 @@ export interface BrainRequest {
   channel: Channel;
   /** The session's scratch space. */
   memo: Record<string, unknown>;
+  /** The person's phone time zone, for the date and for what is local to them. */
+  timeZone?: string;
   signal?: AbortSignal;
 }
 
@@ -51,10 +53,12 @@ const CHANNEL_WORDS: Record<Channel, string> = {
 };
 
 /** The turn as the model reads it. */
-export function describeTurn(turn: Turn, channel: Channel, locale?: string): string {
-  const said = turnWords(turn, `(via ${CHANNEL_WORDS[channel]})`);
+export function describeTurn(turn: Turn, channel: Channel, locale?: string, timeZone?: string): string {
+  const lines = [turnWords(turn, `(via ${CHANNEL_WORDS[channel]})`)];
   const lang = languageName(locale);
-  return lang ? `${said}\nThe person reads ${lang}. Write everything in ${lang}, button labels and Field hints included.` : said;
+  if (lang) lines.push(`The person reads ${lang}. Write everything in ${lang}, button labels and Field hints included.`);
+  if (timeZone) lines.push(`They are in the ${zoneCity(timeZone)} time zone (${timeZone}): suggest places, money and times for there.`);
+  return lines.join("\n");
 }
 
 /** "hi" is Hindi, "kn-IN" is Kannada; undefined for English or anything unreadable. */
@@ -180,7 +184,7 @@ export class NebiusBrain implements Brain {
       }
       messages.push({ role: "assistant", content: message?.content ?? null, tool_calls: calls });
       for (const call of calls) {
-        const got = await this.tools.run(call.function.name, readArgs(call.function.arguments), req.signal);
+        const got = await this.tools.run(call.function.name, readArgs(call.function.arguments), req.signal, { timeZone: req.timeZone });
         if (!lookups.includes(got.label)) lookups.push(got.label);
         messages.push({ role: "tool", tool_call_id: call.id, content: got.text });
       }

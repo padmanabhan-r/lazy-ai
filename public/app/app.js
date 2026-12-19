@@ -105,7 +105,7 @@ async function send(text, opts = {}) {
   // A photo is read before the answer is written, so it gets longer.
   const timer = setTimeout(() => control.abort(), opts.image ? 45_000 : 25_000);
   try {
-    const body = { id: state.id, text, mode: state.mode, locale: state.lang || "en" };
+    const body = { id: state.id, text, mode: state.mode, locale: state.lang || "en", tz: Intl.DateTimeFormat().resolvedOptions().timeZone };
     if (opts.image) body.image = opts.image;
     if (opts.retry) body.retry = true;
     const res = await fetch("/api/phone", {

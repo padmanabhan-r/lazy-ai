@@ -25,6 +25,8 @@ export interface Session {
   memo: Record<string, unknown>;
   /** The language the person reads, when their channel said. */
   locale?: string;
+  /** Their phone's time zone, kept like the language. */
+  timeZone?: string;
   /** A model answer is being written: a second text waits for it. */
   busy: boolean;
 }
@@ -105,12 +107,13 @@ export class SessionStore {
     return s;
   }
 
-  /** Forgets the conversation, but not the language the person chose. */
+  /** Forgets the conversation, but not the language the person chose or where they are. */
   reset(key: string): Session {
-    const locale = this.sessions.get(key)?.locale;
+    const { locale, timeZone } = this.sessions.get(key) ?? {};
     this.sessions.delete(key);
     const fresh = this.get(key);
     if (locale) fresh.locale = locale;
+    if (timeZone) fresh.timeZone = timeZone;
     return fresh;
   }
 

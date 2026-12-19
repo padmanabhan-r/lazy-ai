@@ -2,6 +2,7 @@
  * The phone in the browser: the same engine over HTTP, so anyone can try Lazy AI in a browser. Each browser
  * tab is one sender. The sample needs no key; live mode uses the model when the server has one.
  */
+import { realTimeZone } from "../tools";
 import type { FastifyInstance } from "fastify";
 import type { Engine } from "../engine";
 import { RateLimiter } from "../limits";
@@ -47,7 +48,7 @@ export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
 
   // A photo arrives as a data URL, shrunk on the phone first; 3 MB leaves room for a large one.
   app.post("/api/phone", { bodyLimit: 3_000_000 }, async (req, reply) => {
-    const body = (req.body ?? {}) as { id?: unknown; text?: unknown; mode?: unknown; locale?: unknown; image?: unknown; retry?: unknown };
+    const body = (req.body ?? {}) as { id?: unknown; text?: unknown; mode?: unknown; locale?: unknown; tz?: unknown; image?: unknown; retry?: unknown };
     if (body.image !== undefined && (typeof body.image !== "string" || !PHOTO.test(body.image.slice(0, 40)))) {
       return reply.code(400).send({ error: "A photo must be a JPEG, PNG or WebP image." });
     }
@@ -63,7 +64,8 @@ export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
       return reply.code(429).send({ error: "That's a lot of live texts from here. Try the sample, or come back in an hour." });
     }
     const engine = wantLive ? opts.live! : opts.sample;
-    const out = await engine.handle({ channel: "web", from: `web:${wantLive ? "live" : "sample"}:${id}`, text: body.text, locale, image, retry });
+    const timeZone = realTimeZone(body.tz);
+    const out = await engine.handle({ channel: "web", from: `web:${wantLive ? "live" : "sample"}:${id}`, text: body.text, locale, timeZone, image, retry });
     if (wantLive && (out.source === "screen" || out.source === "error")) perAddress.hit(req.ip);
     return {
       ...out,

@@ -233,6 +233,18 @@ describe("the web phone", () => {
     await app.inject({ method: "POST", url: "/api/phone", payload: { id: "browser-tab-1", text: "hi", mode: "live", locale: "kn" } });
     expect(seen[0]).toMatchObject({ locale: "kn" });
   });
+
+  it("passes the phone's time zone to the engine, and drops one that is not real", async () => {
+    const live = new Engine({ brain: new FakeBrain([HOME, HOME]), limiter: open() });
+    const seen: unknown[] = [];
+    const handle = live.handle.bind(live);
+    live.handle = async (m) => (seen.push(m), handle(m));
+    const app = await buildApp({ phones: live, sample: sampleEngine(), live, page: false });
+    await app.inject({ method: "POST", url: "/api/phone", payload: { id: "browser-tab-2", text: "hi", mode: "live", tz: "America/New_York" } });
+    await app.inject({ method: "POST", url: "/api/phone", payload: { id: "browser-tab-3", text: "hi", mode: "live", tz: "Mars/Olympus" } });
+    expect(seen[0]).toMatchObject({ timeZone: "America/New_York" });
+    expect((seen[1] as { timeZone?: string }).timeZone).toBeUndefined();
+  });
 });
 
 describe("Telegram's language", () => {

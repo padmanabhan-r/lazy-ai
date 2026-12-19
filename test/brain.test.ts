@@ -65,6 +65,11 @@ describe("the person's language", () => {
     expect(describeTurn({ kind: "start", text: "hi" }, "telegram", "hi")).toMatch(/The person reads Hindi\. Write everything in Hindi/);
     expect(describeTurn({ kind: "start", text: "hi" }, "telegram")).not.toMatch(/The person reads/);
   });
+
+  it("tells the model where the person is by their phone's time zone", () => {
+    expect(describeTurn({ kind: "start", text: "hi" }, "web", "en", "America/New_York")).toMatch(/They are in the New York time zone \(America\/New_York\)/);
+    expect(describeTurn({ kind: "start", text: "hi" }, "web", "en")).not.toMatch(/time zone/);
+  });
 });
 
 describe("NebiusBrain with tools", () => {
@@ -118,6 +123,17 @@ describe("NebiusBrain with tools", () => {
     ]);
     await new NebiusBrain({ client, tools }).write(req);
     expect(ran).toEqual([{ name: "weather", args: {} }]);
+  });
+
+  it("gives each tool the person's time zone", async () => {
+    const seen: unknown[] = [];
+    const spy = { ...tools, run: async (name: string, args: Record<string, unknown>, _s?: AbortSignal, ctx?: unknown) => (seen.push(ctx), tools.run(name, args)) };
+    const { client } = scripted([
+      { content: null, tool_calls: [{ id: "c1", type: "function", function: { name: "today", arguments: "{}" } }] },
+      { content: "root = Sms([])" },
+    ]);
+    await new NebiusBrain({ client, tools: spy }).write({ ...req, timeZone: "Europe/London" });
+    expect(seen).toEqual([{ timeZone: "Europe/London" }]);
   });
 });
 

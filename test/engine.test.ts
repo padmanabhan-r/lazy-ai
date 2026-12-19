@@ -89,6 +89,16 @@ describe("Engine", () => {
     for (const req of brain.asked) expect(req.prompt).toContain("Write everything in Hindi");
   });
 
+  it("keeps the person's time zone for the model, even after they start over", async () => {
+    const { e, brain } = engine([HOME, HOME]);
+    await e.handle({ channel: "web" as const, from: "web:live:tz", text: "menu", timeZone: "Europe/London" });
+    await e.handle({ channel: "web" as const, from: "web:live:tz", text: "menu" });
+    for (const req of brain.asked) {
+      expect(req.timeZone).toBe("Europe/London");
+      expect(req.prompt).toContain("London time zone");
+    }
+  });
+
   it("drops a form hint written in another script when the person reads English", async () => {
     const form = `root = Sms([t, f])
 t = Title("A complaint")

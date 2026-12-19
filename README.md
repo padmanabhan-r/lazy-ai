@@ -15,7 +15,7 @@
 ![Renders](https://img.shields.io/badge/renders-OpenUI_Lang-f7f7f7?style=flat-square&labelColor=0b0b0b)
 ![Installs](https://img.shields.io/badge/installs_as-a_PWA-d6d6d0?style=flat-square&labelColor=0b0b0b)
 ![Languages](https://img.shields.io/badge/languages-7_Indian-d6d6d0?style=flat-square&labelColor=0b0b0b)
-![Tests](https://img.shields.io/badge/tests-181_passing-3fb950?style=flat-square&labelColor=0b0b0b)
+![Tests](https://img.shields.io/badge/tests-186_passing-3fb950?style=flat-square&labelColor=0b0b0b)
 [![Live](https://img.shields.io/badge/live-railway.app-474744?style=flat-square&labelColor=0b0b0b)](https://lazy-ai-production-e4afb6f0.up.railway.app/)
 [![License](https://img.shields.io/badge/license-MIT-474744?style=flat-square&labelColor=0b0b0b)](LICENSE)
 
@@ -76,7 +76,7 @@ sample with no keys at all. [Set up and run](SETUP.md) has the rest.
    `Text`, `Facts`, a `Card`, and `Choices` for what comes next. Lazy AI parses it with OpenUI's `createParser`,
    evaluates it with `evaluateRoot`, and draws it as an app screen.
 3. **It looks things up before it answers.** When the question needs a live fact, the model calls a tool first:
-   today's date, the weather from Open-Meteo, or a web search through Tavily. The screen says what it looked up.
+   today's date where you are, the weather from Open-Meteo, or a web search through Tavily. The screen says what it looked up.
    It is told never to state a price, a time, the news or the weather it did not look up.
 4. **Show it, say it, or tap it.** A photo of a bill or a form is read by Gemma 3 27B, then explained on a screen.
    The microphone turns speech into a reply. Read aloud speaks the screen in your language.
@@ -154,7 +154,7 @@ Nothing here is scripted.
 | Try again | A fresh screen in place, 2.8 s |
 | 30 live screens in an earlier run | 30 of 30 parsed and drew with no errors. Median 1.7 s, slowest one in ten 2.7 s |
 | Cost per screen | About $0.001 for a plain screen (3.1k to 3.4k tokens in, 110 to 250 out). About $0.003 when it looks something up first |
-| `pnpm test` | 181 tests, no network |
+| `pnpm test` | 186 tests, no network |
 | `pnpm typecheck` | Clean |
 
 ## The tech, part by part
@@ -176,7 +176,7 @@ Nothing here is scripted.
 | Sample | OpenUI Lang screens recorded from the live model | Plays with no key, through the real renderer. `tapes/sample.json`, `src/tape.ts`, `src/replay.ts` |
 | Server | Node 22, TypeScript 7, Fastify 5, Zod 4 | One process for the pages and the API. `src/server.ts`, `src/app.ts`, `src/channels/web.ts` |
 | Hosting | Railway, from the `Dockerfile` on `node:22-slim` | The live app and landing page |
-| Tests | Vitest 5 | 181 tests over the renderer, the tools, photos, forms, the engine, the sample, the API and this README. `test/` |
+| Tests | Vitest 5 | 186 tests over the renderer, the tools, photos, forms, the engine, the sample, the API and this README. `test/` |
 
 Without a Nebius key, Lazy AI plays the recorded sample. Without a Tavily key, it still knows the date and the
 weather, and says when it can't look something up. Photos can be turned off with `PHOTOS=0`.
@@ -211,7 +211,7 @@ With no keys, the app plays the sample. Add keys to a `.env` file for the live m
 ## Status and limits
 
 Working end to end, live: the app, the landing page, lookups, photos, the microphone, read aloud, try again, copy
-and share, in seven languages, with 181 tests.
+and share, in seven languages, with 186 tests.
 
 - Conversations live in memory, so a restart forgets them. One server is the design.
 - The microphone uses the browser's own speech recognition, so it works in Chrome and Safari but not every browser.
@@ -249,7 +249,7 @@ and share, in seven languages, with 181 tests.
 | `devlog.md` | The build log |
 
 ```bash
-pnpm test               # 181 tests, no network
+pnpm test               # 186 tests, no network
 pnpm typecheck
 pnpm record             # record a new sample from the live model
 ```

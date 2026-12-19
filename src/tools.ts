@@ -18,9 +18,31 @@ export interface ToolResult {
   text: string;
 }
 
+/** What a tool may know about the person asking. */
+export interface ToolContext {
+  /** Their phone's time zone (IANA, "Europe/London"). */
+  timeZone?: string;
+}
+
 export interface ToolBox {
   definitions(): ToolDefinition[];
-  run(name: string, args: Record<string, unknown>, signal?: AbortSignal): Promise<ToolResult>;
+  run(name: string, args: Record<string, unknown>, signal?: AbortSignal, ctx?: ToolContext): Promise<ToolResult>;
+}
+
+/** The zone if the runtime knows it, else undefined. */
+export function realTimeZone(zone: unknown): string | undefined {
+  if (typeof zone !== "string" || zone.length > 64 || !/^[A-Za-z_]+(\/[A-Za-z0-9_+-]+){0,2}$/.test(zone)) return undefined;
+  try {
+    new Intl.DateTimeFormat("en-GB", { timeZone: zone });
+    return zone;
+  } catch {
+    return undefined;
+  }
+}
+
+/** "America/New_York" is "New York"; a zone without a city is said as itself. */
+export function zoneCity(zone: string): string {
+  return zone.includes("/") ? zone.split("/").at(-1)!.replace(/_/g, " ") : zone;
 }
 
 export interface ToolOptions {
@@ -32,7 +54,7 @@ export interface ToolOptions {
 
 interface Tool {
   definition: ToolDefinition;
-  run(args: Record<string, unknown>, signal?: AbortSignal): Promise<ToolResult>;
+  run(args: Record<string, unknown>, signal?: AbortSignal, ctx?: ToolContext): Promise<ToolResult>;
   /** What the model is told when the tool fails. */
   failed: string;
 }
@@ -69,13 +91,15 @@ export function defaultTools(opts: ToolOptions = {}): ToolBox {
 
   const tools: Tool[] = [
     {
-      definition: define("today", "The date, weekday and time now in India. Use it for anything about today, tomorrow, ages, deadlines or how long until something."),
+      definition: define("today", "The date, weekday and time now where the person is. Use it for anything about today, tomorrow, ages, deadlines or how long until something."),
       failed: "The date lookup failed.",
-      run: async () => {
+      run: async (_args, _signal, ctx) => {
+        // The phone's own time zone; India's when the channel cannot say (a text message, an old app).
+        const zone = realTimeZone(ctx?.timeZone);
         const d = new Date(now());
-        const date = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
-        const time = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit", hour12: true }).format(d);
-        return { label: "Today's date", text: `${date}, ${time} (India time)` };
+        const date = new Intl.DateTimeFormat("en-GB", { timeZone: zone ?? "Asia/Kolkata", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
+        const time = new Intl.DateTimeFormat("en-GB", { timeZone: zone ?? "Asia/Kolkata", hour: "numeric", minute: "2-digit", hour12: true }).format(d);
+        return { label: "Today's date", text: `${date}, ${time} (${zone ? zoneCity(zone) : "India"} time)` };
       },
     },
     {
@@ -140,11 +164,11 @@ export function defaultTools(opts: ToolOptions = {}): ToolBox {
 
   return {
     definitions: () => tools.map((t) => t.definition),
-    async run(name, args, signal) {
+    async run(name, args, signal, ctx) {
       const tool = tools.find((t) => t.definition.function.name === name);
       if (!tool) return { label: name, text: `There is no tool called ${name}.` };
       try {
-        return await tool.run(args ?? {}, signal);
+        return await tool.run(args ?? {}, signal, ctx);
       } catch {
         return { label: name, text: tool.failed };
       }

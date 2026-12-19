@@ -24,6 +24,8 @@ export interface Inbound {
   text: string;
   /** The language the person reads, as BCP 47 ("hi", "kn", "en-IN"), when the channel knows it. */
   locale?: string;
+  /** Their phone's time zone (IANA, "Europe/London"), when the channel knows it. */
+  timeZone?: string;
   /** A photo the person showed, as a data URL. */
   image?: string;
   /** Write the last answer again, from the same place. */
@@ -128,6 +130,7 @@ export class Engine {
 
     const session = this.sessions.get(msg.from);
     if (msg.locale) session.locale = msg.locale;
+    if (msg.timeZone) session.timeZone = msg.timeZone;
     if (session.busy) return this.local(msg.channel, BUSY, "busy");
 
     const out = msg.retry
@@ -220,7 +223,7 @@ export class Engine {
 
   /** Asks the brain for the next screen, renders it, and moves the session onto it. */
   private async ask(session: Session, channel: Channel, turn: Turn): Promise<Outbound> {
-    const prompt = describeTurn(turn, channel, session.locale);
+    const prompt = describeTurn(turn, channel, session.locale, session.timeZone);
     session.last = { turn, history: structuredClone(session.history), screen: session.screen, form: session.form };
     session.busy = true;
     try {
@@ -231,7 +234,7 @@ export class Engine {
       // A live model gets one more try, told what went wrong; a recording cannot change its answer.
       for (let attempt = 0; attempt < (this.brain.live ? 2 : 1); attempt++) {
         if (this.brain.live && !this.budget.take()) return this.local(channel, OUT_OF_BUDGET, "limited");
-        const reply = await this.brain.write({ system: this.system, history: session.history, turn, prompt: ask, channel, memo: session.memo });
+        const reply = await this.brain.write({ system: this.system, history: session.history, turn, prompt: ask, channel, memo: session.memo, timeZone: session.timeZone });
         note = reply.note;
         lookups = reply.lookups;
         rendered = render(reply.text, channel);

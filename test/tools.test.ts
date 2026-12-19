@@ -75,6 +75,13 @@ describe("the tools the model can use", () => {
     expect(got.text).toBe("Saturday, 19 December 2026, 11:30 am (India time)");
   });
 
+  it("tells the model the date and time where the person is, when their phone says", async () => {
+    const tools = defaultTools({ fetch: fakeFetch({}).fetch, now: () => Date.UTC(2026, 11, 19, 6, 0) });
+    expect((await tools.run("today", {}, undefined, { timeZone: "Europe/London" })).text).toBe("Saturday, 19 December 2026, 6:00 am (London time)");
+    expect((await tools.run("today", {}, undefined, { timeZone: "America/New_York" })).text).toBe("Saturday, 19 December 2026, 1:00 am (New York time)");
+    expect((await tools.run("today", {}, undefined, { timeZone: "Not/AZone" })).text).toBe("Saturday, 19 December 2026, 11:30 am (India time)");
+  });
+
   it("turns a failure or an unknown tool into words the model can act on", async () => {
     const tools = defaultTools({ fetch: async () => { throw new Error("offline"); } });
     expect((await tools.run("weather", { place: "Pune" })).text).toBe("The weather lookup failed. Answer without it and say so.");
