@@ -10,6 +10,7 @@ import { createParser, evaluateRoot, isElementNode, type ElementNode, type Parse
 import { library, ROOT, type Block, type ChoiceItem, type DrawContext, type Draw, type Interaction } from "./library";
 import { styleFor, type Channel, type Style } from "./style";
 import { splitMessage } from "./sms";
+import { toScreen, type ScreenBlock } from "./screen";
 
 const schema = library.toJSONSchema() as { functions?: Record<string, object>; actions?: Record<string, object> };
 const parser = createParser(schema as Parameters<typeof createParser>[0], ROOT);
@@ -31,6 +32,8 @@ export interface Rendered {
   errors: string[];
   /** The OpenUI Lang that was drawn, cleaned of anything wrapped around it. */
   source: string;
+  /** The same tree as app screen blocks; absent when nothing could be drawn. */
+  screen?: ScreenBlock[];
 }
 
 /**
@@ -157,5 +160,6 @@ export function render(raw: string, channel: Channel): Rendered {
     drawn,
     errors,
     source,
+    screen: drawn ? toScreen(root) : undefined,
   };
 }

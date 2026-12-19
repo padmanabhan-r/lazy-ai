@@ -173,6 +173,8 @@ describe("the web phone", () => {
     expect(info.script.length).toBeGreaterThan(5);
     const res = await app.inject({ method: "POST", url: "/api/phone", payload: { id: "browser-tab-1", text: "hi", mode: "live" } });
     expect(res.json().buttons).toEqual(["1 Split a bill", "2 Quiz", "3 Home"]);
+    expect(res.json().screen).toEqual([{ kind: "title", text: "Brick" }]);
+    expect(res.json().choices.map((c: { label: string }) => c.label)).toEqual(["Split a bill", "Quiz", "Home"]);
   });
 
   it("serves the phone page", async () => {

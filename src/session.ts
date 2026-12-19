@@ -4,6 +4,7 @@
  */
 import type { Interaction } from "./library";
 import type { FormState } from "./form";
+import type { ScreenBlock } from "./screen";
 
 export interface ChatTurn {
   role: "user" | "assistant";
@@ -16,7 +17,7 @@ export interface Session {
   seenAt: number;
   history: ChatTurn[];
   /** The screen on their phone now, and what it can take as a reply. */
-  screen?: { source: string; interaction: Interaction };
+  screen?: { source: string; interaction: Interaction; blocks?: ScreenBlock[] };
   form?: FormState;
   /** Scratch space for whatever writes the screens (the replay keeps its place here). */
   memo: Record<string, unknown>;

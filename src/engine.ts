@@ -5,13 +5,14 @@
  */
 import { num } from "./env";
 import { describeTurn, type Brain, type Turn } from "./brain";
-import { askField, fieldButtons, startForm, stepForm } from "./form";
+import { askField, currentField, fieldButtons, startForm, stepForm, type FormState } from "./form";
 import { replyHint, type ChoiceItem, type Interaction } from "./library";
 import { DailyBudget, RateLimiter, senderLimiter, waitWords } from "./limits";
 import { tag } from "./privacy";
 import { systemPrompt } from "./prompt";
 import { readCommand, readReply } from "./reply";
 import { render, type Rendered } from "./render";
+import type { ScreenAsk, ScreenBlock } from "./screen";
 import { SessionStore, type Session } from "./session";
 import { plainText, splitMessage } from "./sms";
 import { styleFor, type Channel } from "./style";
@@ -38,6 +39,12 @@ export interface Outbound {
   errors?: string[];
   note?: string;
   ms?: number;
+  /** The screen as app blocks, for the app; the texts above are for text channels. */
+  screen?: ScreenBlock[];
+  /** What can be tapped: numbered choices, a yes or no, or the current question of a form. */
+  choices?: { n: number; label: string }[];
+  confirm?: { question: string };
+  ask?: ScreenAsk;
 }
 
 export interface EngineOptions {
@@ -123,7 +130,7 @@ export class Engine {
     // Halfway through a form: the engine asks the next question itself.
     if (session.form) {
       const step = stepForm(session.form, text, style);
-      if (!step.done) return this.local(channel, step.reply, "form", fieldButtons(session.form));
+      if (!step.done) return { ...this.local(channel, step.reply, "form", fieldButtons(session.form)), screen: session.screen?.blocks, ask: askOf(session.form), choices: [] };
       const title = session.form.spec.title;
       session.form = undefined;
       return this.ask(session, channel, { kind: "form", title, values: step.values });
@@ -193,7 +200,7 @@ export class Engine {
   /** Puts a rendered screen on the phone; a form on it starts with its first question. */
   private show(session: Session, channel: Channel, r: Rendered, note?: string): Outbound {
     const style = styleFor(channel);
-    session.screen = { source: r.source, interaction: r.interaction };
+    session.screen = { source: r.source, interaction: r.interaction, blocks: r.screen };
     let messages = r.messages;
     let buttons = this.buttonsFor(session);
     if (r.interaction.form) {
@@ -204,7 +211,13 @@ export class Engine {
       messages = splitMessage(whole, style.fits);
       buttons = fieldButtons(session.form);
     }
-    return { messages, buttons, source: "screen", lang: r.source, valid: r.valid, errors: r.errors, note };
+    const tap = session.form
+      ? { ask: askOf(session.form), choices: [] }
+      : {
+          choices: r.interaction.choices.map((c) => ({ n: c.n, label: c.label })),
+          confirm: r.interaction.confirm ? { question: r.interaction.confirm.question } : undefined,
+        };
+    return { messages, buttons, source: "screen", lang: r.source, valid: r.valid, errors: r.errors, note, screen: r.screen, ...tap };
   }
 
   private buttonsFor(session: Session): string[] {
@@ -221,4 +234,20 @@ export class Engine {
     const clean = channel === "sms" || channel === "web" ? plainText(text) : text.trim();
     return { messages: clean ? splitMessage(clean, style.fits) : [], buttons, source };
   }
+}
+
+/** The form's current question, as the app asks it. */
+function askOf(form: FormState): ScreenAsk | undefined {
+  const field = currentField(form);
+  if (!field) return undefined;
+  return {
+    question: field.question,
+    kind: field.kind,
+    ...(field.options?.length ? { options: field.options } : {}),
+    ...(field.hint ? { hint: field.hint } : {}),
+    step: form.index + 1,
+    total: form.spec.fields.length,
+    optional: !!field.optional,
+    canGoBack: form.index > 0,
+  };
 }
