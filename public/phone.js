@@ -25,6 +25,10 @@ function highlight(src) {
 function show(data) {
   if (data.lang) {
     lang.innerHTML = `<code>${highlight(String(data.lang).trim())}</code>`;
+    // Ease the new lines in, so the eye goes to what changed.
+    lang.classList.remove("fresh");
+    void lang.offsetWidth;
+    lang.classList.add("fresh");
     const bits = [];
     if (data.ms != null) bits.push(`written in ${(data.ms / 1000).toFixed(1)} s`);
     if (data.lookups?.length) bits.push(`looked up first: ${data.lookups.join(", ").toLowerCase()}`);
