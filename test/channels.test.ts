@@ -233,3 +233,33 @@ describe("Telegram's language", () => {
     expect(seen[0]).toMatchObject({ locale: "hi" });
   });
 });
+
+describe("the installable app", () => {
+  it("sends /app to /app/, where the installed app's service worker can reach it", async () => {
+    const app = await buildApp({ phones: sampleEngine(), sample: sampleEngine() });
+    const bare = await app.inject({ method: "GET", url: "/app" });
+    expect(bare.statusCode).toBe(301);
+    expect(bare.headers.location).toBe("/app/");
+    const res = await app.inject({ method: "GET", url: "/app/" });
+    expect(res.statusCode).toBe(200);
+    expect(res.headers["content-type"]).toMatch(/text\/html/);
+    expect(res.body).toContain("Lazy AI");
+  });
+
+  it("offers a manifest a phone can install from", async () => {
+    const app = await buildApp({ phones: sampleEngine(), sample: sampleEngine() });
+    const res = await app.inject({ method: "GET", url: "/app/manifest.webmanifest" });
+    expect(res.statusCode).toBe(200);
+    const manifest = JSON.parse(res.body);
+    expect(manifest).toMatchObject({ name: "Lazy AI", start_url: "/app/", display: "standalone" });
+    expect(manifest.icons.some((i: { purpose?: string }) => i.purpose === "maskable")).toBe(true);
+  });
+
+  it("lets the service worker control the app and never caches it stale", async () => {
+    const app = await buildApp({ phones: sampleEngine(), sample: sampleEngine() });
+    const res = await app.inject({ method: "GET", url: "/app/sw.js" });
+    expect(res.statusCode).toBe(200);
+    expect(res.headers["service-worker-allowed"]).toBe("/app/");
+    expect(res.headers["cache-control"]).toBe("no-cache");
+  });
+});

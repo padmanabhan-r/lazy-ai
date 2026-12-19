@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lazy AI</title>
+  <meta name="description" content="AI for people too lazy to prompt. It asks, you tap.">
+  <meta name="theme-color" content="#f3f3f0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lazy AI">
+  <link rel="manifest" href="/app/manifest.webmanifest">
+  <link rel="icon" href="/app/icons/192.png">
+  <link rel="apple-touch-icon" href="/app/icons/192.png">
+  <link rel="preload" href="/app/fonts/iosevka-charon-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/app/fonts/iosevka-charon-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/app/app.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-start">
+      <span class="wordmark">Lazy AI</span>
+      <button class="icon-button" id="back" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>
+        <span class="sr" data-t="previous">Previous screen</span>
+      </button>
+    </div>
+    <div class="bar-end">
+      <button class="pill" id="speak" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.5 7.5 0 0 1 0 10.4"/></svg>
+        <span data-t="readAloud">Read it to me</span>
+      </button>
+      <button class="pill" id="restart" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v4.5H15"/></svg>
+        <span data-t="startOver">Start over</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="stage" class="stage"></div>
+    <p id="status" class="sr" role="status" aria-live="polite"></p>
+  </main>
+
+  <template id="icons">
+    <svg data-icon="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    <svg data-icon="keyboard" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M6 13h.01M18 13h.01M9 14.5h6"/></svg>
+    <svg data-icon="copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+    <svg data-icon="link" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    <svg data-icon="close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </template>
+
+  <script src="/app/app.js" type="module"></script>
+</body>
+</html>

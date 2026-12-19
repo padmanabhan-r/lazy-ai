@@ -38,7 +38,18 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
   registerWeb(app, { sample: opts.sample, live: opts.live, reach: opts.reach ?? {} });
 
   if (opts.page !== false) {
-    await app.register(fastifyStatic, { root: fileURLToPath(new URL("../public", import.meta.url)) });
+    await app.register(fastifyStatic, {
+      root: fileURLToPath(new URL("../public", import.meta.url)),
+      setHeaders(reply, path) {
+        // The app shell always revalidates, so a fix reaches installed phones on the next open.
+        if (!/[\\/]app[\\/]/.test(path)) return;
+        reply.header("Cache-Control", "no-cache");
+        if (path.endsWith("sw.js")) reply.header("Service-Worker-Allowed", "/app/");
+        if (path.endsWith(".webmanifest")) reply.header("Content-Type", "application/manifest+json");
+      },
+    });
+    // The installed app lives under /app/, the service worker's scope; the bare path joins it there.
+    app.get("/app", (_req, reply) => reply.redirect("/app/", 301));
   }
   return app;
 }
