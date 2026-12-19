@@ -20,7 +20,7 @@ if (!process.env.NEBIUS_API_KEY) {
 }
 
 const script = process.argv.slice(2).length ? process.argv.slice(2) : SAMPLE_TAPE.script;
-const nebius = new NebiusBrain({ apiKey: process.env.NEBIUS_API_KEY, model: process.env.BRICK_MODEL || DEFAULT_MODEL });
+const nebius = new NebiusBrain({ apiKey: process.env.NEBIUS_API_KEY, model: process.env.AI_MODEL || DEFAULT_MODEL });
 
 const tape: Tape = { name: `Recorded ${new Date().toISOString()}`, start: "s1", screens: {}, script };
 let count = 0;

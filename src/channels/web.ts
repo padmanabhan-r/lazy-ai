@@ -1,5 +1,5 @@
 /**
- * The phone in the browser: the same engine over HTTP, so anyone can try Brick without a phone. Each browser
+ * The phone in the browser: the same engine over HTTP, so anyone can try Lazy AI in a browser. Each browser
  * tab is one sender. The sample needs no key; live mode uses the model when the server has one.
  */
 import type { FastifyInstance } from "fastify";
@@ -10,7 +10,7 @@ import { segmentInfo } from "../sms";
 export interface WebOptions {
   sample: Engine;
   live?: Engine;
-  /** What the page shows about reaching Brick from a real phone. */
+  /** What the page shows about reaching Lazy AI from a real phone. */
   reach: Reach;
   /** Live answers per browser address an hour, on top of the per-sender limits. */
   livePerHour?: number;

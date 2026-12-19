@@ -28,7 +28,7 @@ export interface Tape {
 
 const home: TapeScreen = {
   lang: `root = Sms([title, intro, menu])
-title = Title("Brick")
+title = Title("Lazy AI")
 intro = Text("Little apps by text. Pick one, or just text what you need.")
 menu = Choices([bill, cook, quiz])
 bill = Choice("Split a bill")
@@ -225,7 +225,7 @@ home = Choice("Main menu", @StartOver())`,
 };
 
 export const SAMPLE_TAPE: Tape = {
-  name: "Brick sample",
+  name: "Lazy AI sample",
   start: "home",
   screens,
   script: ["hi", "1", "$186.40", "four", "18", "1", "menu", "2", "pasta", "1", "next", "next", "menu", "3", "3", "160", "nokia"],

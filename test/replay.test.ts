@@ -93,6 +93,6 @@ describe("the replay", () => {
     const e = new Engine({ brain: new ReplayBrain(), limiter: new RateLimiter([{ ms: 60_000, max: 1000 }]) });
     for (const t of ["hi", "2"]) await e.handle(web(t));
     const home = await e.handle(web("4"));
-    expect(home.messages[0]).toMatch(/^BRICK/);
+    expect(home.messages[0]).toMatch(/^LAZY AI/);
   });
 });

@@ -1,5 +1,5 @@
 /**
- * Telegram: no carrier and no registration, so anyone can try Brick from any country. Choices become reply
+ * Telegram: no carrier and no registration, so anyone can try Lazy AI from any country. Choices become reply
  * buttons under the message; tapping "2 Pizza" sends that text back, which reads as option 2.
  */
 import type { FastifyInstance } from "fastify";

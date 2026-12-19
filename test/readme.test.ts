@@ -21,11 +21,11 @@ describe("the README", () => {
 describe("loadTape", () => {
   it("uses the built-in sample with no file, and loads a saved one", () => {
     expect(loadTape()).toBe(SAMPLE_TAPE);
-    const dir = mkdtempSync(join(tmpdir(), "brick-"));
+    const dir = mkdtempSync(join(tmpdir(), "lazy-ai-"));
     const file = join(dir, "tape.json");
     writeFileSync(file, JSON.stringify({ name: "t", start: "a", screens: { a: { lang: "root = Sms([])" } }, script: ["hi"] }));
     expect(loadTape(file).start).toBe("a");
     writeFileSync(file, JSON.stringify({ name: "t" }));
-    expect(() => loadTape(file)).toThrow(/not a Brick tape/);
+    expect(() => loadTape(file)).toThrow(/not a Lazy AI tape/);
   });
 });

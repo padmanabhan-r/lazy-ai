@@ -277,7 +277,7 @@ To add the AI and the phone channels, copy `.env.example` to `.env` and fill in 
 | Variable | For |
 |---|---|
 | `NEBIUS_API_KEY` | The AI. Without it, every channel answers with the sample. Optional |
-| `BRICK_MODEL`, `BRICK_MAX_TOKENS` | Which model (default `deepseek-ai/DeepSeek-V4.1-Flash-1017`) and its answer budget (default 2500). Optional |
+| `AI_MODEL`, `AI_MAX_TOKENS` | Which model (default `deepseek-ai/DeepSeek-V4.1-Flash-1017`) and its answer budget (default 2500). Optional |
 | `PORT`, `HOST` | Where the server listens (default `127.0.0.1:8790`). Optional |
 | `PUBLIC_URL` | The public https address. Twilio signatures are checked against it |
 | `TRUST_PROXY` | `1` behind a tunnel or a host's proxy |

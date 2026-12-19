@@ -1,4 +1,4 @@
-# Brick in one container: the web phone, the API and the webhooks.
+# Lazy AI in one container: the web phone, the API and the webhooks.
 FROM node:22-slim
 WORKDIR /app
 RUN corepack enable

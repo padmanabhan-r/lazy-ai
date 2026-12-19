@@ -46,7 +46,7 @@ pnpm print sms --lang   # with the OpenUI Lang behind each one
    cp .env.example .env        # Windows: copy .env.example .env
    ```
 
-3. Put the key in `.env` as `NEBIUS_API_KEY=...`. Leave `BRICK_MODEL` as it is.
+3. Put the key in `.env` as `NEBIUS_API_KEY=...`. Leave `AI_MODEL` as it is.
 4. Restart with `pnpm start`. The log now says `brain: Nebius, deepseek-ai/DeepSeek-V4.1-Flash-1017`, and the
    page's **Live model** option turns on.
 
@@ -129,7 +129,7 @@ you through them under **Messaging > Regulatory compliance**.
 | Setting | What it's for |
 |---|---|
 | `NEBIUS_API_KEY` | The AI. Without it, every channel answers with the sample |
-| `BRICK_MODEL`, `BRICK_MAX_TOKENS` | Which model, and its answer budget (at least 1500) |
+| `AI_MODEL`, `AI_MAX_TOKENS` | Which model, and its answer budget (at least 1500) |
 | `PUBLIC_URL` | Your https address. Twilio signatures are checked against it |
 | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | Turn on `/twilio/sms` and `/twilio/whatsapp`, check signatures, send slow answers |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET` | Turn on `/telegram/webhook` and check each update |

@@ -31,7 +31,7 @@ describe("Twilio", () => {
     const res = await app.inject({ method: "POST", url: "/twilio/sms", headers: FORM_HEADERS, payload: form({ From: "+15551230000", To: "+15550001111", Body: "hi" }) });
     expect(res.statusCode).toBe(200);
     expect(res.headers["content-type"]).toMatch(/text\/xml/);
-    expect(res.body).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?><Response><Message>BRICK\n/);
+    expect(res.body).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?><Response><Message>LAZY AI\n/);
     expect(res.body).toContain("1) Split a bill");
     expect(twiml(["a & <b>", "two"])).toBe('<?xml version="1.0" encoding="UTF-8"?><Response><Message>a &amp; &lt;b&gt;</Message><Message>two</Message></Response>');
     expect(twiml([])).toBe('<?xml version="1.0" encoding="UTF-8"?><Response></Response>');
@@ -40,7 +40,7 @@ describe("Twilio", () => {
   it("styles a WhatsApp sender for WhatsApp", async () => {
     const app = await buildApp({ phones: sampleEngine(), sample: sampleEngine(), twilio: base, page: false });
     const res = await app.inject({ method: "POST", url: "/twilio/whatsapp", headers: FORM_HEADERS, payload: form({ From: "whatsapp:+919800000000", To: "whatsapp:+14155238886", Body: "hi" }) });
-    expect(res.body).toContain("<Message>*Brick*\n");
+    expect(res.body).toContain("<Message>*Lazy AI*\n");
   });
 
   it("checks Twilio's signature against the public address", async () => {
@@ -127,7 +127,7 @@ describe("Telegram", () => {
     const body = JSON.parse(String(sends[0]!.init.body));
     expect(body.chat_id).toBe(4242);
     expect(body.parse_mode).toBe("HTML");
-    expect(body.text).toMatch(/^<b>Brick<\/b>/);
+    expect(body.text).toMatch(/^<b>Lazy AI<\/b>/);
     expect(body.reply_markup.keyboard).toEqual([[{ text: "1 Split a bill" }], [{ text: "2 Cook with what I have" }], [{ text: "3 Pub quiz, 3 questions" }]]);
   });
 

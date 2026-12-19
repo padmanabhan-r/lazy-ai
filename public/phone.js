@@ -83,8 +83,8 @@ function showHood(out) {
   const texts = out.messages.length;
   cost.textContent = texts ? `${texts} text${texts === 1 ? "" : "s"}, ${segs} segment${segs === 1 ? "" : "s"}${out.ms != null ? `, ${out.ms} ms` : ""}` : "";
   if (out.source === "form") why.textContent = "This question came from the Form component, asked one field per text. The AI sees every answer at once when the last one is in.";
-  else if (out.lang) why.textContent = "Brick's renderer turned that OpenUI Lang into the text on the phone: the title in capitals, the choices numbered, the sums worked out by OpenUI.";
-  else why.textContent = "Brick answered this one itself, without the AI.";
+  else if (out.lang) why.textContent = "Lazy AI's renderer turned that OpenUI Lang into the text on the phone: the title in capitals, the choices numbered, the sums worked out by OpenUI.";
+  else why.textContent = "Lazy AI answered this one itself, without the AI.";
 }
 
 function setChips(buttons) {
@@ -125,7 +125,7 @@ async function send(text) {
     showHood(out);
   } catch {
     typing.remove();
-    addNote("Couldn't reach Brick's server.");
+    addNote("Couldn't reach the Lazy AI server.");
   } finally {
     busy = false;
   }
