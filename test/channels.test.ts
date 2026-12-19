@@ -197,6 +197,7 @@ describe("the web phone", () => {
     expect(res.body).toContain("AI for people too lazy to prompt.");
     expect(res.body).toContain('src="/app/"');
     expect(res.body).toContain("What the AI wrote");
+    expect(res.body).toContain('class="open-app" href="/app/"');
     const health = (await app.inject({ method: "GET", url: "/health" })).json();
     expect(health).toMatchObject({ ok: true, brain: "replay" });
   });

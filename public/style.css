@@ -250,6 +250,10 @@ h1 kbd {
   transform: translateY(0.125rem);
 }
 
+.open-app {
+  display: none;
+}
+
 /* The phone, with the real app in it */
 
 .device {
@@ -453,6 +457,13 @@ h1 kbd {
   }
   .try {
     width: 100%;
+  }
+  .open-app {
+    display: block;
+    margin-top: 1rem;
+    padding: 0.75rem 0;
+    font-size: 1rem;
+    text-underline-offset: 0.25em;
   }
 }
 

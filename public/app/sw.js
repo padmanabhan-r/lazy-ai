@@ -1,5 +1,5 @@
 // Lazy AI keeps only its own app shell offline. Answers always come fresh from the server.
-const SHELL = "lazy-ai-shell-v1";
+const SHELL = "lazy-ai-shell-v2";
 const FILES = ["/app/", "/app/app.css", "/app/app.js", "/app/manifest.webmanifest", "/app/icons/192.png"];
 
 self.addEventListener("install", (event) => {

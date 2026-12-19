@@ -11,13 +11,13 @@ const LANGS = [
 ];
 
 const WORDS = {
-  en: { readAloud: "Read it to me", stopReading: "Stop reading", startOver: "Start over", typeInstead: "Type instead", thinking: "Thinking…", failed: "That didn't work.", retry: "Try again", youPicked: "You picked", step: "Step {n} of {m}", next: "Next", back: "Back", skip: "Skip", yes: "Yes", no: "No", send: "Send", typeHere: "Type here", cancel: "Cancel", install: "Add Lazy AI to your home screen", add: "Add", ios: "Tap Share, then Add to Home Screen", close: "Close", previous: "Previous screen", copy: "Copy", copied: "Copied", share: "Share", showPhoto: "Show a photo", sayIt: "Say it", listening: "Listening…", yourPhoto: "A photo", lookedUp: "Looked up", offline: "No internet. Check your connection and tap Try again.", noVoice: "This phone has no voice for this language." },
-  hi: { readAloud: "पढ़कर सुनाओ", stopReading: "पढ़ना रोकें", startOver: "फिर से शुरू", typeInstead: "लिखकर बताएँ", thinking: "सोच रहा है…", failed: "यह नहीं हो पाया।", retry: "फिर कोशिश करें", youPicked: "आपने चुना", step: "चरण {n} / {m}", next: "आगे", back: "पीछे", skip: "छोड़ें", yes: "हाँ", no: "नहीं", send: "भेजें", typeHere: "यहाँ लिखें", cancel: "रद्द करें", install: "Lazy AI को होम स्क्रीन पर जोड़ें", add: "जोड़ें", ios: "शेयर दबाएँ, फिर Add to Home Screen", close: "बंद करें", previous: "पिछली स्क्रीन", copy: "कॉपी", copied: "कॉपी हो गया", share: "शेयर", showPhoto: "फ़ोटो दिखाएँ", sayIt: "बोलकर बताएँ", listening: "सुन रहा है…", yourPhoto: "एक फ़ोटो", lookedUp: "जाँच की", offline: "इंटरनेट नहीं है। कनेक्शन देखें और फिर कोशिश करें दबाएँ।", noVoice: "इस फ़ोन में इस भाषा की आवाज़ नहीं है।" },
-  kn: { readAloud: "ಓದಿ ಹೇಳಿ", stopReading: "ಓದುವುದು ನಿಲ್ಲಿಸಿ", startOver: "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ", typeInstead: "ಟೈಪ್ ಮಾಡಿ", thinking: "ಯೋಚಿಸುತ್ತಿದೆ…", failed: "ಅದು ಆಗಲಿಲ್ಲ.", retry: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ", youPicked: "ನೀವು ಆರಿಸಿದ್ದು", step: "ಹಂತ {n} / {m}", next: "ಮುಂದೆ", back: "ಹಿಂದೆ", skip: "ಬಿಟ್ಟುಬಿಡಿ", yes: "ಹೌದು", no: "ಇಲ್ಲ", send: "ಕಳುಹಿಸಿ", typeHere: "ಇಲ್ಲಿ ಬರೆಯಿರಿ", cancel: "ರದ್ದುಮಾಡಿ", install: "Lazy AI ಅನ್ನು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ", add: "ಸೇರಿಸಿ", ios: "Share ಒತ್ತಿ, ನಂತರ Add to Home Screen", close: "ಮುಚ್ಚಿ", previous: "ಹಿಂದಿನ ಪರದೆ", copy: "ಕಾಪಿ", copied: "ಕಾಪಿ ಆಯಿತು", share: "ಹಂಚಿ", showPhoto: "ಫೋಟೋ ತೋರಿಸಿ", sayIt: "ಹೇಳಿ", listening: "ಕೇಳುತ್ತಿದೆ…", yourPhoto: "ಒಂದು ಫೋಟೋ", lookedUp: "ಪರಿಶೀಲಿಸಿದ್ದು", offline: "ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ಸಂಪರ್ಕ ನೋಡಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಒತ್ತಿ.", noVoice: "ಈ ಫೋನ್‌ನಲ್ಲಿ ಈ ಭಾಷೆಯ ಧ್ವನಿ ಇಲ್ಲ." },
-  ta: { readAloud: "படித்துக் காட்டு", stopReading: "நிறுத்து", startOver: "மீண்டும் தொடங்கு", typeInstead: "தட்டச்சு செய்", thinking: "யோசிக்கிறது…", failed: "அது நடக்கவில்லை.", retry: "மீண்டும் முயல்க", youPicked: "நீங்கள் தேர்ந்தது", step: "படி {n} / {m}", next: "அடுத்து", back: "பின்", skip: "தவிர்", yes: "ஆம்", no: "இல்லை", send: "அனுப்பு", typeHere: "இங்கே எழுதுங்கள்", cancel: "ரத்து", install: "Lazy AI-ஐ முகப்புத் திரையில் சேர்க்கவும்", add: "சேர்", ios: "Share அழுத்தி, பிறகு Add to Home Screen", close: "மூடு", previous: "முந்தைய திரை", copy: "நகலெடு", copied: "நகலெடுத்தது", share: "பகிர்", showPhoto: "புகைப்படம் காட்டு", sayIt: "சொல்லுங்கள்", listening: "கேட்கிறது…", yourPhoto: "ஒரு புகைப்படம்", lookedUp: "சரிபார்த்தது", offline: "இணையம் இல்லை. இணைப்பைப் பார்த்து மீண்டும் முயல்க அழுத்துங்கள்.", noVoice: "இந்த போனில் இந்த மொழிக்குக் குரல் இல்லை." },
-  te: { readAloud: "చదివి వినిపించు", stopReading: "ఆపు", startOver: "మళ్ళీ మొదలుపెట్టు", typeInstead: "టైప్ చేయండి", thinking: "ఆలోచిస్తోంది…", failed: "అది కుదరలేదు.", retry: "మళ్ళీ ప్రయత్నించండి", youPicked: "మీరు ఎంచుకున్నది", step: "దశ {n} / {m}", next: "తర్వాత", back: "వెనక్కి", skip: "వదిలేయండి", yes: "అవును", no: "కాదు", send: "పంపు", typeHere: "ఇక్కడ రాయండి", cancel: "రద్దు", install: "Lazy AIని హోమ్ స్క్రీన్‌కు జోడించండి", add: "జోడించు", ios: "Share నొక్కి, తర్వాత Add to Home Screen", close: "మూసివేయి", previous: "మునుపటి తెర", copy: "కాపీ", copied: "కాపీ అయింది", share: "షేర్", showPhoto: "ఫోటో చూపించు", sayIt: "చెప్పండి", listening: "వింటోంది…", yourPhoto: "ఒక ఫోటో", lookedUp: "చూసింది", offline: "ఇంటర్నెట్ లేదు. కనెక్షన్ చూసి మళ్ళీ ప్రయత్నించండి నొక్కండి.", noVoice: "ఈ ఫోన్‌లో ఈ భాషకు గొంతు లేదు." },
-  bn: { readAloud: "পড়ে শোনাও", stopReading: "থামাও", startOver: "আবার শুরু", typeInstead: "টাইপ করুন", thinking: "ভাবছে…", failed: "এটা হলো না।", retry: "আবার চেষ্টা করুন", youPicked: "আপনি বেছেছেন", step: "ধাপ {n} / {m}", next: "পরের", back: "পিছনে", skip: "বাদ দিন", yes: "হ্যাঁ", no: "না", send: "পাঠান", typeHere: "এখানে লিখুন", cancel: "বাতিল", install: "Lazy AI হোম স্ক্রিনে যোগ করুন", add: "যোগ করুন", ios: "Share চাপুন, তারপর Add to Home Screen", close: "বন্ধ করুন", previous: "আগের স্ক্রিন", copy: "কপি", copied: "কপি হয়েছে", share: "শেয়ার", showPhoto: "ছবি দেখান", sayIt: "বলে দিন", listening: "শুনছে…", yourPhoto: "একটি ছবি", lookedUp: "দেখে নেওয়া", offline: "ইন্টারনেট নেই। সংযোগ দেখে আবার চেষ্টা করুন চাপুন।", noVoice: "এই ফোনে এই ভাষার কণ্ঠ নেই।" },
-  mr: { readAloud: "वाचून दाखवा", stopReading: "थांबवा", startOver: "पुन्हा सुरू करा", typeInstead: "टाइप करा", thinking: "विचार करत आहे…", failed: "हे जमलं नाही.", retry: "पुन्हा प्रयत्न करा", youPicked: "तुम्ही निवडलं", step: "पायरी {n} / {m}", next: "पुढे", back: "मागे", skip: "वगळा", yes: "हो", no: "नाही", send: "पाठवा", typeHere: "इथे लिहा", cancel: "रद्द करा", install: "Lazy AI होम स्क्रीनवर जोडा", add: "जोडा", ios: "Share दाबा, मग Add to Home Screen", close: "बंद करा", previous: "मागील स्क्रीन", copy: "कॉपी", copied: "कॉपी झालं", share: "शेअर", showPhoto: "फोटो दाखवा", sayIt: "बोलून सांगा", listening: "ऐकत आहे…", yourPhoto: "एक फोटो", lookedUp: "तपासलं", offline: "इंटरनेट नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा दाबा.", noVoice: "या फोनमध्ये या भाषेचा आवाज नाही." },
+  en: { readAloud: "Read it to me", stopReading: "Stop reading", startOver: "Start over", typeInstead: "Type instead", thinking: "Thinking…", failed: "That didn't work.", retry: "Try again", youPicked: "You picked", step: "Step {n} of {m}", next: "Next", back: "Back", skip: "Skip", yes: "Yes", no: "No", send: "Send", typeHere: "Type here", cancel: "Cancel", install: "Add Lazy AI to your home screen", add: "Add", ios: "Tap Share, then Add to Home Screen", close: "Close", previous: "Previous screen", copy: "Copy", copied: "Copied", share: "Share", showPhoto: "Show a photo", sayIt: "Say it", listening: "Listening…", yourPhoto: "A photo", lookedUp: "Looked up", offline: "No internet. Check your connection and tap Try again.", noVoice: "This phone has no voice for this language." , installWhy: "It opens like an app, one tap from your home screen.", notNow: "Not now", menuSteps: "Open the browser menu (⋮), then tap Add to Home screen or Install app." },
+  hi: { readAloud: "पढ़कर सुनाओ", stopReading: "पढ़ना रोकें", startOver: "फिर से शुरू", typeInstead: "लिखकर बताएँ", thinking: "सोच रहा है…", failed: "यह नहीं हो पाया।", retry: "फिर कोशिश करें", youPicked: "आपने चुना", step: "चरण {n} / {m}", next: "आगे", back: "पीछे", skip: "छोड़ें", yes: "हाँ", no: "नहीं", send: "भेजें", typeHere: "यहाँ लिखें", cancel: "रद्द करें", install: "Lazy AI को होम स्क्रीन पर जोड़ें", add: "जोड़ें", ios: "शेयर दबाएँ, फिर Add to Home Screen", close: "बंद करें", previous: "पिछली स्क्रीन", copy: "कॉपी", copied: "कॉपी हो गया", share: "शेयर", showPhoto: "फ़ोटो दिखाएँ", sayIt: "बोलकर बताएँ", listening: "सुन रहा है…", yourPhoto: "एक फ़ोटो", lookedUp: "जाँच की", offline: "इंटरनेट नहीं है। कनेक्शन देखें और फिर कोशिश करें दबाएँ।", noVoice: "इस फ़ोन में इस भाषा की आवाज़ नहीं है।" , installWhy: "यह ऐप की तरह खुलेगा, होम स्क्रीन से एक टैप में।", notNow: "अभी नहीं", menuSteps: "ब्राउज़र का मेनू (⋮) खोलें, फिर Add to Home screen या Install app दबाएँ।" },
+  kn: { readAloud: "ಓದಿ ಹೇಳಿ", stopReading: "ಓದುವುದು ನಿಲ್ಲಿಸಿ", startOver: "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ", typeInstead: "ಟೈಪ್ ಮಾಡಿ", thinking: "ಯೋಚಿಸುತ್ತಿದೆ…", failed: "ಅದು ಆಗಲಿಲ್ಲ.", retry: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ", youPicked: "ನೀವು ಆರಿಸಿದ್ದು", step: "ಹಂತ {n} / {m}", next: "ಮುಂದೆ", back: "ಹಿಂದೆ", skip: "ಬಿಟ್ಟುಬಿಡಿ", yes: "ಹೌದು", no: "ಇಲ್ಲ", send: "ಕಳುಹಿಸಿ", typeHere: "ಇಲ್ಲಿ ಬರೆಯಿರಿ", cancel: "ರದ್ದುಮಾಡಿ", install: "Lazy AI ಅನ್ನು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ", add: "ಸೇರಿಸಿ", ios: "Share ಒತ್ತಿ, ನಂತರ Add to Home Screen", close: "ಮುಚ್ಚಿ", previous: "ಹಿಂದಿನ ಪರದೆ", copy: "ಕಾಪಿ", copied: "ಕಾಪಿ ಆಯಿತು", share: "ಹಂಚಿ", showPhoto: "ಫೋಟೋ ತೋರಿಸಿ", sayIt: "ಹೇಳಿ", listening: "ಕೇಳುತ್ತಿದೆ…", yourPhoto: "ಒಂದು ಫೋಟೋ", lookedUp: "ಪರಿಶೀಲಿಸಿದ್ದು", offline: "ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ಸಂಪರ್ಕ ನೋಡಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಒತ್ತಿ.", noVoice: "ಈ ಫೋನ್‌ನಲ್ಲಿ ಈ ಭಾಷೆಯ ಧ್ವನಿ ಇಲ್ಲ." , installWhy: "ಇದು ಆಪ್‌ನಂತೆ ತೆರೆಯುತ್ತದೆ, ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಿಂದ ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ.", notNow: "ಈಗ ಬೇಡ", menuSteps: "ಬ್ರೌಸರ್ ಮೆನು (⋮) ತೆರೆಯಿರಿ, ನಂತರ Add to Home screen ಅಥವಾ Install app ಒತ್ತಿ." },
+  ta: { readAloud: "படித்துக் காட்டு", stopReading: "நிறுத்து", startOver: "மீண்டும் தொடங்கு", typeInstead: "தட்டச்சு செய்", thinking: "யோசிக்கிறது…", failed: "அது நடக்கவில்லை.", retry: "மீண்டும் முயல்க", youPicked: "நீங்கள் தேர்ந்தது", step: "படி {n} / {m}", next: "அடுத்து", back: "பின்", skip: "தவிர்", yes: "ஆம்", no: "இல்லை", send: "அனுப்பு", typeHere: "இங்கே எழுதுங்கள்", cancel: "ரத்து", install: "Lazy AI-ஐ முகப்புத் திரையில் சேர்க்கவும்", add: "சேர்", ios: "Share அழுத்தி, பிறகு Add to Home Screen", close: "மூடு", previous: "முந்தைய திரை", copy: "நகலெடு", copied: "நகலெடுத்தது", share: "பகிர்", showPhoto: "புகைப்படம் காட்டு", sayIt: "சொல்லுங்கள்", listening: "கேட்கிறது…", yourPhoto: "ஒரு புகைப்படம்", lookedUp: "சரிபார்த்தது", offline: "இணையம் இல்லை. இணைப்பைப் பார்த்து மீண்டும் முயல்க அழுத்துங்கள்.", noVoice: "இந்த போனில் இந்த மொழிக்குக் குரல் இல்லை." , installWhy: "இது ஒரு ஆப் போல் திறக்கும், முகப்புத் திரையில் ஒரே தட்டலில்.", notNow: "இப்போது வேண்டாம்", menuSteps: "உலாவியின் மெனுவை (⋮) திறந்து, Add to Home screen அல்லது Install app அழுத்துங்கள்." },
+  te: { readAloud: "చదివి వినిపించు", stopReading: "ఆపు", startOver: "మళ్ళీ మొదలుపెట్టు", typeInstead: "టైప్ చేయండి", thinking: "ఆలోచిస్తోంది…", failed: "అది కుదరలేదు.", retry: "మళ్ళీ ప్రయత్నించండి", youPicked: "మీరు ఎంచుకున్నది", step: "దశ {n} / {m}", next: "తర్వాత", back: "వెనక్కి", skip: "వదిలేయండి", yes: "అవును", no: "కాదు", send: "పంపు", typeHere: "ఇక్కడ రాయండి", cancel: "రద్దు", install: "Lazy AIని హోమ్ స్క్రీన్‌కు జోడించండి", add: "జోడించు", ios: "Share నొక్కి, తర్వాత Add to Home Screen", close: "మూసివేయి", previous: "మునుపటి తెర", copy: "కాపీ", copied: "కాపీ అయింది", share: "షేర్", showPhoto: "ఫోటో చూపించు", sayIt: "చెప్పండి", listening: "వింటోంది…", yourPhoto: "ఒక ఫోటో", lookedUp: "చూసింది", offline: "ఇంటర్నెట్ లేదు. కనెక్షన్ చూసి మళ్ళీ ప్రయత్నించండి నొక్కండి.", noVoice: "ఈ ఫోన్‌లో ఈ భాషకు గొంతు లేదు." , installWhy: "ఇది యాప్‌లా తెరుచుకుంటుంది, హోమ్ స్క్రీన్ నుంచి ఒక్క ట్యాప్‌తో.", notNow: "ఇప్పుడు వద్దు", menuSteps: "బ్రౌజర్ మెనూ (⋮) తెరిచి, Add to Home screen లేదా Install app నొక్కండి." },
+  bn: { readAloud: "পড়ে শোনাও", stopReading: "থামাও", startOver: "আবার শুরু", typeInstead: "টাইপ করুন", thinking: "ভাবছে…", failed: "এটা হলো না।", retry: "আবার চেষ্টা করুন", youPicked: "আপনি বেছেছেন", step: "ধাপ {n} / {m}", next: "পরের", back: "পিছনে", skip: "বাদ দিন", yes: "হ্যাঁ", no: "না", send: "পাঠান", typeHere: "এখানে লিখুন", cancel: "বাতিল", install: "Lazy AI হোম স্ক্রিনে যোগ করুন", add: "যোগ করুন", ios: "Share চাপুন, তারপর Add to Home Screen", close: "বন্ধ করুন", previous: "আগের স্ক্রিন", copy: "কপি", copied: "কপি হয়েছে", share: "শেয়ার", showPhoto: "ছবি দেখান", sayIt: "বলে দিন", listening: "শুনছে…", yourPhoto: "একটি ছবি", lookedUp: "দেখে নেওয়া", offline: "ইন্টারনেট নেই। সংযোগ দেখে আবার চেষ্টা করুন চাপুন।", noVoice: "এই ফোনে এই ভাষার কণ্ঠ নেই।" , installWhy: "এটা অ্যাপের মতো খুলবে, হোম স্ক্রিন থেকে এক ট্যাপে।", notNow: "এখন না", menuSteps: "ব্রাউজারের মেনু (⋮) খুলুন, তারপর Add to Home screen বা Install app চাপুন।" },
+  mr: { readAloud: "वाचून दाखवा", stopReading: "थांबवा", startOver: "पुन्हा सुरू करा", typeInstead: "टाइप करा", thinking: "विचार करत आहे…", failed: "हे जमलं नाही.", retry: "पुन्हा प्रयत्न करा", youPicked: "तुम्ही निवडलं", step: "पायरी {n} / {m}", next: "पुढे", back: "मागे", skip: "वगळा", yes: "हो", no: "नाही", send: "पाठवा", typeHere: "इथे लिहा", cancel: "रद्द करा", install: "Lazy AI होम स्क्रीनवर जोडा", add: "जोडा", ios: "Share दाबा, मग Add to Home Screen", close: "बंद करा", previous: "मागील स्क्रीन", copy: "कॉपी", copied: "कॉपी झालं", share: "शेअर", showPhoto: "फोटो दाखवा", sayIt: "बोलून सांगा", listening: "ऐकत आहे…", yourPhoto: "एक फोटो", lookedUp: "तपासलं", offline: "इंटरनेट नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा दाबा.", noVoice: "या फोनमध्ये या भाषेचा आवाज नाही." , installWhy: "हे ॲपसारखं उघडेल, होम स्क्रीनवरून एका टॅपमध्ये.", notNow: "आता नको", menuSteps: "ब्राउझरचा मेनू (⋮) उघडा, मग Add to Home screen किंवा Install app दाबा." },
 };
 
 const keep = {
@@ -42,6 +42,8 @@ const state = {
   error: null,
   last: null,
   install: null,
+  installOffered: false,
+  installSeen: 0,
   photos: false,
   behind: null,
   topic: null,
@@ -190,6 +192,7 @@ function show(page, opts) {
   render(true);
   arrive();
   announce(spoken(page).split("\n").slice(0, 2).join(". "));
+  moveOnFromInstall();
   offerInstall();
 }
 
@@ -333,7 +336,7 @@ function render(prints) {
       hearing() ? el("button", { class: "type-instead", type: "button", disabled: state.busy, onclick: () => { state.typing = "voice"; render(false); } }, icon("mic"), t("sayIt")) : null,
       el("button", { class: "type-instead", type: "button", disabled: state.busy, onclick: () => { state.typing = true; render(false); } }, icon("keyboard"), t("typeInstead"))));
   }
-  if (state.install) stage.append(state.install);
+  if (state.install) stage.prepend(state.install);
 }
 
 function rows(items) {
@@ -659,36 +662,77 @@ function speak() {
 
 // ---------------------------------------------------------------- install
 
+// On a phone, the first screen opens with an offer to add Lazy AI to the home screen. Android's Chrome hands us
+// its own install dialog; everywhere else (an iPhone, Samsung Internet, Firefox) the card shows the steps instead.
+
 let deferredInstall = null;
+const LATER_MS = 3 * 24 * 60 * 60 * 1000;
 
 window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
   deferredInstall = event;
+  // Chrome can say so after the first screen is already up: redraw the card with the real Add button.
+  if (state.install) {
+    const old = state.install;
+    state.install = null;
+    offerInstall(true);
+    old.replaceWith(state.install);
+  }
 });
 
-function offerInstall() {
-  if (state.install || keep.get("lazy-ai:install-dismissed")) return;
-  if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) return;
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  if (!deferredInstall && !ios) return;
-  const close = el("button", { class: "icon-button", type: "button", "aria-label": t("close") }, icon("close"));
-  const strip = el("div", { class: "install" },
-    el("p", { text: ios && !deferredInstall ? t("ios") : t("install") }),
-    deferredInstall ? el("button", { class: "button go", type: "button", onclick: async () => {
+window.addEventListener("appinstalled", () => {
+  deferredInstall = null;
+  state.install?.remove();
+  state.install = null;
+});
+
+function installed() {
+  return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+}
+
+function offerInstall(again = false) {
+  if (state.install || (state.installOffered && !again) || installed()) return;
+  // Not on a laptop, and not inside the landing page's phone, where installing can't work.
+  if (!matchMedia("(pointer: coarse)").matches || window.parent !== window) return;
+  const later = Number(keep.get("lazy-ai:install-later") || 0);
+  if (keep.get("lazy-ai:install-dismissed") && !later) keep.set("lazy-ai:install-later", String(Date.now()));
+  if (later && Date.now() - later < LATER_MS) return;
+  state.installOffered = true;
+
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const why = el("p", { class: "why", text: t("installWhy") });
+  const card = el("section", { class: "install", "aria-labelledby": "install-title" });
+  const add = el("button", { class: "button go", type: "button", onclick: async () => {
+    if (deferredInstall) {
       deferredInstall.prompt();
-      await deferredInstall.userChoice.catch(() => null);
+      const choice = await deferredInstall.userChoice.catch(() => null);
       deferredInstall = null;
-      state.install = null;
-      strip.remove();
-    } }, t("add")) : null,
-    close);
-  close.addEventListener("click", () => {
-    keep.set("lazy-ai:install-dismissed", "1");
+      if (choice?.outcome === "accepted") { card.remove(); state.install = null; }
+      return;
+    }
+    // No dialog to open: show the steps in place, in large type.
+    why.textContent = ios ? t("ios") : t("menuSteps");
+    why.classList.add("steps");
+    add.remove();
+  } }, t("add"));
+  const notNow = el("button", { class: "button", type: "button", onclick: () => {
+    keep.set("lazy-ai:install-later", String(Date.now()));
+    card.remove();
     state.install = null;
-    strip.remove();
-  });
-  state.install = strip;
-  stage.append(strip);
+  } }, t("notNow"));
+  card.append(
+    el("img", { src: "/app/icons/192.png", alt: "", width: 48, height: 48 }),
+    el("div", { class: "words" }, el("h2", { id: "install-title", text: t("install") }), why),
+    el("div", { class: "acts" }, add, notNow));
+  state.install = card;
+  if (!again) stage.prepend(card);
+}
+
+/** The offer belongs to the first screen of a visit; once they tap on, it steps aside until next time. */
+function moveOnFromInstall() {
+  if (!state.install || !state.installOffered) return;
+  state.installSeen = (state.installSeen ?? 0) + 1;
+  if (state.installSeen >= 1) { state.install.remove(); state.install = null; }
 }
 
 // ---------------------------------------------------------------- the frame
