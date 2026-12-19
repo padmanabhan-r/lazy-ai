@@ -11,7 +11,7 @@ interface ReplayMemo {
 }
 
 export const OFF_PATH_NOTE =
-  "This is the sample, so it only knows its recorded paths. Reply with one of the numbers. With a model key, Brick answers anything.";
+  "This is the sample, so it only knows its recorded paths. Reply with one of the numbers. With a model key, Lazy AI answers anything.";
 
 /** Fills {{name}} in a screen: numbers as they are, text escaped for a string. */
 export function fill(lang: string, vars: Record<string, unknown>): string {

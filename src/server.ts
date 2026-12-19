@@ -1,5 +1,5 @@
 /**
- * Starts Brick. With NEBIUS_API_KEY set, texts are answered by the model; without it, by the sample
+ * Starts Lazy AI. With NEBIUS_API_KEY set, texts are answered by the model; without it, by the sample
  * conversation, so the webhooks can be tested before any credit is spent.
  */
 import { buildApp } from "./app";
@@ -45,6 +45,6 @@ const app = await buildApp({
 const port = num(env.PORT, 8790);
 const host = env.HOST ?? "127.0.0.1";
 await app.listen({ port, host });
-log(`Brick is listening on http://${host === "0.0.0.0" ? "localhost" : host}:${port}`);
+log(`Lazy AI is listening on http://${host === "0.0.0.0" ? "localhost" : host}:${port}`);
 log(`brain: ${live ? `Nebius, ${env.BRICK_MODEL || DEFAULT_MODEL}` : "the sample conversation (no NEBIUS_API_KEY)"}`);
 log(`channels: web${twilio ? ", Twilio SMS and WhatsApp at /twilio" : ""}${telegram ? ", Telegram at /telegram/webhook" : ""}`);

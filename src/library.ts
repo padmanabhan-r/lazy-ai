@@ -1,6 +1,6 @@
 /**
- * Brick's component library: the parts a text-message screen is made of, described to the model in OpenUI Lang
- * and drawn here as plain text. Each component's `component` is a small function that turns its props into lines
+ * Lazy AI's component library: the parts a screen is made of, described to the model in OpenUI Lang and drawn
+ * here as text (the app's screen renderer reads the same tree). Each component's `component` is a small function that turns its props into lines
  * of a text, and registers anything the person can reply to (a numbered choice, a yes or no, a form).
  */
 import { z } from "zod";
@@ -96,21 +96,21 @@ export const StartOver = defineAction({
 
 const Sms = defineComponent({
   name: "Sms",
-  description: "The root of every reply: one text message, its parts top to bottom.",
+  description: "The root of every answer: one screen, its parts top to bottom.",
   props: z.object({ children: z.array(z.any()) }),
   component: (({ children }, ctx) => ctx.draw(children)) as Draw<{ children: unknown[] }>,
 });
 
 const Title = defineComponent({
   name: "Title",
-  description: "The heading of the text, at most 28 characters. Shown in capitals on a plain text.",
+  description: "The heading of the screen, at most 28 characters.",
   props: z.object({ text: z.string() }),
   component: (({ text }, ctx) => (str(text) ? { text: ctx.style.title(str(text)), tight: true } : null)) as Draw<{ text: string }>,
 });
 
 const Text = defineComponent({
   name: "Text",
-  description: "One to three short sentences of plain text.",
+  description: "A short paragraph of plain text. Use several Text parts for a longer answer, one idea each.",
   props: z.object({ text: valueSchema }),
   component: (({ text }, ctx) => (str(text) ? { text: ctx.style.text(str(text)) } : null)) as Draw<{ text: string }>,
 });
@@ -152,7 +152,7 @@ const List = defineComponent({
 const Card = defineComponent({
   name: "Card",
   description:
-    "A compact box for one thing (a booking, a recipe, a result): a short heading, then its lines with no gaps. Children can be Text, Fact, List or Meter.",
+    "A box for one result (a message, a recipe, a plan, a bill): a short heading, then its parts. Children can be Text, Fact, List or Meter.",
   props: z.object({ title: z.string(), children: z.array(z.any()) }),
   component: (({ title, children }, ctx) => {
     const head = `--- ${ctx.style.strong(str(title))} ---`;
@@ -184,7 +184,7 @@ const Link = defineComponent({
 
 const Divider = defineComponent({
   name: "Divider",
-  description: "A thin line between two parts of a long text.",
+  description: "A thin line between two parts of a long screen.",
   props: z.object({}),
   component: (() => ({ text: "----------" })) as Draw<Record<string, never>>,
 });
@@ -192,7 +192,7 @@ const Divider = defineComponent({
 const Choice = defineComponent({
   name: "Choice",
   description:
-    "One numbered option. The person replies with its number or its words. With no action, its label is sent back to you. @ToAssistant(message, context) sends a message of your own; @StartOver() goes back to the first menu.",
+    "One numbered option, drawn as a big button. The person taps it, or types its number or its words. With no action, its label is sent back to you. @ToAssistant(message, context) sends a message of your own; @StartOver() goes back to the first menu.",
   props: z.object({ label: z.string(), action: action().optional() }),
   component: (() => null) as Draw<unknown>,
 });
@@ -209,7 +209,7 @@ export function replyHint(numbers: number[], confirm: boolean): string {
 const Choices = defineComponent({
   name: "Choices",
   description:
-    "The numbered options the person can reply with: two to six, labels of at most 28 characters. Usually last in the text. The optional prompt replaces the default 'Reply 1, 2 or 3'.",
+    "The numbered options the person can tap: two to six, labels of at most 28 characters. Usually last on the screen. Leave out prompt unless the default hint would be wrong.",
   props: z.object({ options: z.array(Choice.ref), prompt: z.string().optional() }),
   component: (({ options, prompt }, ctx) => {
     const rows: string[] = [];
@@ -231,7 +231,7 @@ const Choices = defineComponent({
 const Confirm = defineComponent({
   name: "Confirm",
   description:
-    "A yes or no question, answered by replying YES or NO. The optional actions say what each answer does; with none, the answer is sent back to you.",
+    "A yes or no question, drawn as two big buttons. The optional actions say what each answer does; with none, the answer is sent back to you.",
   props: z.object({ question: z.string(), yes: action().optional(), no: action().optional() }),
   component: (({ question, yes, no }, ctx) => {
     const q = str(question);
@@ -260,7 +260,7 @@ const Field = defineComponent({
 const Form = defineComponent({
   name: "Form",
   description:
-    "Collects two or more details, asked one question per text, checked as they come in; you receive every answer at once when the last one is in. Put it last. Never also ask the same questions in Text.",
+    "Collects two or more details, asked one question at a time, checked as they come in; you receive every answer at once when the last one is in. Put it last. Never also ask the same questions in Text.",
   props: z.object({ fields: z.array(Field.ref), title: z.string().optional() }),
   component: (({ fields, title }, ctx) => {
     const specs: FieldSpec[] = [];

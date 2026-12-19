@@ -49,12 +49,12 @@ export interface EngineOptions {
 }
 
 const HELP =
-  "Brick builds little apps in your texts. Reply with a number to pick, YES or NO to answer, or just text what you need. Text MENU to start over.";
+  "Tap a number, or just type if you like. Text MENU to start over, STOP to stop.";
 const STOPPED = "You won't hear from Lazy AI again. Text START any time to come back.";
-const GARBLED = "Sorry, that screen came out garbled. Text it again, or text MENU to start over.";
+const GARBLED = "That didn't work. Try again, or text MENU to start over.";
 const BUSY = "One moment, still working on your last text.";
-const OUT_OF_BUDGET = "Brick has used up today's thinking. Try again tomorrow, or text MENU to see the home screen.";
-const TROUBLE = "Brick couldn't reach its brain just now. Try again in a minute.";
+const OUT_OF_BUDGET = "Lazy AI has used up today's thinking. Try again tomorrow, or text MENU to see the home screen.";
+const TROUBLE = "Lazy AI couldn't reach its brain just now. Try again in a minute.";
 
 export class Engine {
   readonly brain: Brain;
@@ -91,12 +91,12 @@ export class Engine {
     const verdict = this.limiter.hit(msg.from);
     if (!verdict.ok) {
       this.log(`${who} limited`);
-      const text = `That's a lot of texts. Brick will answer again in ${waitWords(verdict.retryMs)}.`;
+      const text = `That's a lot at once. Lazy AI will answer again in ${waitWords(verdict.retryMs)}.`;
       return this.local(msg.channel, verdict.tell ? text : "", "limited");
     }
 
     const text = (msg.text ?? "").trim().slice(0, this.maxInbound);
-    if (!text) return this.local(msg.channel, "Brick reads text only. Text MENU to start.", "local");
+    if (!text) return this.local(msg.channel, "Lazy AI reads text only. Text MENU to start.", "local");
 
     const session = this.sessions.get(msg.from);
     if (session.busy) return this.local(msg.channel, BUSY, "busy");

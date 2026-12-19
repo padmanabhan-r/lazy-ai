@@ -42,7 +42,7 @@ export interface Brain {
 
 const CHANNEL_WORDS: Record<Channel, string> = {
   sms: "a plain text message (SMS)",
-  web: "a plain text message (SMS)",
+  web: "the Lazy AI app",
   whatsapp: "WhatsApp",
   telegram: "Telegram",
 };

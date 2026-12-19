@@ -159,7 +159,7 @@ f = Form([Field("total", "How much?", "money"), Field("who", "Who paid?", "pick"
   });
 
   it("renders every example the model is shown, cleanly", () => {
-    for (const ex of EXAMPLES) {
+    for (const ex of Object.values(EXAMPLES)) {
       const r = render(ex, "sms");
       expect(r.errors, ex).toEqual([]);
       expect(r.valid).toBe(true);

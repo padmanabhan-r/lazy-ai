@@ -99,7 +99,7 @@ describe("Engine", () => {
     await e.handle(sms("hi"));
     const out = await e.handle(sms("free text"));
     expect(out.source).toBe("error");
-    expect(out.messages[0]).toMatch(/garbled/);
+    expect(out.messages[0]).toMatch(/^That didn't work/);
     const again = await e.handle(sms("7"));
     expect(again.messages[0]).toMatch(/There's no 7/);
   });
@@ -126,7 +126,7 @@ describe("Engine", () => {
     await e.handle(sms("free text"));
     const third = await e.handle(sms("more"));
     expect(third.source).toBe("limited");
-    expect(third.messages[0]).toMatch(/That's a lot of texts/);
+    expect(third.messages[0]).toMatch(/That's a lot at once/);
     const fourth = await e.handle(sms("more"));
     expect(fourth.messages).toEqual([]);
     expect(logs.length).toBeGreaterThan(0);

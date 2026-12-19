@@ -1,7 +1,7 @@
 /**
  * The SMS renderer: OpenUI Lang in, text messages out.
  *
- * The model's answer is parsed by OpenUI's own parser against Brick's library, its expressions (the @Money and
+ * The model's answer is parsed by OpenUI's own parser against Lazy AI's library, its expressions (the @Money and
  * @Percent sums, the actions on each choice) are evaluated by OpenUI's evaluator, and then each component draws
  * itself as lines of text. Whatever can be replied to (numbered choices, a yes or no, a form) is collected so the
  * next text can be read against it.

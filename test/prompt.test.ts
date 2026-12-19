@@ -1,0 +1,40 @@
+import { describe, expect, it } from "vitest";
+import { EXAMPLES, systemPrompt } from "../src/prompt";
+import { render } from "../src/render";
+
+describe("the prompt", () => {
+  it("every example parses cleanly and renders", () => {
+    for (const [name, source] of Object.entries(EXAMPLES)) {
+      const r = render(source, "web");
+      expect(r.errors, name).toEqual([]);
+      expect(r.valid, name).toBe(true);
+    }
+  });
+
+  it("HOME offers six choices, the last \"Something else\"", () => {
+    const r = render(EXAMPLES.HOME, "web");
+    const labels = r.interaction.choices.map((c) => c.label);
+    expect(labels.length).toBe(6);
+    expect(labels.at(-1)).toBe("Something else");
+    for (const l of labels) expect(l.length).toBeLessThanOrEqual(28);
+  });
+
+  it("every example that asks something ends with exactly one thing to tap", () => {
+    for (const name of ["HOME", "MESSAGE_ASK", "MESSAGE_RESULT", "HEALTH"] as const) {
+      const i = render(EXAMPLES[name], "web").interaction;
+      const things = (i.choices.length ? 1 : 0) + (i.confirm ? 1 : 0) + (i.form ? 1 : 0);
+      expect(things, name).toBe(1);
+    }
+  });
+
+  it("the rules forbid open questions without choices", () => {
+    expect(systemPrompt()).toContain("Never ask an open question without Choices");
+  });
+
+  it("the rules ask for a full answer, as good as the best chat assistant", () => {
+    const p = systemPrompt();
+    expect(p).toContain("You are Lazy AI.");
+    expect(p).toMatch(/as well as the best chat assistant/);
+    expect(p).not.toMatch(/Brick|text message|SMS/);
+  });
+});
