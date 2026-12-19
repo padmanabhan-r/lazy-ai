@@ -7,14 +7,17 @@ import { loadTape } from "../src/tape-file";
 import { SAMPLE_TAPE } from "../src/tape";
 
 describe("the README", () => {
-  it("shows OpenUI Lang beside the exact text it renders to", () => {
+  it("shows OpenUI Lang beside the screen it draws, and the Lang parses cleanly", () => {
     const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
     const start = readme.indexOf("<table>");
     const table = readme.slice(start, readme.indexOf("</table>", start));
-    const [lang, text] = [...table.matchAll(/```\n([\s\S]*?)```/g)].map((m) => m[1]!.trim());
-    const r = render(lang!, "sms");
+    const lang = table.match(/```\n([\s\S]*?)```/)![1]!.trim();
+    const r = render(lang, "web");
     expect(r.errors).toEqual([]);
-    expect(r.text).toBe(text);
+    const titles = r.screen!.filter((b) => b.kind === "title").map((b) => (b as { text: string }).text);
+    expect(titles.length).toBeGreaterThan(0);
+    for (const title of titles) expect(table).toContain(title);
+    expect(table).toMatch(/<img src="assets\/screens\/[\w-]+\.jpg"/);
   });
 });
 

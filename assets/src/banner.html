@@ -4,73 +4,58 @@
 <meta charset="utf-8" />
 <!-- The README banner. Render at 2000x800 with headless Chrome, then save as assets/banner.jpg. -->
 <style>
-  :root {
-    --bg: #17191b; --bg-2: #202326; --line: #34383c; --ink: #e8ebe4; --ink-2: #aeb3aa; --ink-3: #7b8078;
-    --lcd: #b4c98a; --lcd-2: #c5d99c; --screen: #101213;
-  }
+  @font-face { font-family: "Iosevka Charon Mono"; font-weight: 400; src: url("../../public/app/fonts/iosevka-charon-mono-400-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Iosevka Charon Mono"; font-weight: 500; src: url("../../public/app/fonts/iosevka-charon-mono-500-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Iosevka Charon Mono"; font-weight: 700; src: url("../../public/app/fonts/iosevka-charon-mono-700-latin.woff2") format("woff2"); }
+  :root { --page: #f7f7f7; --paper: #fff; --ink: #0b0b0b; --ink-2: #474744; --line: #d6d6d0; --yellow: #f9c80e; }
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 2000px; height: 800px; overflow: hidden; }
-  body {
-    background:
-      radial-gradient(1100px 700px at 78% -10%, rgba(170, 196, 120, 0.16), transparent 60%),
-      radial-gradient(900px 600px at -5% 115%, rgba(120, 140, 100, 0.10), transparent 60%),
-      var(--bg);
-    color: var(--ink);
-    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    position: relative;
+  body { background: var(--page); color: var(--ink); font-family: "Iosevka Charon Mono", monospace; position: relative; }
+  .left { position: absolute; left: 110px; top: 92px; width: 860px; }
+  .mark { font-size: 44px; font-weight: 500; letter-spacing: 0.1em; margin-bottom: 64px; }
+  h1 { font-size: 64px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; }
+  h1 span { display: block; }
+  kbd { font: inherit; background: var(--ink); color: var(--page); padding: 0 12px; border-radius: 8px; }
+  p { margin-top: 34px; font-size: 27px; line-height: 1.5; color: var(--ink-2); width: 760px; }
+  .chips { display: flex; gap: 18px; margin-top: 40px; }
+  .chip { font-size: 23px; padding: 12px 22px; border-radius: 10px; border: 2px solid var(--ink); background: var(--paper); box-shadow: 0 4px 0 var(--ink); }
+  .chip.hot { background: var(--yellow); }
+  .paper {
+    position: absolute; left: 1010px; top: 128px; width: 600px; height: 590px; padding: 34px 34px 30px 58px;
+    background: radial-gradient(circle at 8px 10px, var(--page) 6px, transparent 6.5px) left top / 16px 26px repeat-y, var(--paper);
+    transform: rotate(-2.5deg); box-shadow: 14px 16px 0 rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0,0,0,0.08);
+    font-size: 20px; line-height: 1.75;
   }
-  .left { position: absolute; left: 120px; top: 130px; width: 900px; }
-  .mark { display: flex; align-items: center; gap: 22px; margin-bottom: 56px; }
-  .mark img { width: 76px; height: 76px; }
-  .mark span { font-size: 46px; font-weight: 800; letter-spacing: 0.02em; }
-  h1 { font-size: 70px; line-height: 1.02; letter-spacing: -0.03em; font-weight: 800; }
-  h1 em { font-style: normal; color: var(--lcd); }
-  p { margin-top: 34px; font-size: 30px; line-height: 1.42; color: var(--ink-2); width: 800px; }
-  p b { color: var(--lcd-2); }
-  .chips { display: flex; gap: 16px; margin-top: 40px; }
-  .chip { font-size: 24px; padding: 12px 24px; border-radius: 999px; border: 2px solid var(--line); background: var(--bg-2); color: var(--ink-2); font-weight: 600; }
-  .chip.hot { border-color: var(--lcd); color: var(--lcd-2); }
-
-  .code {
-    position: absolute; left: 1010px; top: 150px; width: 580px; padding: 28px 30px;
-    background: var(--screen); border: 2px solid var(--line); border-radius: 22px;
-    font: 19px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink-2);
-    transform: rotate(-3deg); box-shadow: 16px 18px 0 rgba(0, 0, 0, 0.45);
-  }
-  .code h2 { font: 700 18px/1 ui-sans-serif, system-ui; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 18px; }
-  .code .k { color: var(--lcd); }
-  .code .s { color: #d9d2a6; }
-  .code .a { color: #8fc7c0; }
+  .paper h2 { font-size: 21px; font-weight: 700; letter-spacing: 0.08em; padding-bottom: 12px; border-bottom: 2px dashed var(--line); margin-bottom: 20px; }
+  .paper pre { font: inherit; white-space: pre-wrap; }
+  .k, .c { font-weight: 700; } .s { color: var(--ink-2); }
   .phone {
-    position: absolute; left: 1610px; top: 80px; width: 330px;
-    transform: rotate(4deg); border-radius: 44px; overflow: hidden;
-    box-shadow: 18px 20px 0 rgba(0, 0, 0, 0.5), 0 0 0 2px var(--line);
+    position: absolute; left: 1600px; top: 70px; width: 330px; padding: 12px; background: #121212; border-radius: 52px;
+    transform: rotate(3deg); box-shadow: 16px 18px 0 rgba(0, 0, 0, 0.18);
   }
-  .phone img { display: block; width: 100%; }
+  .phone img { display: block; width: 100%; height: 590px; object-fit: cover; object-position: top; border-radius: 40px; }
 </style>
 </head>
 <body>
   <div class="left">
-    <div class="mark"><img src="../../public/icon.svg" alt="" /><span>Brick</span></div>
-    <h1>Apps for any phone.<br /><em>Even the one in the drawer.</em></h1>
-    <p>The AI answers in OpenUI Lang. Brick turns each screen into texts you can reply to. Reply <b>2</b> to press button 2.</p>
-    <div class="chips"><span class="chip hot">OpenUI Lang in, texts out</span><span class="chip">SMS · WhatsApp · Telegram</span></div>
+    <div class="mark">LAZY AI</div>
+    <h1><span>AI for people</span><span>too lazy to prompt.</span><span>It asks, you press <kbd>2</kbd>.</span></h1>
+    <p>No prompts, no chat box. The AI writes each answer as a small screen in OpenUI Lang, and you tap.</p>
+    <div class="chips"><span class="chip hot">OpenUI Lang in, a screen out</span><span class="chip">Looks up · reads photos · listens</span></div>
   </div>
-
-  <div class="code">
-    <h2>What the AI wrote</h2>
-<pre><span class="k">root</span> = Sms([title, card, menu])
-<span class="k">title</span> = Title(<span class="s">"Split the bill"</span>)
-<span class="k">card</span> = Card(<span class="s">"4 people, 18% tip"</span>,
-  [bill, tip, each])
-<span class="k">bill</span> = Fact(<span class="s">"Bill"</span>, <span class="a">@Money</span>(186.4))
-<span class="k">tip</span> = Fact(<span class="s">"Tip"</span>,
-  <span class="a">@Money</span>(<span class="a">@Percent</span>(186.4, 18)))
-<span class="k">each</span> = Fact(<span class="s">"Each pays"</span>,
-  <span class="a">@Money</span>((186.4 + <span class="a">@Percent</span>(186.4, 18)) / 4))
-<span class="k">menu</span> = Choices([up, again, home])</pre>
+  <div class="paper">
+    <h2>WHAT THE AI WROTE</h2>
+<pre><span class="k">root</span> = <span class="c">Sms</span>([title, ask, kitchen])
+<span class="k">title</span> = <span class="c">Title</span>(<span class="s">"What can I cook?"</span>)
+<span class="k">ask</span> = <span class="c">Text</span>(<span class="s">"Tell me what you have and I will give you a recipe with amounts and steps."</span>)
+<span class="k">kitchen</span> = <span class="c">Choices</span>([eggs, rice, chicken, veg, pasta, other])
+<span class="k">eggs</span> = <span class="c">Choice</span>(<span class="s">"Eggs and bread"</span>)
+<span class="k">rice</span> = <span class="c">Choice</span>(<span class="s">"Rice and dal"</span>)
+<span class="k">chicken</span> = <span class="c">Choice</span>(<span class="s">"Chicken"</span>)
+<span class="k">veg</span> = <span class="c">Choice</span>(<span class="s">"Only vegetables"</span>)
+<span class="k">pasta</span> = <span class="c">Choice</span>(<span class="s">"Pasta or noodles"</span>)
+<span class="k">other</span> = <span class="c">Choice</span>(<span class="s">"Something else"</span>)</pre>
   </div>
-
-  <div class="phone"><img src="../screens/phone-bill.jpg" alt="" /></div>
+  <div class="phone"><img src="banner-phone.jpg" alt="" /></div>
 </body>
 </html>

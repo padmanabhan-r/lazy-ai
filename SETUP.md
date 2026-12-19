@@ -1,142 +1,112 @@
-# Setting up Brick
+# Setting up Lazy AI
 
-From a fresh clone to Brick answering texts. The first part needs no accounts at all.
+From a fresh clone to Lazy AI on your phone. The first part needs no accounts at all.
 
 ## 1. What you need
 
 - **Node.js 22.9 or newer.** Check with `node -v`. Get it from [nodejs.org](https://nodejs.org).
 - **pnpm 10.** It comes with Node through Corepack: run `corepack enable` once.
-- Git.
+- Git, and Chrome or Safari to open the app.
 
 ## 2. Run it with no keys
 
 ```bash
-git clone https://github.com/padmanabhan-r/brick.git && cd brick
+git clone https://github.com/padmanabhan-r/lazy-ai.git && cd lazy-ai
 pnpm install
 pnpm start
 ```
 
-You should see:
+You should see these lines, each after the time:
 
 ```
-Brick is listening on http://127.0.0.1:8790
+Lazy AI is listening on http://localhost:8790
 brain: the sample conversation (no NEBIUS_API_KEY)
 channels: web
 ```
 
-Open **http://localhost:8790**. Press **Watch the sample**, or text the phone yourself: `hi`, then `1`, then any
-amount. The OpenUI Lang behind each reply shows beside the phone.
+Open **http://localhost:8790/app/** and tap. With no key, Lazy AI plays a sample recorded from the live model:
+pick **1** (Write a message for me), then **1** (My boss), then **1** for a message to your boss. Open **http://localhost:8790** for the landing page,
+with the app in a phone and the OpenUI Lang of each screen beside it.
 
 Run the tests:
 
 ```bash
-pnpm test        # 125 tests, no network
+pnpm test        # 178 tests, no network
 pnpm typecheck
-pnpm print       # the sample conversation, printed as texts
-pnpm print sms --lang   # with the OpenUI Lang behind each one
 ```
 
-## 3. Add the AI
+## 3. Add the live model
 
 1. Sign in at [tokenfactory.nebius.com](https://tokenfactory.nebius.com) and create an API key (**API keys** in the
    side menu).
-2. Make your settings file:
-
-   ```bash
-   cp .env.example .env        # Windows: copy .env.example .env
-   ```
-
-3. Put the key in `.env` as `NEBIUS_API_KEY=...`. Leave `AI_MODEL` as it is.
-4. Restart with `pnpm start`. The log now says `brain: Nebius, deepseek-ai/DeepSeek-V4.1-Flash-1017`, and the
-   page's **Live model** option turns on.
-
-The model costs about $0.30 per million tokens in and $1.20 out. A screen is a fraction of a cent.
-`MODEL_CALLS_PER_DAY` caps the whole server.
-
-Optional: `pnpm record` plays the sample's replies through the live model and saves what it writes to
-`recordings/`. Set `REPLAY_FILE=recordings/tape-....json` to make that the sample.
-
-## 4. Give it a public address
-
-The channels below need Brick on a public **https** address. Either deploy it (the `Dockerfile` runs it on port
-8790 on any container host), or tunnel to your own machine:
-
-```bash
-# Cloudflare's free tunnel (brew install cloudflared, or see developers.cloudflare.com)
-cloudflared tunnel --url http://localhost:8790
-# or: ngrok http 8790
-```
-
-Copy the `https://...` address it prints into `.env` as `PUBLIC_URL` (no slash at the end), set `TRUST_PROXY=1`,
-and restart.
-
-## 5. Telegram (works anywhere, no approval)
-
-1. In Telegram, message **@BotFather**, send `/newbot`, and pick a name and a username. It replies with a token.
-2. In `.env`:
+2. Make a file called `.env` in the project folder with this line:
 
    ```
-   TELEGRAM_BOT_TOKEN=123456:ABC...
-   TELEGRAM_WEBHOOK_SECRET=any-long-random-string
-   PUBLIC_TELEGRAM_BOT=YourBrickBot
+   NEBIUS_API_KEY=your-key
    ```
 
-   For the secret, `openssl rand -hex 24` makes a good one.
-3. Restart, then point the bot at Brick:
-
-   ```bash
-   pnpm telegram:webhook https://your-public-address
-   ```
-
-   It prints `{ ok: true, ... }` and the webhook address.
-4. Open your bot in Telegram and press **Start**. The home menu arrives with reply buttons.
-
-## 6. WhatsApp through Twilio's sandbox (minutes, no approval)
-
-1. Sign in to [console.twilio.com](https://console.twilio.com). Go to **Messaging > Try it out > Send a WhatsApp
-   message**.
-2. Note the sandbox number and your join phrase (`join some-words`). Send that phrase from WhatsApp to the number.
-3. Open **Sandbox settings**. Set **When a message comes in** to `https://your-public-address/twilio/whatsapp`,
-   method **POST**, and save.
-4. In `.env`, from the Console's home page (**Account Info**):
+3. Restart with `pnpm start`. The log now says:
 
    ```
-   TWILIO_ACCOUNT_SID=AC...
-   TWILIO_AUTH_TOKEN=...
-   PUBLIC_WHATSAPP_NUMBER=+1 415 523 8886
-   PUBLIC_WHATSAPP_JOIN=join some-words
+   brain: Nebius, deepseek-ai/DeepSeek-V4.1-Flash-1017
+   tools: today, weather (no TAVILY_API_KEY, so no web search); photos: google/gemma-3-27b-it
    ```
 
-5. Restart and text `hi` on WhatsApp.
+4. Open the app, tap **Type instead** and ask "Will it rain in Mumbai tomorrow?". Under the answer, the screen
+   says it looked up the weather in Mumbai.
 
-Each person must send the join phrase first, and the sandbox forgets them after three days. That suits a demo.
+The same key reads photos. The screen writer costs about $0.30 per million tokens in and $1.20 out, so a screen
+costs about a tenth of a cent. The photo reader costs $0.10 in and $0.30 out. `MODEL_CALLS_PER_DAY` caps the whole
+server (default 1500).
 
-## 7. Plain texts through Twilio
+## 4. Add web search (optional)
 
-Use a **new** number for Brick. Don't repoint a number another app relies on.
+1. Sign in at [app.tavily.com](https://app.tavily.com) and copy your API key from the overview page. The free plan
+   has 1,000 searches a month.
+2. Add `TAVILY_API_KEY=your-key` to `.env` and restart. The `tools:` line now lists `search_web`.
+3. Ask "What time does the Shatabdi from Chennai to Mysuru leave?". The screen names what it searched.
 
-1. **Phone Numbers > Manage > Buy a number**, with SMS ticked.
-2. Open the number. Under **Messaging configuration**, set **A message comes in** to **Webhook**,
-   `https://your-public-address/twilio/sms`, **HTTP POST**, and save.
-3. `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` in `.env` as above, and `PUBLIC_SMS_NUMBER` to show it on the page.
+Weather comes from [Open-Meteo](https://open-meteo.com), which needs no key.
 
-Carrier rules apply before texts are delivered. A US long code needs **A2P 10DLC** registration, a toll-free number
-needs **toll-free verification**, and both take days. Other countries have their own rules. Twilio's console walks
-you through them under **Messaging > Regulatory compliance**.
+## 5. Put it on your phone
+
+The microphone and installing the app need an **https** address (`localhost` counts, a home network address does
+not). Either:
+
+- **Deploy it.** The `Dockerfile` runs it on port 8790 on any container host. On Railway: create a project from this
+  repository, add `NEBIUS_API_KEY` (and `TAVILY_API_KEY`) under **Variables**, and open **Settings → Networking →
+  Generate Domain**. The `Dockerfile` already sets `HOST=0.0.0.0` and `TRUST_PROXY=1`.
+- **Or open a tunnel** from your computer while `pnpm start` runs:
+
+  ```bash
+  cloudflared tunnel --url http://localhost:8790   # brew install cloudflared
+  # or: ngrok http 8790
+  ```
+
+Open `https://your-address/app/` on the phone. In Chrome on Android, the menu offers **Install app**. In Safari on
+iPhone, tap **Share → Add to Home Screen**. Lazy AI then opens full screen from its own icon.
+
+## 6. Record your own sample (optional)
+
+`pnpm record` plays the sample's taps through the live model and saves what it writes to `recordings/`. Set
+`REPLAY_FILE=recordings/tape-....json` in `.env` to play that instead of `tapes/sample.json`.
 
 ## What each setting does
 
-| Setting | What it's for |
+| Setting | What it does |
 |---|---|
-| `NEBIUS_API_KEY` | The AI. Without it, every channel answers with the sample |
-| `AI_MODEL`, `AI_MAX_TOKENS` | Which model, and its answer budget (at least 1500) |
-| `PUBLIC_URL` | Your https address. Twilio signatures are checked against it |
-| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | Turn on `/twilio/sms` and `/twilio/whatsapp`, check signatures, send slow answers |
-| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET` | Turn on `/telegram/webhook` and check each update |
-| `PUBLIC_SMS_NUMBER`, `PUBLIC_WHATSAPP_*`, `PUBLIC_TELEGRAM_BOT` | Shown on the phone page so visitors can text Brick |
-| `LIMIT_PER_MINUTE`, `LIMIT_PER_HOUR`, `LIMIT_PER_DAY` | Texts each sender may send |
-| `MODEL_CALLS_PER_DAY` | AI calls for the whole server, per UTC day |
-| `SMS_MAX_SEGMENTS` | Longest plain text before a reply is cut into several |
+| `NEBIUS_API_KEY` | The live model and photo reading. Without it, the sample plays |
+| `TAVILY_API_KEY` | Web search. Without it, the model still has the date and the weather |
+| `PHOTOS` | `0` turns photo reading off |
+| `PHOTO_MODEL` | The photo reader (default `google/gemma-3-27b-it`) |
+| `AI_MODEL`, `AI_MAX_TOKENS` | The screen writer (default `deepseek-ai/DeepSeek-V4.1-Flash-1017`) and its answer budget (default 2500) |
+| `MODEL_CALLS_PER_DAY` | Model calls for the whole server, per UTC day (default 1500) |
+| `LIMIT_PER_MINUTE`, `LIMIT_PER_HOUR`, `LIMIT_PER_DAY` | Turns each person may take (defaults 12, 40, 150) |
+| `PORT`, `HOST` | Where the server listens (default `127.0.0.1:8790`; use `HOST=0.0.0.0` on a host) |
+| `TRUST_PROXY` | `1` behind a host's proxy or a tunnel |
+| `REPLAY_FILE` | A recorded sample to play instead of `tapes/sample.json` |
+| `LOG_SALT` | Salt for the one-way tags in the logs (random on each start if unset) |
+| `PUBLIC_URL`, `TWILIO_*`, `TELEGRAM_*`, `PUBLIC_SMS_NUMBER`, `PUBLIC_WHATSAPP_*`, `PUBLIC_TELEGRAM_BOT`, `SMS_MAX_SEGMENTS` | Text-message channels the server also has, off unless set. Each is read in `src/server.ts` and `src/channels/` |
 
 ## When something goes wrong
 
@@ -145,12 +115,12 @@ you through them under **Messaging > Regulatory compliance**.
 | `pnpm: command not found` | Run `corepack enable`, then open a new terminal |
 | `bad option: --env-file-if-exists` | Your Node is older than 22.9. Update it |
 | Port 8790 is in use | `PORT=8791 pnpm start` (Windows PowerShell: `$env:PORT=8791; pnpm start`) |
-| The Live model option is greyed out | `NEBIUS_API_KEY` is not in `.env`, or the server wasn't restarted |
-| Every text answers "couldn't reach its brain" | The Nebius key is wrong or out of credit. The server log shows the error |
-| Twilio gets a 403 | `PUBLIC_URL` doesn't match the address Twilio posts to, character for character, `https` included |
-| Twilio shows error 11200 or 11205 | The server isn't reachable from the internet. Check the tunnel is still running |
-| Twilio texts never arrive in the US | The number isn't registered for A2P 10DLC or toll-free verification yet |
-| Telegram stays silent | Run `pnpm telegram:webhook https://...` again and read `last error` |
-| Telegram gets a 403 | `TELEGRAM_WEBHOOK_SECRET` changed since the webhook was set. Set the webhook again |
-| WhatsApp stays silent | Send the join phrase again: the sandbox forgets you after three days |
-| "That's a lot of texts" | The per-sender limit. Wait, or raise `LIMIT_PER_MINUTE` |
+| The log still says "the sample conversation" | `NEBIUS_API_KEY` is not in `.env`, or the server wasn't restarted |
+| "Lazy AI couldn't reach its brain just now" | The Nebius key is wrong or out of credit. The server log shows the error |
+| The log says "no web search" | `TAVILY_API_KEY` is missing from `.env` |
+| No **Say it** or **Install app** on the phone | The page isn't on https. Use a deployed address or a tunnel |
+| No **Show a photo** | There is no `NEBIUS_API_KEY`, or `PHOTOS=0` is set |
+| **Say it** is missing in one browser | That browser has no speech recognition. Chrome and Safari do |
+| **Read it to me** is missing | The phone has no voice for the chosen language. Add one in the phone's settings |
+| "That's a lot at once" | The per-person limit. Wait, or raise `LIMIT_PER_MINUTE` |
+| "Lazy AI has used up today's thinking" | `MODEL_CALLS_PER_DAY` is used up. It resets at midnight UTC |

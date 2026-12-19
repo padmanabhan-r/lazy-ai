@@ -1,241 +1,160 @@
 <div align="center">
 
-<img src="assets/banner.jpg" width="100%" alt="Brick: apps for any phone, even the one in the drawer. On the left, the headline. On the right, the OpenUI Lang the AI wrote for a bill split, and a phone showing the text message it became." />
+<img src="assets/banner.jpg" width="100%" alt="Lazy AI: AI for people too lazy to prompt. It asks, you press 2. On the left, the headline. In the middle, the OpenUI Lang the AI wrote for a 'What can I cook?' screen. On the right, a phone showing that screen with big numbered choices." />
 
-# Brick
+# Lazy AI
 
-**Apps for any phone, by text message.**
+**AI for people too lazy to prompt. It asks, you press 2.**
 
-[![Set up and run](https://img.shields.io/badge/Set_up_and_run-SETUP.md-b4c98a?style=for-the-badge&logo=gnubash&logoColor=1c2414)](SETUP.md)
-[![Try it without a phone](https://img.shields.io/badge/Try_it-without_a_phone-aeb3aa?style=for-the-badge&logo=googlechrome&logoColor=17191b)](#try-it-without-a-phone)
-[![Build log](https://img.shields.io/badge/Build_log-devlog.md-34383c?style=for-the-badge&logo=readthedocs&logoColor=white)](devlog.md)
+[![Open the app](https://img.shields.io/badge/Open_the_app-live-f9c80e?style=for-the-badge&logo=googlechrome&logoColor=0b0b0b)](https://lazy-ai-production-e4afb6f0.up.railway.app/app/)
+[![See the OpenUI](https://img.shields.io/badge/See_the_OpenUI-landing_page-0b0b0b?style=for-the-badge&logo=htmx&logoColor=white)](https://lazy-ai-production-e4afb6f0.up.railway.app/)
+[![Set up and run](https://img.shields.io/badge/Set_up_and_run-SETUP.md-474744?style=for-the-badge&logo=gnubash&logoColor=white)](SETUP.md)
+[![Build log](https://img.shields.io/badge/Build_log-devlog.md-d6d6d0?style=for-the-badge&logo=readthedocs&logoColor=0b0b0b)](devlog.md)
 
-[![Burn The Chat](https://img.shields.io/badge/Burn_The_Chat-OpenUI_buildathon-b4c98a?style=flat-square&labelColor=17191b)](https://www.burnthechat.com/)
-![Track](https://img.shields.io/badge/track-Wildcard-c5d99c?style=flat-square&labelColor=17191b)
-![Renders](https://img.shields.io/badge/renders-OpenUI_Lang-e8ebe4?style=flat-square&labelColor=17191b)
-![Channels](https://img.shields.io/badge/channels-SMS_%C2%B7_WhatsApp_%C2%B7_Telegram_%C2%B7_web-aeb3aa?style=flat-square&labelColor=17191b)
-![Tests](https://img.shields.io/badge/tests-125_passing-3fb950?style=flat-square&labelColor=17191b)
-[![License](https://img.shields.io/badge/license-MIT-7b8078?style=flat-square&labelColor=17191b)](LICENSE)
+[![Burn The Chat](https://img.shields.io/badge/Burn_The_Chat-OpenUI_buildathon-f9c80e?style=flat-square&labelColor=0b0b0b)](https://www.burnthechat.com/)
+![Renders](https://img.shields.io/badge/renders-OpenUI_Lang-f7f7f7?style=flat-square&labelColor=0b0b0b)
+![Installs](https://img.shields.io/badge/installs_as-a_PWA-d6d6d0?style=flat-square&labelColor=0b0b0b)
+![Languages](https://img.shields.io/badge/languages-7_Indian-d6d6d0?style=flat-square&labelColor=0b0b0b)
+![Tests](https://img.shields.io/badge/tests-178_passing-3fb950?style=flat-square&labelColor=0b0b0b)
+[![Live](https://img.shields.io/badge/live-railway.app-474744?style=flat-square&labelColor=0b0b0b)](https://lazy-ai-production-e4afb6f0.up.railway.app/)
+[![License](https://img.shields.io/badge/license-MIT-474744?style=flat-square&labelColor=0b0b0b)](LICENSE)
 
 <table align="center">
 <tr>
-<td align="center" valign="top" width="145">
+<td align="center" valign="top" width="170">
 <img src="assets/logos/openui.svg" width="56" height="56" alt="OpenUI" /><br />
 <b>OpenUI</b><br />
 <sub>The screens. The AI writes OpenUI Lang, and OpenUI parses it.</sub>
 </td>
-<td align="center" valign="top" width="145">
+<td align="center" valign="top" width="170">
 <img src="assets/logos/nebius.svg" width="56" height="56" alt="Nebius" /><br />
 <b>Nebius Token Factory</b><br />
-<sub>The AI. DeepSeek V4.1 Flash writes every live screen.</sub>
+<sub>The models. One writes screens, one reads photos.</sub>
 </td>
-<td align="center" valign="top" width="145">
-<img src="assets/logos/twilio.svg" width="56" height="56" alt="Twilio" /><br />
-<b>Twilio</b><br />
-<sub>The plain texts. Webhooks in, TwiML and API replies out.</sub>
-</td>
-<td align="center" valign="top" width="145">
-<img src="assets/logos/whatsapp.svg" width="56" height="56" alt="WhatsApp" /><br />
-<b>WhatsApp</b><br />
-<sub>The chat app. The same screens, with bold for headings.</sub>
-</td>
-<td align="center" valign="top" width="145">
-<img src="assets/logos/telegram.svg" width="56" height="56" alt="Telegram" /><br />
-<b>Telegram</b><br />
-<sub>The bot. Choices arrive as real reply buttons.</sub>
+<td align="center" valign="top" width="170">
+<img src="assets/logos/deepseek.svg" width="56" height="56" alt="DeepSeek" /><br />
+<b>DeepSeek V4.1 Flash</b><br />
+<sub>The writer. Every screen, and every lookup it asks for.</sub>
 </td>
 </tr>
 </table>
 
-![Node](https://img.shields.io/badge/Node-22+-5fa04e?style=flat-square&logo=nodedotjs&logoColor=white&labelColor=17191b)
-![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?style=flat-square&logo=typescript&logoColor=white&labelColor=17191b)
-![Fastify](https://img.shields.io/badge/Fastify-5-e8ebe4?style=flat-square&logo=fastify&logoColor=white&labelColor=17191b)
-![Vitest](https://img.shields.io/badge/Vitest-5-6e9f18?style=flat-square&logo=vitest&logoColor=white&labelColor=17191b)
-![Zod](https://img.shields.io/badge/Zod-4-3e67b1?style=flat-square&logo=zod&logoColor=white&labelColor=17191b)
+![Node](https://img.shields.io/badge/Node-22+-5fa04e?style=flat-square&logo=nodedotjs&logoColor=white&labelColor=0b0b0b)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?style=flat-square&logo=typescript&logoColor=white&labelColor=0b0b0b)
+![Fastify](https://img.shields.io/badge/Fastify-5-f7f7f7?style=flat-square&logo=fastify&logoColor=white&labelColor=0b0b0b)
+![Vitest](https://img.shields.io/badge/Vitest-5-6e9f18?style=flat-square&logo=vitest&logoColor=white&labelColor=0b0b0b)
+![Zod](https://img.shields.io/badge/Zod-4-3e67b1?style=flat-square&logo=zod&logoColor=white&labelColor=0b0b0b)
 
 </div>
 
-It's late. Dinner is over, four of you are squinting at a bill for $186.40, and the only phone with signal is
-the old one from the drawer. No apps. No data. Just texts.
+Your mother wants to know if it will rain in Mysuru tomorrow. Your uncle has a bill he can't make sense of. Your
+neighbour needs a message for her boss, because she's sick today.
 
-So you text Brick.
+None of them will type a prompt. Most of them never will. A blank box with a blinking cursor asks you to know what
+to say, how to say it, and what the AI can do. That's a lot to ask of someone who just wants an answer.
 
-```
-BRICK
-Little apps by text. Pick one, or just text what you need.
+Lazy AI turns it around. **It asks, and you press a number.** Every answer arrives as a small screen: a title, a few
+facts, a card, and big numbered choices for what you'd want next. Tap 2. Or show it a photo. Or say it out loud.
+Typing is always there, and never needed.
 
-1) Split a bill
-2) Cook with what I have
-3) Pub quiz, 3 questions
-Reply 1, 2 or 3
-```
+Behind every screen, the AI has written a tiny app in OpenUI Lang. Lazy AI parses it with OpenUI and draws it, one
+screen at a time, in your language. When the answer needs today's facts, the AI looks them up first, and tells you
+where they came from.
 
-You reply `1`. Brick asks how much the bill was, then how many of you, then the tip. One question per text.
-Then it hands you the answer, worked out to the cent:
+Lazy AI is an entry in **Burn The Chat**, the OpenUI buildathon.
 
-```
-SPLIT THE BILL
---- 4 people, 18% tip ---
-Bill: $186.40
-Tip: $33.55
-Each pays: $54.99
-
-1) Round each up
-2) Split another bill
-3) Main menu
-Reply 1, 2 or 3
-```
-
-Reply `1` and everyone pays a round $55. Reply `two` or `the second one` and it still knows what you meant.
-
-That's Brick. You text it, and the AI answers with an interface, not a paragraph. There are choices to pick,
-short forms, cards and progress bars, all made of plain text. Reply `2` and you've pressed button 2. It works on a
-flip phone from 2005, on WhatsApp and on Telegram.
-
-Brick is an entry in **Burn The Chat**, the OpenUI buildathon, in the Wildcard track.
-
-**For the judges:** clone it, run `pnpm install && pnpm start`, open `http://localhost:8790` and press
-**Watch the sample**. No keys, no phone, no account. [Set up and run](SETUP.md) has the rest.
+**For the judges:** open the [live app](https://lazy-ai-production-e4afb6f0.up.railway.app/app/) on your phone and
+tap. Or open the [landing page](https://lazy-ai-production-e4afb6f0.up.railway.app/) on a laptop to watch the
+OpenUI Lang change beside the phone as you tap. To run it yourself, `pnpm install && pnpm start` plays a recorded
+sample with no keys at all. [Set up and run](SETUP.md) has the rest.
 
 ## How it works
 
-For every reply, the AI writes a screen in [OpenUI Lang](https://www.openui.com/docs), the compact UI language from
-OpenUI. Brick's renderer turns that screen into text messages.
-
-This is what the model wrote for the bill above, next to what the phone received:
-
-<table>
-<tr><th>The model writes OpenUI Lang</th><th>The phone gets a text</th></tr>
-<tr>
-<td>
-
-```
-root = Sms([title, card, menu])
-title = Title("Split the bill")
-card = Card("4 people, 18% tip", [bill, tip, each])
-bill = Fact("Bill", @Money(186.4))
-tip = Fact("Tip", @Money(@Percent(186.4, 18)))
-each = Fact("Each pays",
-  @Money((186.4 + @Percent(186.4, 18)) / 4))
-menu = Choices([up, again, home])
-up = Choice("Round each up")
-again = Choice("Split another bill")
-home = Choice("Main menu", @StartOver())
-```
-
-</td>
-<td>
-
-```
-SPLIT THE BILL
---- 4 people, 18% tip ---
-Bill: $186.40
-Tip: $33.55
-Each pays: $54.99
-
-1) Round each up
-2) Split another bill
-3) Main menu
-Reply 1, 2 or 3
-```
-
-</td>
-</tr>
-</table>
-
-The phone page shows the same thing as it happens: the conversation in the middle, and beside it the OpenUI Lang
-behind the last reply and what it cost in texts.
-
-<img src="assets/screens/web-bill.jpg" width="100%" alt="The Brick phone page. On the left, the headline and the Watch the sample button. In the middle, a phone showing the bill split result. On the right, the OpenUI Lang the screen was written in, marked as parsed cleanly, and its cost: one text, one segment." />
-
-A few things happen on the way:
-
-1. **OpenUI parses it.** Brick uses OpenUI's own parser and evaluator from `@openuidev/lang-core`, with a component
-   library built for text messages. Nothing is scraped out of prose.
-2. **The sums are done by the renderer, not the model.** `@Money`, `@Percent` and plain `+ - * /` are evaluated by
-   OpenUI as the screen is drawn. The model says how to work out the amount, and the arithmetic is exact.
-3. **Choices become numbers.** Each `Choice` is numbered, and a reply of `2`, `two`, `#2`, `the second one` or the
-   words of the label presses it. A number that isn't on the screen gets a quick "There's no 7 on this one" with no
-   AI call.
-4. **Forms are asked one question per text.** A `Form` never reaches the phone as a form. Brick asks each field in
-   turn and checks the answer: amounts, numbers, percents, yes or no, a pick from a list. When the last answer is
-   in, the model gets them all at once. Three questions cost one AI call, not three.
-5. **It fits the line.** Curly quotes, long dashes and emoji are swapped for plain characters, so a text stays in
-   the GSM alphabet: 160 characters a segment instead of 70. A long reply is cut between paragraphs into numbered
-   texts, and the choices always stay together. Hindi stays Hindi.
-6. **Each channel gets its own look.** Capitals on a plain text, bold on WhatsApp, bold and real reply buttons on
-   Telegram.
+1. **You open it and pick.** The first screen offers six things to start with. There's no box to fill, just
+   numbers. The first time, you choose your language: English, Hindi, Kannada, Tamil, Telugu, Bengali or Marathi.
+2. **The AI writes a screen, not a paragraph.** DeepSeek V4.1 Flash answers in OpenUI Lang: a `Title`, some
+   `Text`, `Facts`, a `Card`, and `Choices` for what comes next. Lazy AI parses it with OpenUI's `createParser`,
+   evaluates it with `evaluateRoot`, and draws it as an app screen.
+3. **It looks things up before it answers.** When the question needs a live fact, the model calls a tool first:
+   today's date, the weather from Open-Meteo, or a web search through Tavily. The screen says what it looked up.
+   It is told never to state a price, a time, the news or the weather it did not look up.
+4. **Show it, say it, or tap it.** A photo of a bill or a form is read by Gemma 3 27B, then explained on a screen.
+   The microphone turns speech into a reply. Read aloud speaks the screen in your language.
+5. **Every answer is something you can use.** Copy it, share it, or try again for a fresh one. Back and Start over
+   are always one tap away.
 
 <table align="center">
 <tr>
-<td align="center" valign="top" width="33%"><img src="assets/screens/phone-menu.jpg" width="100%" alt="The home menu as a text: Brick, little apps by text, three numbered choices and Reply 1, 2 or 3." /><br /><sub><b>The menu.</b> Three apps in one text.</sub></td>
-<td align="center" valign="top" width="33%"><img src="assets/screens/phone-form.jpg" width="100%" alt="The bill form asking how many people are paying, after the amount was answered." /><br /><sub><b>The form.</b> One question per text, no AI call.</sub></td>
-<td align="center" valign="top" width="33%"><img src="assets/screens/phone-rounded.jpg" width="100%" alt="The rounded-up result: each pays $55.00, you collect $220.00, the tip becomes $33.60, with a line ready for the group chat." /><br /><sub><b>Round each up.</b> Reply 1, sums redone.</sub></td>
+<td align="center" valign="top" width="25%"><b>Start here</b><br /><br /><img src="assets/screens/app-home.jpg" width="200" alt="The Lazy AI home screen: 'No typing needed. Tap what you need.' and six numbered choices." /></td>
+<td align="center" valign="top" width="25%"><b>Will it rain tomorrow?</b><br /><br /><img src="assets/screens/app-weather.jpg" width="200" alt="Rain in Mysuru: chance of rain 0%, 17 to 28 degrees, cloudy, with a line saying it was looked up from open-meteo.com." /></td>
+<td align="center" valign="top" width="25%"><b>A photo of a bill</b><br /><br /><img src="assets/screens/app-photo.jpg" width="200" alt="A sample electricity bill read from a photo: account, units used, amount due and due date, with how many days are left." /></td>
+<td align="center" valign="top" width="25%"><b>A message to the boss</b><br /><br /><img src="assets/screens/app-message.jpg" width="200" alt="A sick-day message to a boss, with Copy and Share, and choices to make it shorter or more polite." /></td>
+</tr>
+</table>
+
+### One answer, two ways to read it
+
+The landing page puts the real app in a phone and shows, beside it, exactly what the AI wrote for the screen on it.
+Tap in the phone and the paper changes.
+
+<img src="assets/screens/landing.jpg" width="100%" alt="The Lazy AI landing page: the pitch on the left, the live app in a phone in the middle, and a paper strip headed 'What the AI wrote' with the OpenUI Lang of the screen on the phone." />
+
+This is the screen from the banner, word for word. The model wrote the left side. Lazy AI drew the right side.
+
+<table>
+<tr><th>The model writes OpenUI Lang</th><th>Lazy AI draws "What can I cook?"</th></tr>
+<tr>
+<td valign="top">
+
+```
+root = Sms([title, ask, kitchen])
+title = Title("What can I cook?")
+ask = Text("Tell me what you have and I will give you a recipe with amounts and steps.")
+kitchen = Choices([eggs, rice, chicken, veg, pasta, other])
+eggs = Choice("Eggs and bread")
+rice = Choice("Rice and dal")
+chicken = Choice("Chicken")
+veg = Choice("Only vegetables")
+pasta = Choice("Pasta or noodles")
+other = Choice("Something else")
+```
+
+</td>
+<td valign="top" align="center"><img src="assets/screens/app-cook.jpg" width="240" alt="The 'What can I cook?' screen: the question in large type, then Eggs and bread, Rice and dal, Chicken as big numbered rows." /></td>
 </tr>
 </table>
 
 ### The components
 
-| Component | On the phone |
+| Component | On the screen |
 |---|---|
-| `Title` | A heading in capitals |
-| `Text` | A line or two of plain text |
-| `Fact`, `Facts` | `Label: value` lines |
-| `List` | `- item` lines, or numbered steps |
-| `Card` | A heading in dashes with its lines beneath |
-| `Divider` | A thin line between two parts of a long text |
-| `Meter` | `Score: #######--- 7/10` |
+| `Title` | The heading at the top of the pass |
+| `Text` | A line or two in easy reading type |
+| `Fact`, `Facts` | Labelled values in a grid, like a ticket |
+| `List` | Bullets, or numbered steps |
+| `Card` | A boxed part with its own heading, like a drafted message |
+| `Divider` | A rule between two parts of a long answer |
+| `Meter` | A bar with a score, like 7 of 10 |
 | `Link` | A labelled web address |
-| `Choices`, `Choice` | Numbered options and a "Reply 1, 2 or 3" line |
-| `Confirm` | A question and "Reply YES or NO" |
-| `Form`, `Field` | Questions asked one text at a time |
-
-The model is taught these from the library itself: OpenUI writes the component signatures into the system prompt,
-and Brick adds a few rules about writing for a small screen.
-
-## Try it without a phone
-
-Run Brick and open `http://localhost:8790`. There's a phone on the page. Text it, tap the quick replies, or press
-**Watch the sample** and it texts itself. Beside the phone you can see the OpenUI Lang behind every reply and how
-many SMS segments it cost.
-
-The sample needs no keys. Its screens are written in the same OpenUI Lang the model writes and played through the
-real renderer, so the bill splitter does real sums on whatever numbers you type. With a Nebius key on the server,
-switch to **Live model** and the AI writes every screen. `pnpm record` saves a fresh sample from the live model.
-
-<img src="assets/screens/web-quiz.jpg" width="100%" alt="The phone page at the end of the pub quiz: a Final score text with a meter of hashes reading 3/3, and beside it the OpenUI Lang with the Meter component." />
-
-## Where it runs
-
-| Channel | Webhook | Notes |
-|---|---|---|
-| Plain text (SMS) | `POST /twilio/sms` | A Twilio number. TwiML reply, one `<Message>` per text |
-| WhatsApp | `POST /twilio/whatsapp` | Twilio's WhatsApp sandbox or a WhatsApp sender |
-| Telegram | `POST /telegram/webhook` | A bot from @BotFather. Choices show as reply buttons |
-| Browser | `POST /api/phone` | The phone page, sample or live |
-
-One engine sits behind all of them. It keeps each conversation in memory, for six hours of quiet. Each sender gets
-a few texts a minute. The server has a daily cap on AI calls. Phone numbers never reach the logs: a sender is
-logged as a short one-way tag.
-
-If the model takes longer than Twilio will wait, Brick answers the webhook empty and sends the texts through
-Twilio's API as soon as they're ready.
+| `Choices`, `Choice` | Big numbered rows to tap |
+| `Confirm` | Yes and No |
+| `Form`, `Field` | Questions asked one at a time, with the right keyboard for each |
 
 ## Real runs
 
-Measured on 18 December 2026 on a laptop, with the free sample and no model calls. The sample's own 17-reply script,
-read from `GET /api/info`, was posted one reply at a time to `POST /api/phone` on a local server.
+All measured on 19 December 2026 against the live model, by walking the app in headless Chrome at 390 by 844.
+Nothing here is scripted.
 
-| What was measured | Result |
+| What was asked | What happened |
 |---|---|
-| Screens written in OpenUI Lang | 15, and all 15 parsed and rendered with no errors |
-| Form questions | 2 of the 17 replies came from the `Form` itself, with no AI call |
-| Texts sent | 17 texts, 21 SMS segments, every one in the GSM alphabet |
-| Longest reply | 2 segments (the rounded-up bill, the recipe steps) |
-| Server round trip per reply | 3 ms at most |
-| The bill: `$186.40`, `four` people, `18` | Tip $33.55, each pays $54.99. Rounded up: $55.00 each, $220.00 collected, tip $33.60 |
-| The quiz: `3`, `160`, `nokia` | 3 of 3, drawn by `Meter` as `##########` |
-| `pnpm test` | 125 tests in 10 files, all passing in under a second, no network |
+| Home, then "Write a message for me", "My boss", "I'm sick today" | Three screens in 1.1, 1.3 and 1.9 s. The message kept `[boss's name]` and `[your name]` as blanks instead of inventing them |
+| "Will it rain in Mysuru tomorrow?" | Looked up the weather and the date, 4.4 s. Named open-meteo.com on the screen |
+| "What time does the Shatabdi from Chennai to Mysuru leave?" (live server) | Searched the web and checked the date, 6.1 s. 06:00 departure, the stops, "does not run on Wednesdays", sources named |
+| A photo of a sample electricity bill (live server) | Read and explained in 10.5 s end to end: amount, due date, and "9 days from today" |
+| Try again | A fresh screen in place, 2.8 s |
+| 30 live screens in an earlier run | 30 of 30 parsed and drew with no errors. Median 1.7 s, slowest one in ten 2.7 s |
+| Cost per screen | About $0.001 for a plain screen (3.1k to 3.4k tokens in, 110 to 250 out). About $0.003 when it looks something up first |
+| `pnpm test` | 178 tests, no network |
 | `pnpm typecheck` | Clean |
 
 ## The tech, part by part
@@ -243,100 +162,96 @@ read from `GET /api/info`, was posted one reply at a time to `POST /api/phone` o
 | Part | Built with | What it does |
 |---|---|---|
 | Screen language | OpenUI Lang, `@openuidev/lang-core` 1.3.0: `createParser`, `evaluateRoot` | Parses the model's screen and evaluates its expressions. `src/render.ts` |
-| Component library | `createLibrary`, `defineComponent`, `defineFunction`, `defineAction` | The components above, the `@Money` and `@Percent` functions and the `@StartOver` action, each drawn as text. `src/library.ts` |
-| Model instructions | `generateSystemPrompt` | Writes the component signatures into the system prompt, plus Brick's small-screen rules. `src/prompt.ts` |
-| AI | `deepseek-ai/DeepSeek-V4.1-Flash-1017` on [Nebius Token Factory](https://tokenfactory.nebius.com), through the `openai` 7 SDK at `api.tokenfactory.nebius.com/v1` | Writes each live screen. Temperature 0.3, 2500 tokens by default. `src/brain.ts` |
-| Reply reading | Own code | `2`, `two`, `#2`, `the second one`, `yep`, or the words of a label. `src/reply.ts`, `src/words.ts` |
-| Forms | Own code | One question per text, each answer checked, then one AI call. `src/form.ts` |
-| Fitting the line | Own code | GSM alphabet, segment counts, cutting long replies, the look per channel. `src/sms.ts`, `src/style.ts` |
-| Conversations | Own code | One per sender, in memory, gone after six hours of quiet. `src/session.ts`, `src/engine.ts` |
-| Limits and privacy | Own code | 12 texts a minute, 40 an hour and 150 a day per sender, 1500 AI calls a day per server, and senders logged as a salted one-way tag. `src/limits.ts`, `src/privacy.ts` |
-| Channels | Twilio Messaging (SMS, WhatsApp), the Telegram Bot API | Webhooks with signature and secret checks. `src/channels/twilio.ts`, `src/channels/telegram.ts` |
-| Phone page | HTML, CSS and plain JavaScript | The phone, the sample player and the OpenUI Lang panel. `public/`, `src/channels/web.ts` |
-| Sample | OpenUI Lang screens joined by replies | Plays with no key, through the real renderer. `src/tape.ts`, `src/replay.ts` |
-| Server | Node 22, TypeScript 7, Fastify 5, Zod 4 | One process for the page, the API and every webhook. `src/server.ts`, `src/app.ts` |
-| Tests | Vitest 5 | 125 tests over the renderer, reply reading, forms, segments, limits, the engine, the sample, every channel and this README. `test/` |
-| Deploy | `Dockerfile` on `node:22-slim` | Runs it on port 8790 on any container host |
+| Component library | `createLibrary`, `defineComponent`, `defineFunction`, `defineAction` | The components above, the `@Money` and `@Percent` functions and the `@StartOver` action. `src/library.ts` |
+| Model instructions | `generateSystemPrompt` | Writes the component signatures into the system prompt, with the rules for small screens, lookups and photos. `src/prompt.ts` |
+| Screens to draw | Own code | Turns the evaluated OpenUI tree into screen blocks the app draws. `src/screen.ts` |
+| The writer | `deepseek-ai/DeepSeek-V4.1-Flash-1017` on [Nebius Token Factory](https://tokenfactory.nebius.com), through the `openai` 7 SDK | Writes every screen. Temperature 0.3, 2500 tokens, up to 3 rounds of tool calls. `src/brain.ts` |
+| Lookups | OpenAI-style tool calling: `today`, `weather` from [Open-Meteo](https://open-meteo.com) (free, no key), `search_web` from [Tavily](https://tavily.com) | Live facts before the answer, each named on the screen. `src/tools.ts` |
+| Photos | `google/gemma-3-27b-it` on Nebius Token Factory | Reads the words in a photo of a bill, a form or a label. `src/brain.ts` |
+| The app | HTML, CSS and plain JavaScript, a web app manifest and a service worker | One screen at a time, big rows, read aloud, the microphone, the camera, copy, share, try again, seven languages. Installs to the home screen. `public/app/` |
+| Landing page | HTML, CSS and plain JavaScript | The real app in a phone, with the OpenUI Lang of its current screen beside it. `public/index.html`, `public/phone.js` |
+| Conversations | Own code | One per person, in memory, with the last answer kept for Try again. `src/session.ts`, `src/engine.ts` |
+| Forms and replies | Own code | One question at a time, each answer checked. `2`, `two` or the words of a choice all work. `src/form.ts`, `src/reply.ts` |
+| Limits and privacy | Own code | Rate limits per person, 1500 model calls a day per server, people logged as a salted one-way tag. `src/limits.ts`, `src/privacy.ts` |
+| Sample | OpenUI Lang screens recorded from the live model | Plays with no key, through the real renderer. `tapes/sample.json`, `src/tape.ts`, `src/replay.ts` |
+| Server | Node 22, TypeScript 7, Fastify 5, Zod 4 | One process for the pages and the API. `src/server.ts`, `src/app.ts`, `src/channels/web.ts` |
+| Hosting | Railway, from the `Dockerfile` on `node:22-slim` | The live app and landing page |
+| Tests | Vitest 5 | 178 tests over the renderer, the tools, photos, forms, the engine, the sample, the API and this README. `test/` |
 
-Without a Nebius key, every channel answers with the sample, so the webhooks can be tested before any credit is
-spent. If the model can't be reached, the phone gets a short plain text saying so.
+Without a Nebius key, Lazy AI plays the recorded sample. Without a Tavily key, it still knows the date and the
+weather, and says when it can't look something up. Photos can be turned off with `PHOTOS=0`.
 
 ## Run it yourself
 
-The full guide, from a fresh clone to a live Telegram bot, is in **[SETUP.md](SETUP.md)**. The short version needs
-Node 22.9 or newer and pnpm 10 (`corepack enable`):
+The full guide, from a fresh clone, is in [SETUP.md](SETUP.md). The short version needs Node 22 and pnpm:
 
 ```bash
-git clone https://github.com/padmanabhan-r/brick.git && cd brick
+git clone https://github.com/padmanabhan-r/lazy-ai.git
+cd lazy-ai
 pnpm install
-pnpm start          # http://localhost:8790, the sample needs no keys
+pnpm start        # http://localhost:8790 and http://localhost:8790/app/
 ```
 
-To add the AI and the phone channels, copy `.env.example` to `.env` and fill in what you need:
+With no keys, the app plays the sample. Add keys to a `.env` file for the live model:
 
 | Variable | For |
 |---|---|
-| `NEBIUS_API_KEY` | The AI. Without it, every channel answers with the sample. Optional |
-| `AI_MODEL`, `AI_MAX_TOKENS` | Which model (default `deepseek-ai/DeepSeek-V4.1-Flash-1017`) and its answer budget (default 2500). Optional |
+| `NEBIUS_API_KEY` | The live model and photo reading. Without it, the sample plays. Optional |
+| `TAVILY_API_KEY` | Web search. Without it, the model still has the date and the weather. Optional |
+| `PHOTOS`, `PHOTO_MODEL` | `PHOTOS=0` turns photo reading off. `PHOTO_MODEL` picks the reader (default `google/gemma-3-27b-it`). Optional |
+| `AI_MODEL`, `AI_MAX_TOKENS` | Which model writes the screens (default `deepseek-ai/DeepSeek-V4.1-Flash-1017`) and its answer budget (default 2500). Optional |
+| `MODEL_CALLS_PER_DAY` | Model calls for the whole server, per UTC day (default 1500). Optional |
+| `LIMIT_PER_MINUTE`, `LIMIT_PER_HOUR`, `LIMIT_PER_DAY` | Turns each person may take (defaults 12, 40, 150). Optional |
 | `PORT`, `HOST` | Where the server listens (default `127.0.0.1:8790`). Optional |
-| `PUBLIC_URL` | The public https address. Twilio signatures are checked against it |
-| `TRUST_PROXY` | `1` behind a tunnel or a host's proxy |
-| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | Turn on `/twilio/sms` and `/twilio/whatsapp`, check signatures, send slow answers |
-| `TWILIO_REPLY_WITHIN_MS` | How long to wait before answering the webhook empty and sending through the API (default 11000). Optional |
-| `TWILIO_ENABLED`, `TWILIO_SKIP_SIGNATURE` | Turn on the Twilio routes without a token, or skip the signature check, for local testing. Optional |
-| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET` | Turn on `/telegram/webhook` and check each update |
-| `PUBLIC_SMS_NUMBER`, `PUBLIC_WHATSAPP_NUMBER`, `PUBLIC_WHATSAPP_JOIN`, `PUBLIC_TELEGRAM_BOT` | Shown on the phone page so visitors can text Brick. Optional |
-| `LIMIT_PER_MINUTE`, `LIMIT_PER_HOUR`, `LIMIT_PER_DAY` | Texts each sender may send (defaults 12, 40, 150). Optional |
-| `MODEL_CALLS_PER_DAY` | AI calls for the whole server, per UTC day (default 1500). Optional |
-| `SMS_MAX_SEGMENTS` | Longest plain text before a reply is cut into several (default 3). Optional |
-| `REPLAY_FILE` | A recorded sample to play instead of the built-in one. Optional |
-| `LOG_SALT` | Salt for the one-way sender tags in the logs (random on each start if unset). Optional |
+| `TRUST_PROXY` | `1` behind a host's proxy or a tunnel |
+| `REPLAY_FILE` | A recorded sample to play instead of `tapes/sample.json`. Optional |
+| `LOG_SALT` | Salt for the one-way tags in the logs (random on each start if unset). Optional |
+| `PUBLIC_URL`, `TELEGRAM_*`, `TWILIO_*`, `PUBLIC_SMS_NUMBER`, `PUBLIC_WHATSAPP_*`, `PUBLIC_TELEGRAM_BOT`, `SMS_MAX_SEGMENTS` | Text-message channels the server also has. Off unless set. [SETUP.md](SETUP.md) covers them |
 
 ## Status and limits
 
-Working end to end: the phone page with the sample, the renderer, reply reading, forms and every channel's webhook,
-all covered by tests. With a Nebius key, the live model writes every screen.
+Working end to end, live: the app, the landing page, lookups, photos, the microphone, read aloud, try again, copy
+and share, in seven languages, with 178 tests.
 
 - Conversations live in memory, so a restart forgets them. One server is the design.
-- A US number needs A2P 10DLC registration or toll-free verification before US carriers deliver its texts, and
-  that takes days. Telegram and Twilio's WhatsApp sandbox work straight away.
-- Brick doesn't look anything up. It won't invent prices, times or availability, and says so when asked.
-- The sample only follows its own paths. Off the path, it says so and asks for a number.
+- The microphone uses the browser's own speech recognition, so it works in Chrome and Safari but not every browser.
+  Read aloud needs a voice for the chosen language on the phone; the button hides when there isn't one.
+- A blurry or dark photo reads poorly. The app says so and asks for another.
+- The sample follows its own paths only. Off the path, it says so and asks for a number.
 
 ## Next steps
 
-- **Lookups.** Let a screen ask for live data, such as a bus time or an exchange rate, before it is drawn.
 - **Memory that survives a restart.** Keep conversations in a small store, so a deploy forgets nobody.
-- **More apps.** A shared shopping list or a reminder by text, each a screen the model writes.
+- **More lookups.** Train times, exchange rates and government scheme rules, each as a tool the model can call.
+- **Reminders.** "Remind me when this bill is due" as a screen that comes back on the day.
 
 ## Repository
 
 | Path | What it is |
 |---|---|
-| `src/library.ts` | The SMS component library: each component draws itself as text |
-| `src/render.ts` | OpenUI Lang in, text messages out |
-| `src/engine.ts` | Reads each reply against the screen, runs forms, asks the model |
-| `src/reply.ts`, `src/words.ts` | `2`, `two`, `the second one`, `yep` |
-| `src/form.ts` | One question per text, answers checked |
-| `src/sms.ts`, `src/style.ts` | GSM alphabet, segments, cutting long replies, the look per channel |
+| `src/library.ts` | The OpenUI component library |
+| `src/render.ts`, `src/screen.ts` | OpenUI Lang in, screen blocks out |
 | `src/prompt.ts` | The model's instructions, generated from the library |
-| `src/brain.ts` | Nebius Token Factory |
+| `src/brain.ts` | Nebius Token Factory: the screen writer with its tool loop, and the photo reader |
+| `src/tools.ts` | `today`, `weather`, `search_web` |
+| `src/engine.ts` | Reads each tap against the screen, runs forms, photos and Try again, asks the model |
+| `src/form.ts`, `src/reply.ts`, `src/words.ts` | One question at a time; `2`, `two`, `the second one` |
 | `src/session.ts`, `src/limits.ts`, `src/privacy.ts` | Conversations, rate limits, log tags |
-| `src/tape.ts`, `src/replay.ts`, `src/tape-file.ts` | The sample, played with no key |
-| `src/channels/` | Twilio, Telegram, the web phone |
+| `src/tape.ts`, `src/replay.ts`, `src/tape-file.ts`, `tapes/` | The sample, played with no key |
+| `src/channels/` | The web API, and the text-message channels |
 | `src/app.ts`, `src/server.ts` | The web server and its start-up |
-| `public/` | The phone page |
-| `scripts/` | `pnpm print`, `pnpm record`, `pnpm telegram:webhook` |
+| `public/app/` | The app: screens, manifest, service worker, fonts, icons |
+| `public/index.html`, `public/phone.js`, `public/style.css` | The landing page |
+| `scripts/` | `pnpm record`, `pnpm print` |
 | `test/` | The test suite |
 | `assets/` | The banner and its HTML source, screenshots and logos for this page |
-| `SETUP.md` | From a fresh clone to every channel |
+| `SETUP.md` | From a fresh clone to the live model |
 | `devlog.md` | The build log |
 
 ```bash
-pnpm test               # 125 tests, no network
+pnpm test               # 178 tests, no network
 pnpm typecheck
-pnpm print              # the sample conversation, printed as texts
-pnpm print sms --lang   # with the OpenUI Lang behind each one
+pnpm record             # record a new sample from the live model
 ```
 
 ## License
