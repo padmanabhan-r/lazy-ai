@@ -4,7 +4,7 @@
  * on the list), and otherwise asks the model for the next screen and renders it into texts.
  */
 import { num } from "./env";
-import { describeTurn, type Brain, type Turn } from "./brain";
+import { describeTurn, type Brain, type PhotoReading, type Turn } from "./brain";
 import { askField, currentField, fieldButtons, startForm, stepForm, type FormState } from "./form";
 import { replyHint, type ChoiceItem, type Interaction } from "./library";
 import { DailyBudget, RateLimiter, senderLimiter, waitWords } from "./limits";
@@ -24,6 +24,10 @@ export interface Inbound {
   text: string;
   /** The language the person reads, as BCP 47 ("hi", "kn", "en-IN"), when the channel knows it. */
   locale?: string;
+  /** A photo the person showed, as a data URL. */
+  image?: string;
+  /** Write the last answer again, from the same place. */
+  retry?: boolean;
 }
 
 export type Source = "screen" | "form" | "local" | "limited" | "busy" | "error";
@@ -45,6 +49,8 @@ export interface Outbound {
   choices?: { n: number; label: string }[];
   confirm?: { question: string };
   ask?: ScreenAsk;
+  /** What the model looked up for this screen. */
+  lookups?: string[];
 }
 
 export interface EngineOptions {
@@ -55,6 +61,8 @@ export interface EngineOptions {
   log?: (line: string) => void;
   /** Longest a text may be before it is cut, to keep a pasted essay from reaching the model. */
   maxInboundChars?: number;
+  /** Reads photos; without it the engine says it can't. */
+  photos?: PhotoReading;
 }
 
 const HELP =
@@ -63,6 +71,9 @@ const STOPPED = "You won't hear from Lazy AI again. Text START any time to come 
 const GARBLED = "That didn't work. Try again, or text MENU to start over.";
 const BUSY = "One moment, still working on your last text.";
 const OUT_OF_BUDGET = "Lazy AI has used up today's thinking. Try again tomorrow, or text MENU to see the home screen.";
+const NO_PHOTOS = "Lazy AI can't look at photos here. Tap a choice or type instead.";
+const BAD_PHOTO = "Lazy AI couldn't read that photo. Try again with more light, or type instead.";
+const NOTHING_TO_RETRY = "Nothing to try again yet. Tap a choice to start.";
 const TROUBLE = "Lazy AI couldn't reach its brain just now. Try again in a minute.";
 
 export class Engine {
@@ -72,7 +83,8 @@ export class Engine {
   private readonly budget: DailyBudget;
   private readonly log: (line: string) => void;
   private readonly maxInbound: number;
-  private readonly system = systemPrompt();
+  private readonly system: string;
+  private readonly photos?: PhotoReading;
 
   constructor(opts: EngineOptions) {
     this.brain = opts.brain;
@@ -81,6 +93,13 @@ export class Engine {
     this.budget = opts.budget ?? new DailyBudget(num(process.env.MODEL_CALLS_PER_DAY, 1500));
     this.log = opts.log ?? (() => {});
     this.maxInbound = opts.maxInboundChars ?? 500;
+    this.photos = opts.photos;
+    this.system = systemPrompt({ tools: (opts.brain as { toolNames?: string[] }).toolNames ?? [], photos: !!opts.photos });
+  }
+
+  /** Whether a photo can be shown to this engine. */
+  get readsPhotos(): boolean {
+    return !!this.photos;
   }
 
   async handle(msg: Inbound): Promise<Outbound> {
@@ -105,13 +124,17 @@ export class Engine {
     }
 
     const text = (msg.text ?? "").trim().slice(0, this.maxInbound);
-    if (!text) return this.local(msg.channel, "Lazy AI reads text only. Text MENU to start.", "local");
+    if (!text && !msg.image && !msg.retry) return this.local(msg.channel, "Lazy AI reads text only. Text MENU to start.", "local");
 
     const session = this.sessions.get(msg.from);
     if (msg.locale) session.locale = msg.locale;
     if (session.busy) return this.local(msg.channel, BUSY, "busy");
 
-    const out = await this.respond(session, msg.channel, text);
+    const out = msg.retry
+      ? await this.retry(session, msg.channel)
+      : msg.image
+        ? await this.photo(session, msg.channel, text, msg.image)
+        : await this.respond(session, msg.channel, text);
     out.ms = Math.round(performance.now() - t0);
     this.log(`${who} ${out.source}${out.valid === false ? " invalid" : ""} ${out.ms}ms`);
     return out;
@@ -158,6 +181,35 @@ export class Engine {
     }
   }
 
+  /** Writes the last answer again: the same turn, from the same history and screen. */
+  private async retry(session: Session, channel: Channel): Promise<Outbound> {
+    const last = session.last;
+    if (!last) return this.local(channel, NOTHING_TO_RETRY, "local", this.buttonsFor(session));
+    session.history = structuredClone(last.history);
+    session.screen = last.screen;
+    session.form = last.form;
+    return this.ask(session, channel, last.turn);
+  }
+
+  /** A photo is read into words first; the screen model then answers it like a text, with the photo's words beside. */
+  private async photo(session: Session, channel: Channel, text: string, image: string): Promise<Outbound> {
+    if (!this.photos) return this.local(channel, NO_PHOTOS, "local", this.buttonsFor(session));
+    if (this.brain.live && !this.budget.take()) return this.local(channel, OUT_OF_BUDGET, "limited");
+    let seen: string;
+    session.busy = true;
+    try {
+      seen = await this.photos.read(image);
+    } catch (e) {
+      this.log(`${tag(session.key)} photo error: ${String(e).slice(0, 160)}`);
+      return this.local(channel, BAD_PHOTO, "error", this.buttonsFor(session));
+    } finally {
+      session.busy = false;
+    }
+    if (!seen) return this.local(channel, BAD_PHOTO, "error", this.buttonsFor(session));
+    session.form = undefined;
+    return this.ask(session, channel, { kind: "text", text, photo: seen });
+  }
+
   /** What picking a choice does: start over, show a link, or ask the model with the choice's message. */
   private follow(session: Session, channel: Channel, choice: ChoiceItem): Promise<Outbound> | Outbound {
     const does = choice.does;
@@ -169,16 +221,19 @@ export class Engine {
   /** Asks the brain for the next screen, renders it, and moves the session onto it. */
   private async ask(session: Session, channel: Channel, turn: Turn): Promise<Outbound> {
     const prompt = describeTurn(turn, channel, session.locale);
+    session.last = { turn, history: structuredClone(session.history), screen: session.screen, form: session.form };
     session.busy = true;
     try {
       let rendered: Rendered | undefined;
       let note: string | undefined;
+      let lookups: string[] | undefined;
       let ask = prompt;
       // A live model gets one more try, told what went wrong; a recording cannot change its answer.
       for (let attempt = 0; attempt < (this.brain.live ? 2 : 1); attempt++) {
         if (this.brain.live && !this.budget.take()) return this.local(channel, OUT_OF_BUDGET, "limited");
         const reply = await this.brain.write({ system: this.system, history: session.history, turn, prompt: ask, channel, memo: session.memo });
         note = reply.note;
+        lookups = reply.lookups;
         rendered = render(reply.text, channel);
         if (rendered.drawn) break;
         const why = rendered.errors.join("; ").slice(0, 300) || "nothing to show";
@@ -188,7 +243,8 @@ export class Engine {
         return { ...this.local(channel, GARBLED, "error", this.buttonsFor(session)), lang: rendered?.source, valid: false, errors: rendered?.errors };
       }
       this.sessions.remember(session, prompt, rendered.source);
-      return this.show(session, channel, rendered, note);
+      const out = this.show(session, channel, rendered, note);
+      return lookups?.length ? { ...out, lookups } : out;
     } catch (e) {
       this.log(`${tag(session.key)} model error: ${String(e).slice(0, 160)}`);
       return this.local(channel, TROUBLE, "error", this.buttonsFor(session));

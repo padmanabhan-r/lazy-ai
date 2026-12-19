@@ -177,6 +177,19 @@ describe("the web phone", () => {
     expect(res.json().choices.map((c: { label: string }) => c.label)).toEqual(["Split a bill", "Quiz", "Home"]);
   });
 
+  it("takes a photo or a try-again, and refuses anything that is not a photo", async () => {
+    const photos = { read: async () => "A bill for Rs 500" };
+    const live = new Engine({ brain: new FakeBrain([HOME, HOME, HOME]), limiter: open(), photos });
+    const app = await buildApp({ phones: live, sample: sampleEngine(), live, page: false });
+    const post = (payload: Record<string, unknown>) => app.inject({ method: "POST", url: "/api/phone", payload: { id: "browser-tab-1", mode: "live", ...payload } });
+    expect((await app.inject({ method: "GET", url: "/api/info" })).json().photos).toBe(true);
+    const big = "data:image/jpeg;base64," + "A".repeat(1_200_000);
+    expect((await post({ text: "", image: big })).statusCode).toBe(200);
+    expect((await post({ text: "", retry: true })).json().source).toBe("screen");
+    expect((await post({ text: "", image: "data:text/html;base64,AAAA" })).statusCode).toBe(400);
+    expect((await post({ text: "", image: "data:image/png;base64," + "A".repeat(4_000_000) })).statusCode).toBe(413);
+  });
+
   it("serves the phone page", async () => {
     const app = await buildApp({ phones: sampleEngine(), sample: sampleEngine() });
     const res = await app.inject({ method: "GET", url: "/" });

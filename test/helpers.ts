@@ -5,13 +5,14 @@ export class FakeBrain implements Brain {
   readonly name = "fake";
   readonly live = true;
   readonly asked: BrainRequest[] = [];
-  constructor(private readonly answers: (string | ((req: BrainRequest) => string) | Error)[]) {}
+  constructor(private readonly answers: (string | BrainReply | ((req: BrainRequest) => string) | Error)[]) {}
 
   async write(req: BrainRequest): Promise<BrainReply> {
     this.asked.push(structuredClone({ ...req, signal: undefined }));
     const next = this.answers.shift();
     if (next === undefined) throw new Error("FakeBrain ran out of answers");
     if (next instanceof Error) throw next;
+    if (typeof next === "object") return next;
     return { text: typeof next === "function" ? next(req) : next };
   }
 }

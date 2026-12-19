@@ -83,8 +83,8 @@
 }
 
 :root {
-  --page: #f3f3f0;
-  --pass: #fdfdfb;
+  --page: #f7f7f7;
+  --pass: #fdfdfd;
   --ink: #0b0b0b;
   --ink-2: #474744;
   --line: #e0e0db;
@@ -185,7 +185,7 @@ svg .fill { fill: currentColor; stroke: none; }
   line-height: 1.1;
 }
 .pill:active { background: var(--line); }
-.pill[aria-pressed="true"] { background: var(--ink); color: var(--pass); }
+.pill.on, .button[aria-pressed="true"] { background: var(--ink); color: var(--pass); }
 
 /* The pass. */
 
@@ -194,7 +194,6 @@ svg .fill { fill: currentColor; stroke: none; }
 .pass {
   position: relative;
   background: var(--pass);
-  border: 1px solid var(--line);
   border-radius: 0.75rem;
   box-shadow: 0 1px 2px rgb(11 11 11 / 0.04), 0 8px 24px -12px rgb(11 11 11 / 0.12);
   overflow: hidden;
@@ -442,3 +441,35 @@ svg .fill { fill: currentColor; stroke: none; }
   .pass.prints { animation: none; }
   .row .busy, .skeleton i { animation: none; }
 }
+
+/* ---------------------------------------------------------------- tools beyond tapping */
+
+.foot { flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.type-instead:disabled { opacity: 0.4; }
+.button svg { width: 1.25rem; height: 1.25rem; flex: none; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; }
+.pill svg { flex: none; }
+.picked .thumb { width: 2.75rem; height: 2.75rem; object-fit: cover; border-radius: 0.25rem; flex: none; }
+.sourced { display: flex; align-items: center; gap: 0.375rem; margin: 0.75rem 0 0; color: var(--ink-2); overflow-wrap: anywhere; }
+.sourced svg { width: 1rem; height: 1rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; }
+
+/* ---------------------------------------------------------------- keyboard and targets */
+
+.row:focus-visible, .lang:focus-visible { outline-offset: -4px; }
+.field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.icon-button { width: 3rem; }
+.lang:first-child { grid-column: 1 / -1; }
+.pass h1[tabindex="-1"]:focus, .pass h2[tabindex="-1"]:focus { outline: none; }
+
+/* Facts reach both edges of the pass, like the rows. */
+.facts { margin-inline: calc(-1 * min(1.25rem, 5cqi)); }
+.facts div { padding-inline: min(1.25rem, 5cqi); }
+.perf + .seg.body > .facts:first-child { border-top: 0; }
+
+/* Large text on a narrow phone: the bar scrolls away, and its buttons keep their names but show only icons. */
+@media (max-width: 23em) {
+  .bar { position: static; flex-wrap: nowrap; }
+  .pill { min-width: 3rem; justify-content: center; padding: 0; }
+  .pill > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+.seg.body p.sourced { font-family: var(--ui); font-size: 0.8125rem; line-height: 1.3; }

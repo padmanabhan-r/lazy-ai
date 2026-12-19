@@ -184,3 +184,58 @@ describe("Engine", () => {
     });
   }
 });
+
+describe("a chat AI's tools, without the chat", () => {
+  const web = (text: string, extra: Record<string, unknown> = {}) => ({ channel: "web" as const, from: "web:1", text, ...extra });
+
+  it("reads a photo first and gives the model what it says, with the person's words", async () => {
+    const seen: string[] = [];
+    const photos = { read: async (img: string) => { seen.push(img); return "BESCOM bill. Amount due: Rs 1,846. Due 28 Dec."; } };
+    const { e, brain } = engine([HOME], { photos });
+    const out = await e.handle(web("What do I pay?", { image: "data:image/jpeg;base64,AAAA" }));
+    expect(seen).toEqual(["data:image/jpeg;base64,AAAA"]);
+    expect(out.source).toBe("screen");
+    expect(brain.asked[0]!.prompt).toContain('"What do I pay?"');
+    expect(brain.asked[0]!.prompt).toContain("They showed a photo. It reads:\nBESCOM bill. Amount due: Rs 1,846. Due 28 Dec.");
+  });
+
+  it("takes a photo with no words, and drops a form that was halfway", async () => {
+    const photos = { read: async () => "A plate of idli" };
+    const { e, brain } = engine([FORM, HOME], { photos });
+    await e.handle(web("hi"));
+    const out = await e.handle(web("", { image: "data:image/png;base64,AAAA" }));
+    expect(out.source).toBe("screen");
+    expect(brain.asked[1]!.prompt).toContain("They showed a photo with no words. It reads:\nA plate of idli");
+  });
+
+  it("says plainly when it cannot read photos or the photo fails", async () => {
+    const none = engine([]);
+    expect((await none.e.handle(web("", { image: "data:image/png;base64,AAAA" }))).messages[0]).toBe("Lazy AI can't look at photos here. Tap a choice or type instead.");
+    const broken = engine([], { photos: { read: async () => { throw new Error("down"); } } });
+    const out = await broken.e.handle(web("", { image: "data:image/png;base64,AAAA" }));
+    expect(out.source).toBe("error");
+    expect(out.messages[0]).toBe("Lazy AI couldn't read that photo. Try again with more light, or type instead.");
+  });
+
+  it("passes on what the model looked up, so the screen can say where facts came from", async () => {
+    const { e } = engine([{ text: HOME, lookups: ["Weather in Pune"] }]);
+    const out = await e.handle(web("weather in Pune"));
+    expect(out.lookups).toEqual(["Weather in Pune"]);
+  });
+
+  it("tries the last answer again from the same place, with the same history", async () => {
+    const { e, brain } = engine([HOME, CONFIRM, HOME]);
+    await e.handle(web("hi"));
+    await e.handle(web("1"));
+    const again = await e.handle(web("", { retry: true }));
+    expect(again.source).toBe("screen");
+    expect(brain.asked[2]!.prompt).toBe(brain.asked[1]!.prompt);
+    expect(brain.asked[2]!.history).toEqual(brain.asked[1]!.history);
+    expect(again.choices?.map((c) => c.label)).toEqual(["Split a bill", "Quiz", "Home"]);
+  });
+
+  it("has nothing to try again before the first answer", async () => {
+    const { e } = engine([]);
+    expect((await e.handle(web("", { retry: true }))).messages[0]).toBe("Nothing to try again yet. Tap a choice to start.");
+  });
+});

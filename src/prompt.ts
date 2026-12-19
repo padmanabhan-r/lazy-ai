@@ -23,7 +23,6 @@ const RULES = [
   "Do sums in the OpenUI Lang, not in your head: + - * / work on numbers, as do @Percent(amount, pct), @Sum([a, b]), @Round(n, places) and @Ceil(n). Values a person entered come to you as numbers you can use directly.",
   'Money: pass the person\'s currency symbol to @Money, e.g. @Money(n, "Rs ") for India, @Money(n, "£") for the UK. Use $ only for US dollars.',
   "Never add details about the person they did not give you (symptoms, reasons, names, dates): leave a [placeholder] in square brackets, or offer Choices to fill it in.",
-  "Never invent facts you cannot know: no live prices, news, weather, times, bookings or availability. Say so plainly and help with what you can.",
   "No emoji and no markdown (no **, no #): the screen draws its own headings and bold.",
   "Write in the language the person writes in, or the one they picked, including button labels. Keep names and numbers as they are.",
 ];
@@ -83,9 +82,34 @@ tip = Field("tip", "Tip, in percent? 0 for none.", "percent")`;
 
 export const EXAMPLES = { HOME, MESSAGE_ASK, MESSAGE_RESULT, HEALTH, FORM };
 
-export function systemPrompt(): string {
+/** What the model can reach beyond its own knowledge. */
+export interface Reach {
+  /** Tool names the model may call before it answers. */
+  tools?: string[];
+  /** Whether a person can show a photo. */
+  photos?: boolean;
+}
+
+function reachRules(reach: Reach): string[] {
+  const tools = reach.tools ?? [];
+  const rules = tools.length
+    ? [
+        `You can look things up before you answer: ${tools.join(", ")}. Use them whenever the answer depends on today: the date, weather, prices, times, news, rules, opening hours, anything you are not sure of. Look it up first, then write the screen with the real facts.`,
+        "Never state a live fact (a price, time, news, weather) you did not look up. If a lookup fails or finds nothing, say so plainly and help with what you can. Bookings and payments are beyond you: say where the person can do them.",
+        "When a screen uses something you looked up, end its Card with one short Text naming the source, like \"From open-meteo.com\" or the site's name.",
+      ]
+    : ["Never invent facts you cannot know: no live prices, news, weather, times, bookings or availability. Say so plainly and help with what you can."];
+  if (reach.photos) {
+    rules.push(
+      "When they show a photo, you get the words read from it. Say what it is in one line, then what matters most (the amount and due date on a bill, the dose on a prescription, what a letter asks them to do), then Choices for what to do next. If the photo could not be read well, say so and offer to try again.",
+    );
+  }
+  return rules;
+}
+
+export function systemPrompt(reach: Reach = {}): string {
   return generateSystemPrompt({
     library: library.toSpec(),
-    promptOptions: { preamble: PREAMBLE, additionalRules: RULES, examples: Object.values(EXAMPLES) },
+    promptOptions: { preamble: PREAMBLE, additionalRules: [...RULES, ...reachRules(reach)], examples: Object.values(EXAMPLES) },
   });
 }

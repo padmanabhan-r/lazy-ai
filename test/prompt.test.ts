@@ -38,3 +38,28 @@ describe("the prompt", () => {
     expect(p).not.toMatch(/Brick|text message|SMS/);
   });
 });
+
+describe("the prompt with tools", () => {
+  it("without tools, forbids live facts", () => {
+    expect(systemPrompt()).toContain("Never invent facts you cannot know");
+    expect(systemPrompt()).not.toContain("search_web");
+  });
+
+  it("with tools, says to look things up and never to guess what was not looked up", () => {
+    const p = systemPrompt({ tools: ["today", "weather", "search_web"], photos: true });
+    expect(p).toContain("You can look things up before you answer: today, weather, search_web.");
+    expect(p).toContain("Never state a live fact (a price, time, news, weather) you did not look up.");
+    expect(p).toContain("When they show a photo");
+    expect(p).not.toContain("Never invent facts you cannot know");
+  });
+});
+
+describe("the engine's prompt", () => {
+  it("tells the model about the tools its brain has", async () => {
+    const { Engine } = await import("../src/engine");
+    const { FakeBrain } = await import("./helpers");
+    const brain = Object.assign(new FakeBrain([]), { toolNames: ["today", "weather"] });
+    const e = new Engine({ brain });
+    expect((e as unknown as { system: string }).system).toContain("You can look things up before you answer: today, weather.");
+  });
+});

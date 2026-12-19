@@ -31,6 +31,7 @@ export function reachFromEnv(env: NodeJS.ProcessEnv = process.env): Reach {
 }
 
 const ID = /^[A-Za-z0-9_-]{8,64}$/;
+const PHOTO = /^data:image\/(jpeg|png|webp);base64,/;
 
 export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
   const perAddress = new RateLimiter([{ ms: 3_600_000, max: opts.livePerHour ?? 40 }]);
@@ -39,11 +40,19 @@ export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
     live: !!opts.live,
     model: opts.live ? (opts.live.brain as { model?: string }).model : undefined,
     reach: opts.reach,
+    photos: !!opts.live?.readsPhotos,
+    tools: (opts.live?.brain as { toolNames?: string[] } | undefined)?.toolNames ?? [],
     script: (opts.sample.brain as { tape?: { script: string[] } }).tape?.script ?? [],
   }));
 
-  app.post("/api/phone", async (req, reply) => {
-    const body = (req.body ?? {}) as { id?: unknown; text?: unknown; mode?: unknown; locale?: unknown };
+  // A photo arrives as a data URL, shrunk on the phone first; 3 MB leaves room for a large one.
+  app.post("/api/phone", { bodyLimit: 3_000_000 }, async (req, reply) => {
+    const body = (req.body ?? {}) as { id?: unknown; text?: unknown; mode?: unknown; locale?: unknown; image?: unknown; retry?: unknown };
+    if (body.image !== undefined && (typeof body.image !== "string" || !PHOTO.test(body.image.slice(0, 40)))) {
+      return reply.code(400).send({ error: "A photo must be a JPEG, PNG or WebP image." });
+    }
+    const image = typeof body.image === "string" ? body.image : undefined;
+    const retry = body.retry === true;
     const locale = typeof body.locale === "string" && /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(body.locale) ? body.locale : undefined;
     const id = typeof body.id === "string" && ID.test(body.id) ? body.id : null;
     if (!id || typeof body.text !== "string") return reply.code(400).send({ error: "Send { id, text, mode }" });
@@ -54,7 +63,7 @@ export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
       return reply.code(429).send({ error: "That's a lot of live texts from here. Try the sample, or come back in an hour." });
     }
     const engine = wantLive ? opts.live! : opts.sample;
-    const out = await engine.handle({ channel: "web", from: `web:${wantLive ? "live" : "sample"}:${id}`, text: body.text, locale });
+    const out = await engine.handle({ channel: "web", from: `web:${wantLive ? "live" : "sample"}:${id}`, text: body.text, locale, image, retry });
     if (wantLive && (out.source === "screen" || out.source === "error")) perAddress.hit(req.ip);
     return {
       ...out,

@@ -19,6 +19,8 @@ export interface Session {
   /** The screen on their phone now, and what it can take as a reply. */
   screen?: { source: string; interaction: Interaction; blocks?: ScreenBlock[] };
   form?: FormState;
+  /** Where the last answer was asked from, so it can be tried again. */
+  last?: { turn: import("./brain").Turn; history: ChatTurn[]; screen?: Session["screen"]; form?: FormState };
   /** Scratch space for whatever writes the screens (the replay keeps its place here). */
   memo: Record<string, unknown>;
   /** The language the person reads, when their channel said. */

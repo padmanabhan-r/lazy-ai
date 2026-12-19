@@ -11,13 +11,13 @@ const LANGS = [
 ];
 
 const WORDS = {
-  en: { readAloud: "Read it to me", stopReading: "Stop reading", startOver: "Start over", typeInstead: "Type instead", thinking: "Thinking…", failed: "That didn't work.", retry: "Try again", youPicked: "You picked", step: "Step {n} of {m}", next: "Next", back: "Back", skip: "Skip", yes: "Yes", no: "No", send: "Send", typeHere: "Type here", cancel: "Cancel", install: "Add Lazy AI to your home screen", add: "Add", ios: "Tap Share, then Add to Home Screen", close: "Close", previous: "Previous screen", copy: "Copy", copied: "Copied", share: "Share" },
-  hi: { readAloud: "पढ़कर सुनाओ", stopReading: "पढ़ना रोकें", startOver: "फिर से शुरू", typeInstead: "लिखकर बताएँ", thinking: "सोच रहा है…", failed: "यह नहीं हो पाया।", retry: "फिर कोशिश करें", youPicked: "आपने चुना", step: "चरण {n} / {m}", next: "आगे", back: "पीछे", skip: "छोड़ें", yes: "हाँ", no: "नहीं", send: "भेजें", typeHere: "यहाँ लिखें", cancel: "रद्द करें", install: "Lazy AI को होम स्क्रीन पर जोड़ें", add: "जोड़ें", ios: "शेयर दबाएँ, फिर Add to Home Screen", close: "बंद करें", previous: "पिछली स्क्रीन", copy: "कॉपी", copied: "कॉपी हो गया", share: "शेयर" },
-  kn: { readAloud: "ಓದಿ ಹೇಳಿ", stopReading: "ಓದುವುದು ನಿಲ್ಲಿಸಿ", startOver: "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ", typeInstead: "ಟೈಪ್ ಮಾಡಿ", thinking: "ಯೋಚಿಸುತ್ತಿದೆ…", failed: "ಅದು ಆಗಲಿಲ್ಲ.", retry: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ", youPicked: "ನೀವು ಆರಿಸಿದ್ದು", step: "ಹಂತ {n} / {m}", next: "ಮುಂದೆ", back: "ಹಿಂದೆ", skip: "ಬಿಟ್ಟುಬಿಡಿ", yes: "ಹೌದು", no: "ಇಲ್ಲ", send: "ಕಳುಹಿಸಿ", typeHere: "ಇಲ್ಲಿ ಬರೆಯಿರಿ", cancel: "ರದ್ದುಮಾಡಿ", install: "Lazy AI ಅನ್ನು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ", add: "ಸೇರಿಸಿ", ios: "Share ಒತ್ತಿ, ನಂತರ Add to Home Screen", close: "ಮುಚ್ಚಿ", previous: "ಹಿಂದಿನ ಪರದೆ", copy: "ಕಾಪಿ", copied: "ಕಾಪಿ ಆಯಿತು", share: "ಹಂಚಿ" },
-  ta: { readAloud: "படித்துக் காட்டு", stopReading: "நிறுத்து", startOver: "மீண்டும் தொடங்கு", typeInstead: "தட்டச்சு செய்", thinking: "யோசிக்கிறது…", failed: "அது நடக்கவில்லை.", retry: "மீண்டும் முயல்க", youPicked: "நீங்கள் தேர்ந்தது", step: "படி {n} / {m}", next: "அடுத்து", back: "பின்", skip: "தவிர்", yes: "ஆம்", no: "இல்லை", send: "அனுப்பு", typeHere: "இங்கே எழுதுங்கள்", cancel: "ரத்து", install: "Lazy AI-ஐ முகப்புத் திரையில் சேர்க்கவும்", add: "சேர்", ios: "Share அழுத்தி, பிறகு Add to Home Screen", close: "மூடு", previous: "முந்தைய திரை", copy: "நகலெடு", copied: "நகலெடுத்தது", share: "பகிர்" },
-  te: { readAloud: "చదివి వినిపించు", stopReading: "ఆపు", startOver: "మళ్ళీ మొదలుపెట్టు", typeInstead: "టైప్ చేయండి", thinking: "ఆలోచిస్తోంది…", failed: "అది కుదరలేదు.", retry: "మళ్ళీ ప్రయత్నించండి", youPicked: "మీరు ఎంచుకున్నది", step: "దశ {n} / {m}", next: "తర్వాత", back: "వెనక్కి", skip: "వదిలేయండి", yes: "అవును", no: "కాదు", send: "పంపు", typeHere: "ఇక్కడ రాయండి", cancel: "రద్దు", install: "Lazy AIని హోమ్ స్క్రీన్‌కు జోడించండి", add: "జోడించు", ios: "Share నొక్కి, తర్వాత Add to Home Screen", close: "మూసివేయి", previous: "మునుపటి తెర", copy: "కాపీ", copied: "కాపీ అయింది", share: "షేర్" },
-  bn: { readAloud: "পড়ে শোনাও", stopReading: "থামাও", startOver: "আবার শুরু", typeInstead: "টাইপ করুন", thinking: "ভাবছে…", failed: "এটা হলো না।", retry: "আবার চেষ্টা করুন", youPicked: "আপনি বেছেছেন", step: "ধাপ {n} / {m}", next: "পরের", back: "পিছনে", skip: "বাদ দিন", yes: "হ্যাঁ", no: "না", send: "পাঠান", typeHere: "এখানে লিখুন", cancel: "বাতিল", install: "Lazy AI হোম স্ক্রিনে যোগ করুন", add: "যোগ করুন", ios: "Share চাপুন, তারপর Add to Home Screen", close: "বন্ধ করুন", previous: "আগের স্ক্রিন", copy: "কপি", copied: "কপি হয়েছে", share: "শেয়ার" },
-  mr: { readAloud: "वाचून दाखवा", stopReading: "थांबवा", startOver: "पुन्हा सुरू करा", typeInstead: "टाइप करा", thinking: "विचार करत आहे…", failed: "हे जमलं नाही.", retry: "पुन्हा प्रयत्न करा", youPicked: "तुम्ही निवडलं", step: "पायरी {n} / {m}", next: "पुढे", back: "मागे", skip: "वगळा", yes: "हो", no: "नाही", send: "पाठवा", typeHere: "इथे लिहा", cancel: "रद्द करा", install: "Lazy AI होम स्क्रीनवर जोडा", add: "जोडा", ios: "Share दाबा, मग Add to Home Screen", close: "बंद करा", previous: "मागील स्क्रीन", copy: "कॉपी", copied: "कॉपी झालं", share: "शेअर" },
+  en: { readAloud: "Read it to me", stopReading: "Stop reading", startOver: "Start over", typeInstead: "Type instead", thinking: "Thinking…", failed: "That didn't work.", retry: "Try again", youPicked: "You picked", step: "Step {n} of {m}", next: "Next", back: "Back", skip: "Skip", yes: "Yes", no: "No", send: "Send", typeHere: "Type here", cancel: "Cancel", install: "Add Lazy AI to your home screen", add: "Add", ios: "Tap Share, then Add to Home Screen", close: "Close", previous: "Previous screen", copy: "Copy", copied: "Copied", share: "Share", showPhoto: "Show a photo", sayIt: "Say it", listening: "Listening…", yourPhoto: "A photo", lookedUp: "Looked up", offline: "No internet. Check your connection and tap Try again.", noVoice: "This phone has no voice for this language." },
+  hi: { readAloud: "पढ़कर सुनाओ", stopReading: "पढ़ना रोकें", startOver: "फिर से शुरू", typeInstead: "लिखकर बताएँ", thinking: "सोच रहा है…", failed: "यह नहीं हो पाया।", retry: "फिर कोशिश करें", youPicked: "आपने चुना", step: "चरण {n} / {m}", next: "आगे", back: "पीछे", skip: "छोड़ें", yes: "हाँ", no: "नहीं", send: "भेजें", typeHere: "यहाँ लिखें", cancel: "रद्द करें", install: "Lazy AI को होम स्क्रीन पर जोड़ें", add: "जोड़ें", ios: "शेयर दबाएँ, फिर Add to Home Screen", close: "बंद करें", previous: "पिछली स्क्रीन", copy: "कॉपी", copied: "कॉपी हो गया", share: "शेयर", showPhoto: "फ़ोटो दिखाएँ", sayIt: "बोलकर बताएँ", listening: "सुन रहा है…", yourPhoto: "एक फ़ोटो", lookedUp: "जाँच की", offline: "इंटरनेट नहीं है। कनेक्शन देखें और फिर कोशिश करें दबाएँ।", noVoice: "इस फ़ोन में इस भाषा की आवाज़ नहीं है।" },
+  kn: { readAloud: "ಓದಿ ಹೇಳಿ", stopReading: "ಓದುವುದು ನಿಲ್ಲಿಸಿ", startOver: "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ", typeInstead: "ಟೈಪ್ ಮಾಡಿ", thinking: "ಯೋಚಿಸುತ್ತಿದೆ…", failed: "ಅದು ಆಗಲಿಲ್ಲ.", retry: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ", youPicked: "ನೀವು ಆರಿಸಿದ್ದು", step: "ಹಂತ {n} / {m}", next: "ಮುಂದೆ", back: "ಹಿಂದೆ", skip: "ಬಿಟ್ಟುಬಿಡಿ", yes: "ಹೌದು", no: "ಇಲ್ಲ", send: "ಕಳುಹಿಸಿ", typeHere: "ಇಲ್ಲಿ ಬರೆಯಿರಿ", cancel: "ರದ್ದುಮಾಡಿ", install: "Lazy AI ಅನ್ನು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ", add: "ಸೇರಿಸಿ", ios: "Share ಒತ್ತಿ, ನಂತರ Add to Home Screen", close: "ಮುಚ್ಚಿ", previous: "ಹಿಂದಿನ ಪರದೆ", copy: "ಕಾಪಿ", copied: "ಕಾಪಿ ಆಯಿತು", share: "ಹಂಚಿ", showPhoto: "ಫೋಟೋ ತೋರಿಸಿ", sayIt: "ಹೇಳಿ", listening: "ಕೇಳುತ್ತಿದೆ…", yourPhoto: "ಒಂದು ಫೋಟೋ", lookedUp: "ಪರಿಶೀಲಿಸಿದ್ದು", offline: "ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ಸಂಪರ್ಕ ನೋಡಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಒತ್ತಿ.", noVoice: "ಈ ಫೋನ್‌ನಲ್ಲಿ ಈ ಭಾಷೆಯ ಧ್ವನಿ ಇಲ್ಲ." },
+  ta: { readAloud: "படித்துக் காட்டு", stopReading: "நிறுத்து", startOver: "மீண்டும் தொடங்கு", typeInstead: "தட்டச்சு செய்", thinking: "யோசிக்கிறது…", failed: "அது நடக்கவில்லை.", retry: "மீண்டும் முயல்க", youPicked: "நீங்கள் தேர்ந்தது", step: "படி {n} / {m}", next: "அடுத்து", back: "பின்", skip: "தவிர்", yes: "ஆம்", no: "இல்லை", send: "அனுப்பு", typeHere: "இங்கே எழுதுங்கள்", cancel: "ரத்து", install: "Lazy AI-ஐ முகப்புத் திரையில் சேர்க்கவும்", add: "சேர்", ios: "Share அழுத்தி, பிறகு Add to Home Screen", close: "மூடு", previous: "முந்தைய திரை", copy: "நகலெடு", copied: "நகலெடுத்தது", share: "பகிர்", showPhoto: "புகைப்படம் காட்டு", sayIt: "சொல்லுங்கள்", listening: "கேட்கிறது…", yourPhoto: "ஒரு புகைப்படம்", lookedUp: "சரிபார்த்தது", offline: "இணையம் இல்லை. இணைப்பைப் பார்த்து மீண்டும் முயல்க அழுத்துங்கள்.", noVoice: "இந்த போனில் இந்த மொழிக்குக் குரல் இல்லை." },
+  te: { readAloud: "చదివి వినిపించు", stopReading: "ఆపు", startOver: "మళ్ళీ మొదలుపెట్టు", typeInstead: "టైప్ చేయండి", thinking: "ఆలోచిస్తోంది…", failed: "అది కుదరలేదు.", retry: "మళ్ళీ ప్రయత్నించండి", youPicked: "మీరు ఎంచుకున్నది", step: "దశ {n} / {m}", next: "తర్వాత", back: "వెనక్కి", skip: "వదిలేయండి", yes: "అవును", no: "కాదు", send: "పంపు", typeHere: "ఇక్కడ రాయండి", cancel: "రద్దు", install: "Lazy AIని హోమ్ స్క్రీన్‌కు జోడించండి", add: "జోడించు", ios: "Share నొక్కి, తర్వాత Add to Home Screen", close: "మూసివేయి", previous: "మునుపటి తెర", copy: "కాపీ", copied: "కాపీ అయింది", share: "షేర్", showPhoto: "ఫోటో చూపించు", sayIt: "చెప్పండి", listening: "వింటోంది…", yourPhoto: "ఒక ఫోటో", lookedUp: "చూసింది", offline: "ఇంటర్నెట్ లేదు. కనెక్షన్ చూసి మళ్ళీ ప్రయత్నించండి నొక్కండి.", noVoice: "ఈ ఫోన్‌లో ఈ భాషకు గొంతు లేదు." },
+  bn: { readAloud: "পড়ে শোনাও", stopReading: "থামাও", startOver: "আবার শুরু", typeInstead: "টাইপ করুন", thinking: "ভাবছে…", failed: "এটা হলো না।", retry: "আবার চেষ্টা করুন", youPicked: "আপনি বেছেছেন", step: "ধাপ {n} / {m}", next: "পরের", back: "পিছনে", skip: "বাদ দিন", yes: "হ্যাঁ", no: "না", send: "পাঠান", typeHere: "এখানে লিখুন", cancel: "বাতিল", install: "Lazy AI হোম স্ক্রিনে যোগ করুন", add: "যোগ করুন", ios: "Share চাপুন, তারপর Add to Home Screen", close: "বন্ধ করুন", previous: "আগের স্ক্রিন", copy: "কপি", copied: "কপি হয়েছে", share: "শেয়ার", showPhoto: "ছবি দেখান", sayIt: "বলে দিন", listening: "শুনছে…", yourPhoto: "একটি ছবি", lookedUp: "দেখে নেওয়া", offline: "ইন্টারনেট নেই। সংযোগ দেখে আবার চেষ্টা করুন চাপুন।", noVoice: "এই ফোনে এই ভাষার কণ্ঠ নেই।" },
+  mr: { readAloud: "वाचून दाखवा", stopReading: "थांबवा", startOver: "पुन्हा सुरू करा", typeInstead: "टाइप करा", thinking: "विचार करत आहे…", failed: "हे जमलं नाही.", retry: "पुन्हा प्रयत्न करा", youPicked: "तुम्ही निवडलं", step: "पायरी {n} / {m}", next: "पुढे", back: "मागे", skip: "वगळा", yes: "हो", no: "नाही", send: "पाठवा", typeHere: "इथे लिहा", cancel: "रद्द करा", install: "Lazy AI होम स्क्रीनवर जोडा", add: "जोडा", ios: "Share दाबा, मग Add to Home Screen", close: "बंद करा", previous: "मागील स्क्रीन", copy: "कॉपी", copied: "कॉपी झालं", share: "शेअर", showPhoto: "फोटो दाखवा", sayIt: "बोलून सांगा", listening: "ऐकत आहे…", yourPhoto: "एक फोटो", lookedUp: "तपासलं", offline: "इंटरनेट नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा दाबा.", noVoice: "या फोनमध्ये या भाषेचा आवाज नाही." },
 };
 
 const keep = {
@@ -42,6 +42,10 @@ const state = {
   error: null,
   last: null,
   install: null,
+  photos: false,
+  behind: null,
+  topic: null,
+  inflight: null,
 };
 keep.set("lazy-ai:id", state.id);
 
@@ -80,6 +84,7 @@ async function info() {
     const res = await fetch("/api/info");
     const data = await res.json();
     state.mode = data.live ? "live" : "sample";
+    state.photos = !!data.photos && data.live;
   } catch {
     state.mode = "sample";
   }
@@ -93,21 +98,43 @@ async function send(text, opts = {}) {
   stopSpeaking();
   showBusy(opts);
   announce(t("thinking"));
+  const control = new AbortController();
+  state.inflight = control;
+  // A photo is read before the answer is written, so it gets longer.
+  const timer = setTimeout(() => control.abort(), opts.image ? 45_000 : 25_000);
   try {
+    const body = { id: state.id, text, mode: state.mode, locale: state.lang || "en" };
+    if (opts.image) body.image = opts.image;
+    if (opts.retry) body.retry = true;
     const res = await fetch("/api/phone", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ id: state.id, text, mode: state.mode, locale: state.lang || "en" }),
+      body: JSON.stringify(body),
+      signal: control.signal,
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || "");
+    if (!res.ok) throw new Error(String(res.status));
     state.busy = false;
     take(data, opts);
   } catch (err) {
     state.busy = false;
-    state.error = err instanceof Error && err.message ? err.message : "";
+    if (opts.cancelled) return;
+    // Never the browser's own words: a person sees their language only.
+    state.error = err instanceof TypeError || err?.name === "AbortError" ? "offline" : "failed";
     render(false);
+  } finally {
+    clearTimeout(timer);
+    if (state.inflight === control) state.inflight = null;
   }
+}
+
+/** Start over always works, even while an answer is on its way. */
+function cancel() {
+  if (!state.inflight) return;
+  if (state.last) state.last.opts.cancelled = true;
+  state.inflight.abort();
+  state.inflight = null;
+  state.busy = false;
 }
 
 function take(out, opts) {
@@ -138,28 +165,52 @@ function take(out, opts) {
     confirm: out.confirm ?? null,
     ask: out.ask ?? null,
     picked: opts.picked ?? null,
+    photo: opts.thumb ?? null,
+    lookups: Array.isArray(out.lookups) ? out.lookups : [],
+    home: !!opts.reset,
+    asked: !out.ask,
     notice,
   }, opts);
 }
 
 function show(page, opts) {
-  if (opts.reset) state.history = [];
-  else if (state.page) state.history.push(state.page);
+  if (opts.reset) { state.history = []; state.topic = null; }
+  else if (opts.retry) { /* a fresh answer to the same question takes the old one's place */ }
+  else if (state.page ?? state.behind) state.history.push(state.page ?? state.behind);
+  state.behind = null;
   if (state.history.length > 30) state.history.shift();
+  page.topic = state.topic;
   state.page = page;
   state.viewingPast = false;
   state.typing = false;
   render(true);
+  arrive();
   announce(spoken(page).split("\n").slice(0, 2).join(". "));
   offerInstall();
 }
 
+/** A new pass starts at its top, and keyboard and screen-reader focus starts there too. */
+function arrive() {
+  window.scrollTo(0, 0);
+  const head = stage.querySelector(".pass h1, .pass h2");
+  if (!head) return;
+  head.setAttribute("tabindex", "-1");
+  head.focus({ preventScroll: true });
+}
+
+/** Another answer to the same question. */
+function again() {
+  if (!state.page) return;
+  send("", { retry: true, picked: state.page.picked, thumb: state.page.photo, button: null });
+}
+
 function retry() {
-  if (state.last) send(state.last.text, state.last.opts);
+  if (state.last) send(state.last.text, { ...state.last.opts, cancelled: false });
   else start();
 }
 
 function start() {
+  cancel();
   send("menu", { reset: true });
 }
 
@@ -209,7 +260,7 @@ function drawBlock(block) {
 function render(prints) {
   applyLang();
   $("restart").hidden = !state.lang;
-  $("speak").hidden = !state.lang || !state.page || !("speechSynthesis" in window);
+  $("speak").hidden = !state.lang || !state.page || !canSpeak();
   $("back").hidden = !state.history.length || state.busy;
   stage.replaceChildren();
 
@@ -224,9 +275,12 @@ function render(prints) {
   const segs = [];
 
   if (page.picked) {
+    // The envelope belongs to the message flow only (the first thing on the home menu); a photo shows itself.
+    const mark = page.photo
+      ? el("img", { class: "thumb", src: page.photo, alt: "" })
+      : page.topic === 1 ? el("img", { src: "/app/img/envelope.png", alt: "", width: 22, height: 19 }) : null;
     segs.push(el("div", { class: "seg picked" },
-      el("p", { class: "label", text: `${t("youPicked")}: ${page.picked}` }),
-      el("img", { src: "/app/img/envelope.png", alt: "", width: 22, height: 19 })));
+      el("p", { class: "label", text: `${t("youPicked")}: ${page.picked}` }), mark));
   }
 
   const step = page.ask && page.ask.total > 1 ? t("step").replace("{n}", page.ask.step).replace("{m}", page.ask.total) : null;
@@ -240,8 +294,12 @@ function render(prints) {
     const body = el("div", { class: "seg body" }, blocks.map(drawBlock));
     const lead = body.querySelector(":scope > p:first-child");
     if (lead && !question && lead.textContent.length < 120 && blocks.length > 1) lead.classList.add("lead");
+    if (page.lookups?.length) {
+      body.append(el("p", { class: "label sourced" }, icon("search"), `${t("lookedUp")}: ${page.lookups.join(" · ")}`));
+    }
     const words = writtenText(blocks);
-    if (words.length > 160) body.append(tools(words));
+    const kit = tools(words.length > 160 ? words : null, page.asked && !page.home && state.mode === "live" && !state.viewingPast);
+    if (kit) body.append(kit);
     segs.push(body);
   }
 
@@ -267,7 +325,9 @@ function render(prints) {
   const asksForText = page.ask && !["pick", "yesno"].includes(page.ask.kind);
   if (!state.typing && !asksForText) {
     stage.append(el("div", { class: "foot" },
-      el("button", { class: "type-instead", type: "button", onclick: () => { state.typing = true; render(false); } }, icon("keyboard"), t("typeInstead"))));
+      state.photos ? el("button", { class: "type-instead", type: "button", disabled: state.busy, onclick: pickPhoto }, icon("camera"), t("showPhoto")) : null,
+      hearing() ? el("button", { class: "type-instead", type: "button", disabled: state.busy, onclick: () => { state.typing = "voice"; render(false); } }, icon("mic"), t("sayIt")) : null,
+      el("button", { class: "type-instead", type: "button", disabled: state.busy, onclick: () => { state.typing = true; render(false); } }, icon("keyboard"), t("typeInstead"))));
   }
   if (state.install) stage.append(state.install);
 }
@@ -310,7 +370,10 @@ function interaction(page) {
       n: c.n,
       label: c.label,
       // On a screen brought back from earlier, the words travel instead of the number: the AI reads them in context.
-      go: (row) => send(state.viewingPast ? c.label : String(c.n), { picked: c.label, row }),
+      go: (row) => {
+        if (page.home) state.topic = c.n;
+        send(state.viewingPast ? c.label : String(c.n), { picked: c.label, row });
+      },
     })));
   }
   return el("div");
@@ -340,6 +403,7 @@ function answerBox(ask) {
   const go = el("button", { class: "button go", type: "submit", disabled: state.busy }, state.busy ? t("thinking") : t("next"));
   const form = el("form", { class: "field" }, input, el("div", { class: "actions" },
     go,
+    !spec ? micButton(input) : null,
     ask.optional ? el("button", { class: "button", type: "button", disabled: state.busy, onclick: () => send("skip", { picked: t("skip") }) }, t("skip")) : null,
     ask.canGoBack ? el("button", { class: "button quiet", type: "button", disabled: state.busy, onclick: () => send("back") }, t("back")) : null));
   form.addEventListener("submit", (event) => {
@@ -355,17 +419,102 @@ function answerBox(ask) {
 function typeBox() {
   const input = el("textarea", { rows: 3, placeholder: t("typeHere"), "aria-label": t("typeInstead"), enterkeyhint: "send" });
   const go = el("button", { class: "button go", type: "submit", disabled: state.busy }, t("send"));
+  const mic = micButton(input);
   const form = el("form", { class: "field" }, input, el("div", { class: "actions" },
     go,
-    el("button", { class: "button quiet", type: "button", onclick: () => { state.typing = false; render(false); } }, t("cancel"))));
+    mic,
+    el("button", { class: "button quiet", type: "button", onclick: () => { stopHearing(); state.typing = false; render(false); } }, t("cancel"))));
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    stopHearing();
     const value = input.value.trim();
     if (!value) { input.focus(); return; }
     send(value, { picked: value, button: go });
   });
-  queueMicrotask(() => input.focus());
+  const voice = state.typing === "voice";
+  queueMicrotask(() => (voice && mic ? mic.click() : input.focus()));
   return form;
+}
+
+// ---------------------------------------------------------------- say it: the phone's own speech recognition
+
+const SPEECH_LANG = { en: "en-IN", hi: "hi-IN", kn: "kn-IN", ta: "ta-IN", te: "te-IN", bn: "bn-IN", mr: "mr-IN" };
+let hearer = null;
+
+function hearing() {
+  return "SpeechRecognition" in window || "webkitSpeechRecognition" in window;
+}
+
+function stopHearing() {
+  if (hearer) { try { hearer.stop(); } catch { /* already stopped */ } }
+  hearer = null;
+}
+
+function micButton(input) {
+  if (!hearing()) return null;
+  const button = el("button", { class: "button", type: "button", "aria-pressed": "false" }, icon("mic"), el("span", { text: t("sayIt") }));
+  button.addEventListener("click", () => {
+    if (hearer) { stopHearing(); return; }
+    const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const rec = new Rec();
+    rec.lang = SPEECH_LANG[state.lang] ?? "en-IN";
+    rec.interimResults = true;
+    rec.continuous = false;
+    const before = input.value ? input.value.trimEnd() + " " : "";
+    rec.onresult = (event) => {
+      input.value = before + Array.from(event.results, (r) => r[0].transcript).join("");
+    };
+    rec.onend = () => {
+      hearer = null;
+      button.setAttribute("aria-pressed", "false");
+      button.lastChild.textContent = t("sayIt");
+      input.focus();
+    };
+    rec.onerror = rec.onend;
+    hearer = rec;
+    button.setAttribute("aria-pressed", "true");
+    button.lastChild.textContent = t("listening");
+    announce(t("listening"));
+    try { rec.start(); } catch { rec.onend(); }
+  });
+  return button;
+}
+
+// ---------------------------------------------------------------- show a photo
+
+const picker = el("input", { type: "file", accept: "image/*", capture: "environment", hidden: true });
+document.body.append(picker);
+picker.addEventListener("change", async () => {
+  const file = picker.files?.[0];
+  picker.value = "";
+  if (!file) return;
+  try {
+    const { full, thumb } = await shrink(file);
+    send("", { image: full, thumb, picked: t("yourPhoto"), button: null });
+  } catch {
+    state.error = "failed";
+    render(false);
+  }
+});
+
+function pickPhoto() {
+  if (!state.busy) picker.click();
+}
+
+/** Photos leave the phone small: 1280 px on the long side for reading, 160 px for the pass. */
+async function shrink(file) {
+  const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+  const draw = (edge, quality) => {
+    const scale = Math.min(1, edge / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL("image/jpeg", quality);
+  };
+  const out = { full: draw(1280, 0.8), thumb: draw(160, 0.7) };
+  bitmap.close?.();
+  return out;
 }
 
 function writtenText(blocks) {
@@ -379,7 +528,11 @@ function writtenText(blocks) {
   return out.join("\n\n").trim();
 }
 
-function tools(words) {
+function tools(words, canAgain) {
+  if (!words && !canAgain) return null;
+  const box = el("div", { class: "tools" });
+  if (canAgain) box.append(el("button", { class: "pill", type: "button", disabled: state.busy, onclick: again }, icon("again"), t("retry")));
+  if (!words) return box;
   const copy = el("button", { class: "pill", type: "button" }, icon("copy"), t("copy"));
   copy.addEventListener("click", async () => {
     try {
@@ -389,16 +542,16 @@ function tools(words) {
       setTimeout(() => { copy.lastChild.textContent = t("copy"); }, 1600);
     } catch { /* the clipboard was refused; the text is still on screen to select */ }
   });
-  const box = el("div", { class: "tools" }, copy);
+  box.prepend(copy);
   if (navigator.share) {
-    box.append(el("button", { class: "pill", type: "button", onclick: () => navigator.share({ text: words }).catch(() => {}) }, t("share")));
+    copy.after(el("button", { class: "pill", type: "button", onclick: () => navigator.share({ text: words }).catch(() => {}) }, icon("share"), t("share")));
   }
   return box;
 }
 
 function errorBlock() {
   return el("div", { class: "notice", role: "alert" },
-    el("p", { style: "margin:0 0 0.75rem", text: state.error ? `${t("failed")} ${state.error}` : t("failed") }),
+    el("p", { style: "margin:0 0 0.75rem", text: state.error === "offline" ? t("offline") : t("failed") }),
     el("button", { class: "button go", type: "button", onclick: retry }, t("retry")));
 }
 
@@ -438,7 +591,9 @@ function showBusy(opts) {
     opts.row.querySelector("svg")?.replaceWith(el("span", { class: "busy", text: t("thinking") }));
   } else if (opts.button) {
     opts.button.textContent = t("thinking");
-  } else if (!state.page) {
+  } else if (!state.page || opts.image || opts.retry) {
+    // The pass being replaced waits behind the skeleton, so Back still finds it.
+    if (opts.image || opts.retry) { state.behind = state.page ?? state.behind; state.page = null; state.typing = false; }
     render(false);
   }
 }
@@ -459,14 +614,25 @@ function spoken(page) {
   return lines.filter(Boolean).join("\n");
 }
 
+let voices = [];
+if ("speechSynthesis" in window) {
+  voices = speechSynthesis.getVoices();
+  speechSynthesis.addEventListener?.("voiceschanged", () => { voices = speechSynthesis.getVoices(); render(false); });
+}
+
+function canSpeak() {
+  if (!("speechSynthesis" in window)) return false;
+  const lang = state.lang || "en";
+  return lang === "en" || !!voiceFor(lang);
+}
+
 function voiceFor(lang) {
-  const voices = speechSynthesis.getVoices();
   return voices.find((v) => v.lang.toLowerCase() === `${lang}-in`) ?? voices.find((v) => v.lang.toLowerCase().startsWith(lang)) ?? null;
 }
 
 function stopSpeaking() {
   if ("speechSynthesis" in window) speechSynthesis.cancel();
-  $("speak").setAttribute("aria-pressed", "false");
+  $("speak").classList.remove("on");
   $("speak").querySelector("[data-t]").dataset.t = "readAloud";
 }
 
@@ -475,13 +641,13 @@ function speak() {
   if (speechSynthesis.speaking) { stopSpeaking(); applyLang(); return; }
   const lang = state.lang || "en";
   const voice = voiceFor(lang);
-  if (!voice && lang !== "en") return; // no voice for this language on this phone: stay quiet rather than mispronounce
+  if (!voice && lang !== "en") { announce(t("noVoice")); return; } // never mispronounce a language with an English voice
   const utter = new SpeechSynthesisUtterance(spoken(state.page));
   utter.lang = voice?.lang ?? "en-IN";
   if (voice) utter.voice = voice;
   utter.rate = 0.95;
   utter.onend = utter.onerror = () => { stopSpeaking(); applyLang(); };
-  $("speak").setAttribute("aria-pressed", "true");
+  $("speak").classList.add("on");
   $("speak").querySelector("[data-t]").dataset.t = "stopReading";
   applyLang();
   speechSynthesis.speak(utter);
@@ -523,7 +689,7 @@ function offerInstall() {
 
 // ---------------------------------------------------------------- the frame
 
-$("restart").addEventListener("click", () => start());
+$("restart").addEventListener("click", () => { stopHearing(); start(); });
 $("speak").addEventListener("click", () => speak());
 $("back").addEventListener("click", () => {
   if (state.busy || !state.history.length) return;
@@ -533,6 +699,7 @@ $("back").addEventListener("click", () => {
   state.typing = false;
   state.error = null;
   render(true);
+  arrive();
 });
 
 if ("serviceWorker" in navigator) {

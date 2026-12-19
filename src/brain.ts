@@ -6,6 +6,7 @@
 import OpenAI from "openai";
 import type { ChatTurn } from "./session";
 import type { Channel } from "./style";
+import type { ToolBox } from "./tools";
 
 /** What the person just did, read against the screen on their phone. */
 export type Turn =
@@ -13,7 +14,7 @@ export type Turn =
   | { kind: "pick"; n: number; label: string; message: string; context?: unknown }
   | { kind: "confirm"; yes: boolean; question: string; message: string }
   | { kind: "form"; title?: string; values: Record<string, string | number | boolean | null> }
-  | { kind: "text"; text: string };
+  | { kind: "text"; text: string; photo?: string };
 
 export interface BrainRequest {
   system: string;
@@ -29,6 +30,8 @@ export interface BrainRequest {
 
 export interface BrainReply {
   text: string;
+  /** What the model looked up on the way, as the app shows it: "Weather in Pune". */
+  lookups?: string[];
   /** Something to tell the person beside the screen, such as a sample that only knows its own path. */
   note?: string;
 }
@@ -81,8 +84,11 @@ function turnWords(turn: Turn, via: string): string {
       const lines = Object.entries(turn.values).map(([k, v]) => `${k} = ${v === null ? "(skipped)" : JSON.stringify(v)}`);
       return `They filled in the form${turn.title ? ` ${JSON.stringify(turn.title)}` : ""}:\n${lines.join("\n")}`;
     }
-    case "text":
-      return `They texted: ${JSON.stringify(turn.text)}`;
+    case "text": {
+      if (turn.photo === undefined) return `They texted: ${JSON.stringify(turn.text)}`;
+      const said = turn.text ? `They texted: ${JSON.stringify(turn.text)}\nThey showed a photo. It reads:` : "They showed a photo with no words. It reads:";
+      return `${said}\n${turn.photo}`;
+    }
   }
 }
 
@@ -95,14 +101,25 @@ export interface ChatClient {
   chat: {
     completions: {
       create(body: Record<string, unknown>, options?: { signal?: AbortSignal }): Promise<{
-        choices: { message?: { content?: string | null } }[];
+        choices: { message?: { content?: string | null; tool_calls?: ToolCall[] } }[];
         usage?: { prompt_tokens?: number; completion_tokens?: number };
       }>;
     };
   };
 }
 
+interface ToolCall {
+  id: string;
+  type: "function";
+  function: { name: string; arguments: string };
+}
+
+/** Looked up at most this many times before the model has to answer. */
+const TOOL_ROUNDS = 3;
+
 export interface NebiusOptions {
+  /** What the model may look up before it writes the screen. */
+  tools?: ToolBox;
   apiKey?: string;
   model?: string;
   baseURL?: string;
@@ -121,9 +138,14 @@ export class NebiusBrain implements Brain {
   private readonly client: ChatClient;
   private readonly maxTokens: number;
   private readonly log?: (line: string) => void;
+  private readonly tools?: ToolBox;
+  /** What the model can look up, for the app to know. */
+  readonly toolNames: string[];
 
   constructor(opts: NebiusOptions) {
     this.model = opts.model || DEFAULT_MODEL;
+    this.tools = opts.tools;
+    this.toolNames = (opts.tools?.definitions() ?? []).map((d) => d.function.name);
     this.maxTokens = Math.max(1500, opts.maxTokens ?? 2500);
     this.log = opts.log;
     this.client =
@@ -138,18 +160,86 @@ export class NebiusBrain implements Brain {
 
   async write(req: BrainRequest): Promise<BrainReply> {
     const t0 = performance.now();
+    const messages: Record<string, unknown>[] = [{ role: "system", content: req.system }, ...req.history, { role: "user", content: req.prompt }];
+    const lookups: string[] = [];
+    const tools = this.tools?.definitions() ?? [];
+    let used = { in: 0, out: 0 };
+    for (let round = 0; ; round++) {
+      const offer = tools.length ? { tools, tool_choice: round < TOOL_ROUNDS ? "auto" : "none" } : {};
+      const res = await this.client.chat.completions.create(
+        { model: this.model, temperature: 0.3, max_tokens: this.maxTokens, messages, ...offer },
+        { signal: req.signal },
+      );
+      used = { in: used.in + (res.usage?.prompt_tokens ?? 0), out: used.out + (res.usage?.completion_tokens ?? 0) };
+      const message = res.choices[0]?.message;
+      const calls = round < TOOL_ROUNDS ? (message?.tool_calls ?? []) : [];
+      if (!calls.length || !this.tools) {
+        this.log?.(`model ${Math.round(performance.now() - t0)}ms in=${used.in || "?"} out=${used.out || "?"}${lookups.length ? ` looked up ${lookups.length}` : ""}`);
+        const text = message?.content ?? "";
+        return lookups.length ? { text, lookups } : { text };
+      }
+      messages.push({ role: "assistant", content: message?.content ?? null, tool_calls: calls });
+      for (const call of calls) {
+        const got = await this.tools.run(call.function.name, readArgs(call.function.arguments), req.signal);
+        if (!lookups.includes(got.label)) lookups.push(got.label);
+        messages.push({ role: "tool", tool_call_id: call.id, content: got.text });
+      }
+    }
+  }
+}
+
+function readArgs(raw: string): Record<string, unknown> {
+  try {
+    const v = JSON.parse(raw);
+    return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+  } catch {
+    return {};
+  }
+}
+
+// ── Photos ─────────────────────────────────────────────────────────────────────────────────────────────
+
+/** Reads photos: the screen model reads text only, so a vision model writes out what a photo shows first. */
+export const PHOTO_MODEL = "google/gemma-3-27b-it";
+
+export interface PhotoReading {
+  read(image: string, signal?: AbortSignal): Promise<string>;
+}
+
+export class PhotoReader implements PhotoReading {
+  private readonly client: ChatClient;
+  private readonly model: string;
+
+  constructor(opts: { apiKey?: string; model?: string; client?: ChatClient; baseURL?: string }) {
+    this.model = opts.model || PHOTO_MODEL;
+    this.client =
+      opts.client ??
+      (new OpenAI({ apiKey: opts.apiKey, baseURL: opts.baseURL ?? NEBIUS_BASE_URL, timeout: 30_000, maxRetries: 1 }) as unknown as ChatClient);
+  }
+
+  async read(image: string, signal?: AbortSignal): Promise<string> {
     const res = await this.client.chat.completions.create(
       {
         model: this.model,
-        temperature: 0.3,
-        max_tokens: this.maxTokens,
-        messages: [{ role: "system", content: req.system }, ...req.history, { role: "user", content: req.prompt }],
+        temperature: 0.1,
+        max_tokens: 700,
+        messages: [
+          {
+            role: "user",
+            content: [
+              {
+                type: "text",
+                text:
+                  "Someone showed this photo to an assistant. Write out every word, number, amount and date you can read, in the photo's own language. " +
+                  "Then say in one or two lines what the photo is (a bill, a prescription, a letter, food, a plant, a screen, a place). Do not guess what you cannot read.",
+              },
+              { type: "image_url", image_url: { url: image } },
+            ],
+          },
+        ],
       },
-      { signal: req.signal },
+      { signal },
     );
-    const text = res.choices[0]?.message?.content ?? "";
-    const u = res.usage;
-    this.log?.(`model ${Math.round(performance.now() - t0)}ms in=${u?.prompt_tokens ?? "?"} out=${u?.completion_tokens ?? "?"}`);
-    return { text };
+    return (res.choices[0]?.message?.content ?? "").trim().slice(0, 2500);
   }
 }

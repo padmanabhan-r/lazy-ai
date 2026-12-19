@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeTurn, NebiusBrain, DEFAULT_MODEL, type ChatClient } from "../src/brain";
+import { describeTurn, NebiusBrain, PhotoReader, DEFAULT_MODEL, PHOTO_MODEL, type ChatClient } from "../src/brain";
 
 function fakeClient(content: string | null) {
   const calls: Record<string, unknown>[] = [];
@@ -64,5 +64,70 @@ describe("the person's language", () => {
   it("tells the model which language the person reads", () => {
     expect(describeTurn({ kind: "start", text: "hi" }, "telegram", "hi")).toMatch(/The person reads Hindi\. Write everything in Hindi/);
     expect(describeTurn({ kind: "start", text: "hi" }, "telegram")).not.toMatch(/The person reads/);
+  });
+});
+
+describe("NebiusBrain with tools", () => {
+  type Msg = { content?: string | null; tool_calls?: { id: string; type: "function"; function: { name: string; arguments: string } }[] };
+  function scripted(messages: Msg[]) {
+    const calls: Record<string, unknown>[] = [];
+    const client: ChatClient = {
+      chat: { completions: { create: async (body) => { calls.push(structuredClone(body)); return { choices: [{ message: messages.shift() ?? { content: "" } }] }; } } },
+    };
+    return { client, calls };
+  }
+  const ran: { name: string; args: unknown }[] = [];
+  const tools = {
+    definitions: () => [{ type: "function" as const, function: { name: "weather", description: "Weather", parameters: { type: "object", properties: {} } } }],
+    run: async (name: string, args: Record<string, unknown>) => {
+      ran.push({ name, args });
+      return { label: "Weather in Pune", text: "Pune: 30°C, sunny" };
+    },
+  };
+  const req = { system: "SYS", history: [], turn: { kind: "text" as const, text: "weather?" }, prompt: "weather in Pune?", channel: "web" as const, memo: {} };
+
+  it("runs the tool the model asks for, gives it the result, and returns the screen it writes after", async () => {
+    const { client, calls } = scripted([
+      { content: null, tool_calls: [{ id: "c1", type: "function", function: { name: "weather", arguments: '{"place":"Pune"}' } }] },
+      { content: "root = Sms([])" },
+    ]);
+    const reply = await new NebiusBrain({ client, tools }).write(req);
+    expect(ran).toEqual([{ name: "weather", args: { place: "Pune" } }]);
+    expect(calls[0]!.tools).toEqual(tools.definitions());
+    expect((calls[1]!.messages as unknown[]).slice(-2)).toEqual([
+      { role: "assistant", content: null, tool_calls: [{ id: "c1", type: "function", function: { name: "weather", arguments: '{"place":"Pune"}' } }] },
+      { role: "tool", tool_call_id: "c1", content: "Pune: 30°C, sunny" },
+    ]);
+    expect(reply).toEqual({ text: "root = Sms([])", lookups: ["Weather in Pune"] });
+  });
+
+  it("stops offering tools after three rounds so the model has to answer", async () => {
+    const call = { content: null, tool_calls: [{ id: "c", type: "function" as const, function: { name: "weather", arguments: "{}" } }] };
+    const { client, calls } = scripted([call, call, call, { content: "root = Sms([])" }]);
+    const reply = await new NebiusBrain({ client, tools }).write(req);
+    expect(calls).toHaveLength(4);
+    expect(calls[3]!.tool_choice).toBe("none");
+    expect(reply.text).toBe("root = Sms([])");
+  });
+
+  it("reads arguments the model wrote badly as no arguments", async () => {
+    ran.length = 0;
+    const { client } = scripted([
+      { content: null, tool_calls: [{ id: "c1", type: "function", function: { name: "weather", arguments: "{place: Pune" } }] },
+      { content: "root = Sms([])" },
+    ]);
+    await new NebiusBrain({ client, tools }).write(req);
+    expect(ran).toEqual([{ name: "weather", args: {} }]);
+  });
+});
+
+describe("PhotoReader", () => {
+  it("asks the vision model to write out the photo and returns its words", async () => {
+    const { client, calls } = fakeClient("BESCOM bill, Rs 1,846 due 28 Dec");
+    const text = await new PhotoReader({ client }).read("data:image/jpeg;base64,AAAA");
+    expect(text).toBe("BESCOM bill, Rs 1,846 due 28 Dec");
+    expect(calls[0]!.model).toBe(PHOTO_MODEL);
+    const content = (calls[0]!.messages as { content: { type: string; image_url?: { url: string } }[] }[])[0]!.content;
+    expect(content.find((p) => p.type === "image_url")!.image_url!.url).toBe("data:image/jpeg;base64,AAAA");
   });
 });
