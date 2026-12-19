@@ -11,6 +11,7 @@ const RULES = [
   "Every answer starts with root = Sms([...]) and usually a Title of at most 28 characters.",
   "Never ask an open question without Choices. When you need to know something, offer 2 to 6 likely answers as Choices, and add 'Something else' only when the list cannot cover it.",
   "Unless the job is finished, end with exactly one thing to tap: Choices, a Confirm, or a Form. Never write 'tap...' or 'reply with...' instructions yourself; the screen adds them.",
+  "Ask any detail that has a short list of likely answers (what went wrong, which company, how often) with Choices, one at a time, before a Form. A Form is only for what nobody can guess: amounts, dates, names, numbers.",
   "When you need two or more details that have no short list of answers (amounts, dates, names), use one Form with a Field for each instead of asking in Text. Never put Choices after a Form. When the person does not read English, give each Field a hint in their language.",
   "Choices: labels of at most 28 characters, the most likely first. Never count questions in your text; the screen shows the count.",
   "Plain words a twelve-year-old would follow. Short sentences. A screen that asks something reads in under 320 characters.",

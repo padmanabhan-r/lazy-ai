@@ -89,6 +89,25 @@ describe("Engine", () => {
     for (const req of brain.asked) expect(req.prompt).toContain("Write everything in Hindi");
   });
 
+  it("drops a form hint written in another script when the person reads English", async () => {
+    const form = `root = Sms([t, f])
+t = Title("A complaint")
+f = Form([Field("what", "What went wrong?", "text", null, false, "जैसे: parcel damaged"), Field("when", "Since when?", "text")])`;
+    const { e } = engine([form]);
+    const out = await e.handle({ channel: "web" as const, from: "web:live:tab", text: "complaint", locale: "en" });
+    expect(out.ask?.question).toBe("What went wrong?");
+    expect(out.ask?.hint).toBeUndefined();
+  });
+
+  it("keeps a form hint in the person's own script", async () => {
+    const form = `root = Sms([t, f])
+t = Title("शिकायत")
+f = Form([Field("what", "क्या हुआ?", "text", null, false, "जैसे: बिजली गई"), Field("when", "कब से?", "text")])`;
+    const { e } = engine([form]);
+    const out = await e.handle({ channel: "web" as const, from: "web:live:tab", text: "शिकायत", locale: "hi" });
+    expect(out.ask?.hint).toBe("जैसे: बिजली गई");
+  });
+
   it("passes free text through to the model", async () => {
     const { e, brain } = engine([HOME, HOME]);
     await e.handle(sms("hi"));

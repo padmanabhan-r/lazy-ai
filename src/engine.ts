@@ -6,7 +6,7 @@
 import { num } from "./env";
 import { describeTurn, type Brain, type PhotoReading, type Turn } from "./brain";
 import { askField, currentField, fieldButtons, startForm, stepForm, type FormState } from "./form";
-import { replyHint, type ChoiceItem, type Interaction } from "./library";
+import { replyHint, type ChoiceItem, type FormSpec, type Interaction } from "./library";
 import { DailyBudget, RateLimiter, senderLimiter, waitWords } from "./limits";
 import { tag } from "./privacy";
 import { systemPrompt } from "./prompt";
@@ -260,7 +260,7 @@ export class Engine {
     let messages = r.messages;
     let buttons = this.buttonsFor(session);
     if (r.interaction.form) {
-      session.form = startForm(r.interaction.form);
+      session.form = startForm(withOwnHints(r.interaction.form, session.locale));
       const question = askField(session.form, style);
       const joiner = r.text.includes("\n") ? "\n\n" : "\n";
       const whole = style.finish([r.text, question].filter(Boolean).join(joiner));
@@ -290,6 +290,13 @@ export class Engine {
     const clean = channel === "sms" || channel === "web" ? plainText(text) : text.trim();
     return { messages: clean ? splitMessage(clean, style.fits) : [], buttons, source };
   }
+}
+
+/** A hint in another script is noise to someone reading English (the model sometimes copies an example). */
+function withOwnHints(form: FormSpec, locale: string | undefined): FormSpec {
+  if (locale && locale !== "en") return form;
+  const foreign = /[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u;
+  return { ...form, fields: form.fields.map((f) => (f.hint && foreign.test(f.hint) ? { ...f, hint: undefined } : f)) };
 }
 
 /** The form's current question, as the app asks it. */

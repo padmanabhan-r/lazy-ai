@@ -29,6 +29,7 @@ describe("the prompt", () => {
 
   it("the rules forbid open questions without choices", () => {
     expect(systemPrompt()).toContain("Never ask an open question without Choices");
+    expect(systemPrompt()).toContain("Ask any detail that has a short list of likely answers (what went wrong, which company, how often) with Choices, one at a time, before a Form");
   });
 
   it("the rules ask for a full answer, as good as the best chat assistant", () => {
