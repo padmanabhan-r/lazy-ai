@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { DailyBudget, RateLimiter, waitWords } from "../src/limits";
+import { DailyBudget, RateLimiter, senderLimiter, waitWords } from "../src/limits";
+import { num } from "../src/env";
 import { SessionStore } from "../src/session";
 import { clock } from "./helpers";
 
@@ -80,5 +81,21 @@ describe("SessionStore", () => {
     const s = store.get("a");
     for (let i = 0; i < 5; i++) store.remember(s, `u${i}`, `a${i}`);
     expect(s.history.map((h) => h.content)).toEqual(["u3", "a3", "u4", "a4"]);
+  });
+});
+
+describe("settings from the environment", () => {
+  it("a blank LIMIT_PER_MINUTE falls back to 12", () => {
+    const rl = senderLimiter({ LIMIT_PER_MINUTE: "" }, clock().now);
+    for (let i = 0; i < 12; i++) expect(rl.hit("a").ok).toBe(true);
+    expect(rl.hit("a").ok).toBe(false);
+  });
+
+  it("num falls back when a value is empty, missing or not a number", () => {
+    expect(num("", 5)).toBe(5);
+    expect(num(undefined, 5)).toBe(5);
+    expect(num("abc", 5)).toBe(5);
+    expect(num(" 7 ", 5)).toBe(7);
+    expect(num("0", 5)).toBe(0);
   });
 });

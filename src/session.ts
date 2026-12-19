@@ -29,11 +29,16 @@ export interface SessionOptions {
   ttlMs?: number;
   /** Turns of history (one turn is a text in and a screen out) kept for the model. */
   keepTurns?: number;
+  /** How long a STOP holds. */
+  stopMs?: number;
   now?: () => number;
 }
 
 export class SessionStore {
   private readonly sessions = new Map<string, Session>();
+  /** Senders who texted STOP, and when: kept far longer than a conversation, and only lifted by START. */
+  private readonly stoppedAt = new Map<string, number>();
+  readonly stopMs: number;
   readonly max: number;
   readonly ttlMs: number;
   readonly keepTurns: number;
@@ -44,6 +49,32 @@ export class SessionStore {
     this.ttlMs = opts.ttlMs ?? 6 * 3_600_000;
     this.keepTurns = opts.keepTurns ?? 6;
     this.now = opts.now ?? Date.now;
+    this.stopMs = opts.stopMs ?? 30 * 86_400_000;
+  }
+
+  stop(key: string): void {
+    this.sessions.delete(key);
+    this.stoppedAt.delete(key);
+    this.stoppedAt.set(key, this.now());
+    while (this.stoppedAt.size > this.max * 4) {
+      const oldest = this.stoppedAt.keys().next().value;
+      if (oldest === undefined) break;
+      this.stoppedAt.delete(oldest);
+    }
+  }
+
+  resume(key: string): void {
+    this.stoppedAt.delete(key);
+  }
+
+  isStopped(key: string): boolean {
+    const at = this.stoppedAt.get(key);
+    if (at === undefined) return false;
+    if (this.now() - at > this.stopMs) {
+      this.stoppedAt.delete(key);
+      return false;
+    }
+    return true;
   }
 
   get size(): number {

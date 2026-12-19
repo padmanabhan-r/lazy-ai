@@ -5,7 +5,7 @@ import { RateLimiter } from "../src/limits";
 import { ReplayBrain } from "../src/replay";
 import { twiml, twilioSignature, type TwilioOptions } from "../src/channels/twilio";
 import { keyboard, telegramMessages } from "../src/channels/telegram";
-import { FakeBrain, HOME } from "./helpers";
+import { FakeBrain, FORM, HOME } from "./helpers";
 
 const open = () => new RateLimiter([{ ms: 60_000, max: 1000 }]);
 const sampleEngine = () => new Engine({ brain: new ReplayBrain(), limiter: open() });
@@ -182,5 +182,27 @@ describe("the web phone", () => {
     expect(res.body).toContain("Apps for any phone");
     const health = (await app.inject({ method: "GET", url: "/health" })).json();
     expect(health).toMatchObject({ ok: true, brain: "replay" });
+  });
+
+  it("does not count form steps toward the live limit", async () => {
+    const live = new Engine({ brain: new FakeBrain(Array(60).fill(FORM)), limiter: open() });
+    const app = await buildApp({ phones: live, sample: sampleEngine(), live, page: false });
+    const post = (text: string) => app.inject({ method: "POST", url: "/api/phone", payload: { id: "browser-tab-1", text, mode: "live" } });
+    const codes: number[] = [];
+    codes.push((await post("split a bill")).statusCode);
+    for (let i = 0; i < 10; i++) {
+      codes.push((await post("80")).statusCode); // a form step: no model
+      codes.push((await post("4")).statusCode); // the last answer: the model writes the next screen
+    }
+    for (let i = 0; i < 20; i++) codes.push((await post("menu")).statusCode);
+    expect(codes.length).toBe(41);
+    expect(codes.every((c) => c === 200)).toBe(true);
+  });
+
+  it("behind a proxy, trusts only the last hop, so a forged address does not count", async () => {
+    const app = await buildApp({ phones: sampleEngine(), sample: sampleEngine(), page: false, trustProxy: true });
+    app.get("/ip", async (req) => ({ ip: req.ip }));
+    const res = await app.inject({ method: "GET", url: "/ip", headers: { "x-forwarded-for": "1.1.1.1, 2.2.2.2" } });
+    expect(res.json().ip).toBe("2.2.2.2");
   });
 });

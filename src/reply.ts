@@ -10,15 +10,21 @@ export type Reading =
   | { kind: "pick"; choice: ChoiceItem }
   | { kind: "confirm"; yes: boolean }
   | { kind: "missing"; n: number }
-  | { kind: "command"; command: "menu" | "help" }
+  | { kind: "command"; command: Command }
   | { kind: "text"; text: string };
 
-const MENU = /^\/?(menu|restart|start over|startover|reset|home|new|main menu|\/start)$/i;
+export type Command = "menu" | "help" | "stop" | "start";
+
+const MENU = /^\/?(menu|restart|start over|startover|reset|home|new|main menu)$/i;
+const STOP = /^\/?(stop|unsubscribe|stop all|stopall|end|quit|cancel all)$/i;
+const START = /^\/?(start|unstop|resume)$/i;
 const HELP = /^\/?(help|\?|info|commands)$/i;
 const FILLER = new Set(["the", "option", "number", "no", "choice", "please", "pls", "plz", "pick", "choose", "press", "i", "want", "id", "like", "go", "with", "for", "me", "one", "#"]);
 
-export function readCommand(text: string): "menu" | "help" | null {
-  const t = text.trim();
+export function readCommand(text: string): Command | null {
+  const t = text.trim().replace(/[.!]+$/, "");
+  if (STOP.test(t)) return "stop";
+  if (START.test(t)) return "start";
   if (MENU.test(t)) return "menu";
   if (HELP.test(t)) return "help";
   return null;

@@ -8,6 +8,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { Engine, Outbound } from "../engine";
+import { num } from "../env";
 import { tag } from "../privacy";
 
 export interface TwilioOptions {
@@ -30,7 +31,7 @@ export function twilioOptions(env: NodeJS.ProcessEnv = process.env): TwilioOptio
     authToken: env.TWILIO_AUTH_TOKEN || undefined,
     publicUrl: env.PUBLIC_URL?.replace(/\/+$/, "") || undefined,
     validate: !!env.TWILIO_AUTH_TOKEN && env.TWILIO_SKIP_SIGNATURE !== "1",
-    replyWithinMs: Number(env.TWILIO_REPLY_WITHIN_MS ?? 11_000),
+    replyWithinMs: num(env.TWILIO_REPLY_WITHIN_MS, 11_000),
   };
 }
 

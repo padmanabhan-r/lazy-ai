@@ -177,4 +177,10 @@ f = Form([Field("total", "How much?", "money"), Field("who", "Who paid?", "pick"
     // The choices stay together in the last text.
     expect(r.messages.at(-1)).toContain("1) Done\n2) More\nReply 1 or 2");
   });
+
+  it("an evaluation error makes the screen invalid", () => {
+    const r = render(`root = Sms([t, x])\nt = Title("Total")\nx = Text(@Money("1" + "2"))`, "sms");
+    expect(r.valid).toBe(false);
+    expect(r.errors.length).toBeGreaterThan(0);
+  });
 });

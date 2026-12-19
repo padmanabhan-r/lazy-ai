@@ -22,7 +22,8 @@ export interface AppOptions {
 }
 
 export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
-  const app = Fastify({ logger: false, trustProxy: opts.trustProxy ?? false, bodyLimit: 64 * 1024 });
+  // Trust exactly one proxy hop (the host's load balancer), so a client cannot forge its address.
+  const app = Fastify({ logger: false, trustProxy: opts.trustProxy ? (_address: string, hop: number) => hop < 1 : false, bodyLimit: 64 * 1024 });
   await app.register(formbody);
 
   app.get("/health", async () => ({

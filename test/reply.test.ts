@@ -76,7 +76,9 @@ describe("readReply", () => {
   });
 
   it("knows the commands that work everywhere", () => {
-    for (const t of ["menu", "MENU", "start over", "restart", "/start"]) expect(readReply(t, screen)).toEqual({ kind: "command", command: "menu" });
+    for (const t of ["menu", "MENU", "start over", "restart"]) expect(readReply(t, screen)).toEqual({ kind: "command", command: "menu" });
+    for (const t of ["start", "/start", "START"]) expect(readReply(t, screen)).toEqual({ kind: "command", command: "start" });
+    for (const t of ["stop", "STOP", "/stop", "unsubscribe", "Stop."]) expect(readReply(t, screen)).toEqual({ kind: "command", command: "stop" });
     for (const t of ["help", "?"]) expect(readReply(t, screen)).toEqual({ kind: "command", command: "help" });
   });
 

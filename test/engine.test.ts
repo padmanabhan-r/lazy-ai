@@ -170,4 +170,17 @@ describe("Engine", () => {
     expect((await e.handle({ channel: "whatsapp", from: "whatsapp:+1", text: "hi" })).messages[0]).toMatch(/^\*Brick\*/);
     expect((await e.handle({ channel: "telegram", from: "telegram:1", text: "hi" })).messages[0]).toMatch(/^<b>Brick<\/b>/);
   });
+  for (const word of ["STOP", "stop", "unsubscribe", "/stop"]) {
+    it(`"${word}" silences the sender until they text START`, async () => {
+      const { e, brain } = engine([HOME, HOME]);
+      const out = await e.handle(sms(word));
+      expect(out.source).toBe("local");
+      expect(out.messages).toEqual(["You won't hear from Lazy AI again. Text START any time to come back."]);
+      expect((await e.handle(sms("hi"))).messages).toEqual([]);
+      expect(brain.asked.length).toBe(0);
+      const back = await e.handle(sms("start"));
+      expect(back.source).toBe("screen");
+      expect(brain.asked[0]!.turn.kind).toBe("start");
+    });
+  }
 });

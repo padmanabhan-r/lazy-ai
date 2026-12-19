@@ -3,6 +3,7 @@
  * conversation, so the webhooks can be tested before any credit is spent.
  */
 import { buildApp } from "./app";
+import { num } from "./env";
 import { DEFAULT_MODEL, NebiusBrain } from "./brain";
 import { Engine } from "./engine";
 import { RateLimiter } from "./limits";
@@ -22,7 +23,7 @@ const sample = new Engine({
 
 const live = env.NEBIUS_API_KEY
   ? new Engine({
-      brain: new NebiusBrain({ apiKey: env.NEBIUS_API_KEY, model: env.BRICK_MODEL || DEFAULT_MODEL, maxTokens: Number(env.BRICK_MAX_TOKENS ?? 2500), log }),
+      brain: new NebiusBrain({ apiKey: env.NEBIUS_API_KEY, model: env.BRICK_MODEL || DEFAULT_MODEL, maxTokens: num(env.BRICK_MAX_TOKENS, 2500), log }),
       log,
     })
   : undefined;
@@ -41,7 +42,7 @@ const app = await buildApp({
   trustProxy: env.TRUST_PROXY === "1",
 });
 
-const port = Number(env.PORT ?? 8790);
+const port = num(env.PORT, 8790);
 const host = env.HOST ?? "127.0.0.1";
 await app.listen({ port, host });
 log(`Brick is listening on http://${host === "0.0.0.0" ? "localhost" : host}:${port}`);

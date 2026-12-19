@@ -49,9 +49,12 @@ export function parseSource(source: string): ParseResult {
   return parser.parse(source);
 }
 
-function evaluate(result: ParseResult): ElementNode | null {
+function evaluate(result: ParseResult): { root: ElementNode | null; errors: string[] } {
   const errors: string[] = [];
+  // OpenUI files what goes wrong while evaluating a prop (a sum given text, say) here, not through reportError.
+  const runtime: { message: string }[] = [];
   const root = evaluateRoot(result, {
+    errors: runtime as never,
     ctx: {
       getState: () => undefined,
       resolveRef: () => undefined,
@@ -62,7 +65,7 @@ function evaluate(result: ParseResult): ElementNode | null {
     library: library as never,
     store: null,
   });
-  return root;
+  return { root, errors: [...runtime.map((e) => e.message), ...errors] };
 }
 
 function joinBlocks(blocks: Block[]): string {
@@ -139,7 +142,9 @@ export function render(raw: string, channel: Channel): Rendered {
   const errors = result.meta.errors.map(describeError);
   if (result.meta.incomplete) errors.push("The answer was cut off before it finished.");
   if (result.meta.unresolved.length) errors.push(`Never defined: ${result.meta.unresolved.join(", ")}`);
-  const root = result.root ? evaluate(result) : null;
+  const evaluated = result.root ? evaluate(result) : { root: null, errors: [] };
+  const root = evaluated.root;
+  errors.push(...evaluated.errors);
   if (!root) errors.push("No root = Sms(...) statement.");
   const { text: drawnText, interaction } = drawTree(root, style);
   const text = style.finish(drawnText);

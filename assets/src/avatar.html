@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<!-- The Telegram bot's profile picture. Render at 640x640 with headless Chrome, then save as assets/avatar.jpg.
+     Telegram crops it to a circle, so everything sits inside the middle. -->
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 640px; height: 640px; overflow: hidden; }
+  body {
+    background: radial-gradient(420px 420px at 50% 42%, rgba(170, 196, 120, 0.22), transparent 70%), #17191b;
+    display: grid; place-items: center;
+  }
+  .phone {
+    width: 232px; height: 420px; border-radius: 40px; padding: 26px 20px 0;
+    background: linear-gradient(160deg, #343a40, #1c1f22 65%);
+    border: 3px solid #4a5157;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.08);
+    transform: translateY(6px) scale(1.14);
+  }
+  .speaker { width: 50px; height: 7px; border-radius: 4px; background: #0b0c0d; margin: 0 auto 18px; }
+  .lcd {
+    height: 176px; border-radius: 14px; background: #b2c08c;
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.35);
+    display: grid; place-items: center;
+    font: 800 124px/1 ui-monospace, "SF Mono", Menlo, monospace; color: #1d2614; letter-spacing: -0.04em;
+  }
+  .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 16px; padding: 24px 14px 0; }
+  .keys i { display: block; height: 22px; border-radius: 11px; background: #2a2f34; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.4); }
+  .keys i.ok { background: #b4c98a; }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="speaker"></div>
+    <div class="lcd">B</div>
+    <div class="keys"><i></i><i class="ok"></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</body>
+</html>

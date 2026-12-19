@@ -48,12 +48,13 @@ export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
     if (!id || typeof body.text !== "string") return reply.code(400).send({ error: "Send { id, text, mode }" });
     const wantLive = body.mode === "live";
     if (wantLive && !opts.live) return reply.code(409).send({ error: "This server has no model key. Try the sample." });
-    if (wantLive) {
-      const v = perAddress.hit(req.ip);
-      if (!v.ok) return reply.code(429).send({ error: "That's a lot of live texts from here. Try the sample, or come back in an hour." });
+    // Only answers the model writes count toward the live limit; a form's next question costs nothing.
+    if (wantLive && !perAddress.allows(req.ip)) {
+      return reply.code(429).send({ error: "That's a lot of live texts from here. Try the sample, or come back in an hour." });
     }
     const engine = wantLive ? opts.live! : opts.sample;
     const out = await engine.handle({ channel: "web", from: `web:${wantLive ? "live" : "sample"}:${id}`, text: body.text });
+    if (wantLive && (out.source === "screen" || out.source === "error")) perAddress.hit(req.ip);
     return {
       ...out,
       segments: out.messages.map((m) => segmentInfo(m)),

@@ -3,13 +3,14 @@
  * screen that phone is showing, answers what it can by itself (the next question of a form, a number that is not
  * on the list), and otherwise asks the model for the next screen and renders it into texts.
  */
+import { num } from "./env";
 import { describeTurn, type Brain, type Turn } from "./brain";
 import { askField, fieldButtons, startForm, stepForm } from "./form";
 import { replyHint, type ChoiceItem, type Interaction } from "./library";
 import { DailyBudget, RateLimiter, senderLimiter, waitWords } from "./limits";
 import { tag } from "./privacy";
 import { systemPrompt } from "./prompt";
-import { readReply } from "./reply";
+import { readCommand, readReply } from "./reply";
 import { render, type Rendered } from "./render";
 import { SessionStore, type Session } from "./session";
 import { plainText, splitMessage } from "./sms";
@@ -49,6 +50,7 @@ export interface EngineOptions {
 
 const HELP =
   "Brick builds little apps in your texts. Reply with a number to pick, YES or NO to answer, or just text what you need. Text MENU to start over.";
+const STOPPED = "You won't hear from Lazy AI again. Text START any time to come back.";
 const GARBLED = "Sorry, that screen came out garbled. Text it again, or text MENU to start over.";
 const BUSY = "One moment, still working on your last text.";
 const OUT_OF_BUDGET = "Brick has used up today's thinking. Try again tomorrow, or text MENU to see the home screen.";
@@ -67,7 +69,7 @@ export class Engine {
     this.brain = opts.brain;
     this.sessions = opts.sessions ?? new SessionStore();
     this.limiter = opts.limiter ?? senderLimiter();
-    this.budget = opts.budget ?? new DailyBudget(Number(process.env.MODEL_CALLS_PER_DAY ?? 1500));
+    this.budget = opts.budget ?? new DailyBudget(num(process.env.MODEL_CALLS_PER_DAY, 1500));
     this.log = opts.log ?? (() => {});
     this.maxInbound = opts.maxInboundChars ?? 500;
   }
@@ -75,6 +77,17 @@ export class Engine {
   async handle(msg: Inbound): Promise<Outbound> {
     const t0 = performance.now();
     const who = tag(msg.from);
+    // STOP means stop: nothing goes back to a stopped sender until they text START.
+    const command = readCommand((msg.text ?? "").trim().slice(0, 40));
+    if (command === "stop") {
+      this.sessions.stop(msg.from);
+      this.log(`${who} stopped`);
+      return this.local(msg.channel, STOPPED, "local");
+    }
+    if (this.sessions.isStopped(msg.from)) {
+      if (command !== "start") return this.local(msg.channel, "", "local");
+      this.sessions.resume(msg.from);
+    }
     const verdict = this.limiter.hit(msg.from);
     if (!verdict.ok) {
       this.log(`${who} limited`);
@@ -99,7 +112,7 @@ export class Engine {
     const reading = readReply(text, session.form ? undefined : session.screen?.interaction);
 
     if (reading.kind === "command" && reading.command === "help") return this.local(channel, HELP, "local", this.buttonsFor(session));
-    if (reading.kind === "command" && reading.command === "menu") {
+    if (reading.kind === "command" && (reading.command === "menu" || reading.command === "start" || reading.command === "stop")) {
       const fresh = this.sessions.reset(session.key);
       return this.ask(fresh, channel, { kind: "start", text });
     }

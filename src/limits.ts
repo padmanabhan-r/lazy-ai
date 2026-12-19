@@ -1,3 +1,5 @@
+import { num } from "./env";
+
 /**
  * Every text costs money twice (the carrier and the model), so each sender gets a few texts a minute and a cap a
  * day, and the whole server has a daily cap on model calls.
@@ -21,6 +23,13 @@ export class RateLimiter {
     private readonly maxKeys = 20_000,
   ) {
     this.longest = Math.max(...windows.map((w) => w.ms));
+  }
+
+  /** Whether one more hit would be let through, without counting it. */
+  allows(key: string): boolean {
+    const now = this.now();
+    const times = this.hits.get(key) ?? [];
+    return this.windows.every((w) => times.filter((t) => now - t < w.ms).length < w.max);
   }
 
   hit(key: string): Verdict {
@@ -50,13 +59,13 @@ export class RateLimiter {
   }
 }
 
-/** Per sender: 6 texts a minute, 40 an hour, 150 a day, unless set in the environment. */
+/** Per sender: 12 texts a minute (form answers and quiz taps come quickly), 40 an hour, 150 a day, unless set in the environment. */
 export function senderLimiter(env: NodeJS.ProcessEnv = process.env, now?: () => number): RateLimiter {
   return new RateLimiter(
     [
-      { ms: 60_000, max: Number(env.LIMIT_PER_MINUTE ?? 6) },
-      { ms: 3_600_000, max: Number(env.LIMIT_PER_HOUR ?? 40) },
-      { ms: 86_400_000, max: Number(env.LIMIT_PER_DAY ?? 150) },
+      { ms: 60_000, max: num(env.LIMIT_PER_MINUTE, 12) },
+      { ms: 3_600_000, max: num(env.LIMIT_PER_HOUR, 40) },
+      { ms: 86_400_000, max: num(env.LIMIT_PER_DAY, 150) },
     ],
     now,
   );

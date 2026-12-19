@@ -2,6 +2,7 @@
  * Each channel shows the same screen a little differently: capitals on a plain text, bold on WhatsApp and
  * Telegram, and a different length limit for each.
  */
+import { num } from "./env";
 import { charFits, plainText, smsFits } from "./sms";
 
 export type Channel = "sms" | "whatsapp" | "telegram" | "web";
@@ -23,7 +24,7 @@ const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;")
 const waBold = (s: string) => `*${s.replace(/\*/g, "")}*`;
 
 /** At most three segments a text (459 plain characters): long enough for a screen, cheap enough to send. */
-const SMS_SEGMENTS = Number(process.env.SMS_MAX_SEGMENTS ?? 3);
+const SMS_SEGMENTS = num(process.env.SMS_MAX_SEGMENTS, 3);
 
 export const STYLES: Record<Channel, Style> = {
   sms: {

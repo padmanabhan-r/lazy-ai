@@ -250,7 +250,7 @@ read from `GET /api/info`, was posted one reply at a time to `POST /api/phone` o
 | Forms | Own code | One question per text, each answer checked, then one AI call. `src/form.ts` |
 | Fitting the line | Own code | GSM alphabet, segment counts, cutting long replies, the look per channel. `src/sms.ts`, `src/style.ts` |
 | Conversations | Own code | One per sender, in memory, gone after six hours of quiet. `src/session.ts`, `src/engine.ts` |
-| Limits and privacy | Own code | 6 texts a minute, 40 an hour and 150 a day per sender, 1500 AI calls a day per server, and senders logged as a salted one-way tag. `src/limits.ts`, `src/privacy.ts` |
+| Limits and privacy | Own code | 12 texts a minute, 40 an hour and 150 a day per sender, 1500 AI calls a day per server, and senders logged as a salted one-way tag. `src/limits.ts`, `src/privacy.ts` |
 | Channels | Twilio Messaging (SMS, WhatsApp), the Telegram Bot API | Webhooks with signature and secret checks. `src/channels/twilio.ts`, `src/channels/telegram.ts` |
 | Phone page | HTML, CSS and plain JavaScript | The phone, the sample player and the OpenUI Lang panel. `public/`, `src/channels/web.ts` |
 | Sample | OpenUI Lang screens joined by replies | Plays with no key, through the real renderer. `src/tape.ts`, `src/replay.ts` |
@@ -286,7 +286,7 @@ To add the AI and the phone channels, copy `.env.example` to `.env` and fill in 
 | `TWILIO_ENABLED`, `TWILIO_SKIP_SIGNATURE` | Turn on the Twilio routes without a token, or skip the signature check, for local testing. Optional |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET` | Turn on `/telegram/webhook` and check each update |
 | `PUBLIC_SMS_NUMBER`, `PUBLIC_WHATSAPP_NUMBER`, `PUBLIC_WHATSAPP_JOIN`, `PUBLIC_TELEGRAM_BOT` | Shown on the phone page so visitors can text Brick. Optional |
-| `LIMIT_PER_MINUTE`, `LIMIT_PER_HOUR`, `LIMIT_PER_DAY` | Texts each sender may send (defaults 6, 40, 150). Optional |
+| `LIMIT_PER_MINUTE`, `LIMIT_PER_HOUR`, `LIMIT_PER_DAY` | Texts each sender may send (defaults 12, 40, 150). Optional |
 | `MODEL_CALLS_PER_DAY` | AI calls for the whole server, per UTC day (default 1500). Optional |
 | `SMS_MAX_SEGMENTS` | Longest plain text before a reply is cut into several (default 3). Optional |
 | `REPLAY_FILE` | A recorded sample to play instead of the built-in one. Optional |
