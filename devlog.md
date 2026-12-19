@@ -1,24 +1,24 @@
 # Devlog
 
-- **Project:** Brick
+- **Project:** Lazy AI
 - **Event:** Burn The Chat, the OpenUI buildathon
-- **What it does:** Apps for any phone, by text message: the AI answers in OpenUI Lang, and Brick renders each screen into texts you can reply to.
-- **Problem:** A phone with no apps or no data can still send texts, but a text from an AI is a paragraph, not something you can tap through.
-- **Status:** working prototype
-- **Live app:** not deployed
+- **What it does:** AI for people too lazy to prompt: every answer is an app screen the AI writes in OpenUI Lang, with big numbered choices to tap, so you never have to write a prompt.
+- **Problem:** A chat box asks you to know what to type. Many people who would gain the most from AI never get past that empty box.
+- **Status:** deployed
+- **Live app:** https://lazy-ai-production-e4afb6f0.up.railway.app
 - **Demo:** not recorded
 - **Repo:** private
-- **Stack:** TypeScript, Node 22, Fastify 5, Zod 4, plain HTML, CSS and JavaScript for the phone page
-- **Hosting:** not deployed (a `Dockerfile` is included)
+- **Stack:** TypeScript, Node 22, Fastify 5, Zod 4, plain HTML, CSS and JavaScript for the app (an installable PWA) and the landing page
+- **Hosting:** Railway, from the repository's `Dockerfile`
 - **Auth:** none
-- **External services:** Nebius Token Factory, Twilio Messaging (SMS and WhatsApp), Telegram Bot API
-- **AI models (product):** `deepseek-ai/DeepSeek-V4.1-Flash-1017` on Nebius Token Factory, writes each screen in OpenUI Lang
-- **Track:** Wildcard
+- **External services:** Nebius Token Factory, Tavily (web search), Open-Meteo (weather). Twilio and Telegram code is kept but off unless configured
+- **AI models (product):** `deepseek-ai/DeepSeek-V4.1-Flash-1017` on Nebius Token Factory writes each screen in OpenUI Lang and calls the tools; `google/gemma-3-27b-it` on Nebius reads photos
+- **Track:** Application (confirmed on the form at submission)
 - **OpenUI packages used:** `@openuidev/lang-core` 1.3.0 (`createLibrary`, `defineComponent`, `defineFunction`, `defineAction`, `createParser`, `evaluateRoot`, `generateSystemPrompt`)
 - **Model (Nebius):** `deepseek-ai/DeepSeek-V4.1-Flash-1017`, temperature 0.3, 2500 tokens by default
-- **Credits spent:** not documented yet
+- **Credits spent:** under $0.10 of Nebius usage across every logged live run (estimated from token counts); web search within Tavily's free monthly searches
 - **Started:** 2026-12-18T20:00:43+05:30
-- **Last updated:** 2026-12-18T21:23:00+05:30
+- **Last updated:** 2026-12-19T13:08:00+05:30
 
 ## Log
 
@@ -65,10 +65,59 @@ part, plus the MIT license. The setup guide now starts from `git clone`.
   GSM-7; at most 2 segments a reply; at most 3 ms round trip.
 - **Tests:** `pnpm test` ran, 125 passed in 10 files. `pnpm typecheck` clean.
 
+### 2026-12-19 - 0a8d9d5
+The phone page took on a brick-phone look: a charcoal body and a green-grey screen. Stop now means stop on every
+channel, and the settings and limits read their values more carefully.
+
+### 2026-12-19 - ffe111a
+Brick became Lazy AI. It opens on a home menu of everyday needs (write a message, a health worry, split a bill,
+what to cook, teach me something) and never asks an open question: every screen ends in numbered choices, a yes or
+no, or a one-question form. It asks in the person's language and counts money in lakhs and crores. One OpenUI Lang
+answer now draws as an app screen as well as text (`src/prompt.ts`, `src/screen.ts`, `src/library.ts`).
+
+- **Decision:** the model never invents details about the person. Where it would need a name or a symptom it
+  leaves a blank like `[your name]`, found on a live run where it made up a fever.
+- **Measured:** 8 of 8 live screens valid on the first scripted path, 0.73 to 1.24 s each; under $0.02 for the run.
+
+### 2026-12-19 - 81bbc17
+The app at `/app/`, installable from the browser: one screen at a time, big numbered rows, yes or no and one-step
+forms with the right keyboard, type instead, start over, back, read aloud in the chosen language, copy and share.
+The first run asks for one of seven languages. A service worker keeps only the app shell (`public/app/`).
+
+- **Measured:** home, then three taps on the live model: 1.1, 1.3 and 1.9 s a screen.
+- **Tests:** checked at 100%, 130% and 200% system text size with no sideways scroll.
+
+### 2026-12-19 - e918e12
+The model now calls tools itself: today's date, the weather from Open-Meteo, and a web search through Tavily, and
+the screen names where its facts came from. A photo of a bill or a form is read by Gemma 3 27B and explained on a
+screen. You can say it instead of typing, and try again for a fresh screen. The sample that plays with no key was
+recorded from the live model, lookups included (`src/brain.ts`, `src/tools.ts`, `tapes/sample.json`).
+
+- **Decision:** Telegram, SMS and WhatsApp are out of the pitch. The app works on any phone with a browser and
+  needs no phone number or carrier registration. Their code stays, off by default.
+- **Measured:** "Will it rain in Mysuru tomorrow?" looked up the weather and the date in 4.4 s. A bill photo was
+  read and explained in 8.8 s end to end, with the due date counted from today. Try again: 2.9 s.
+
+### 2026-12-19 - notes
+Deployed on Railway and walked from outside. A train-times question searched the web and checked the date in 6.1 s
+and named its sources; a bill photo took 10.5 s end to end.
+
+### 2026-12-19 - 920fecc
+A landing page with the live app inside a phone and, beside it, the OpenUI Lang the AI wrote for the screen you are
+looking at, updated on every tap. The README and the setup guide now tell Lazy AI's story. On a phone, the first
+screen offers to add Lazy AI to the home screen: Chrome's own install dialog on Android, the steps elsewhere
+(`public/index.html`, `public/phone.js`, `public/app/app.js`, `README.md`, `SETUP.md`).
+
+- **Measured:** taps in the landing page's phone wrote screens in 1.4, 2.0 and 3.0 s. A plain screen costs about
+  $0.0012 (about 10 paise); one that looks something up, about $0.003.
+- **Tests:** `pnpm test` ran, 178 passed. `pnpm typecheck` clean. No sideways scroll at 390, 820, 1280, 1440 and
+  1600 wide, nor at 200% text.
+- **Evidence:** installed from the card on an Android phone, 19 December.
+
 ## Known limitations
 - Conversations live in memory, so a restart forgets them.
-- A US number needs A2P 10DLC registration or toll-free verification before carriers deliver its texts.
+- Photos are read one at a time, and a long or blurry page comes out rough.
 
 ## How to run
-- `pnpm install`, `pnpm start`, open `http://localhost:8790` and press **Watch the sample**. No keys needed. See
-  `SETUP.md` for the AI and the phone channels.
+- `pnpm install`, `pnpm start`, open `http://localhost:8790/app/`. With no keys it plays a sample recorded from the
+  live model. Add `NEBIUS_API_KEY` for the live model and `TAVILY_API_KEY` for web search; see `SETUP.md`.
