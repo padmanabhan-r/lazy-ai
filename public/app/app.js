@@ -138,6 +138,10 @@ function cancel() {
 }
 
 function take(out, opts) {
+  // Inside the landing page, show the page beside it what the AI wrote for this screen.
+  if (window.parent !== window) {
+    window.parent.postMessage({ lazy: "screen", lang: out.lang ?? null, source: out.source ?? null, ms: out.ms ?? null, lookups: out.lookups ?? [] }, location.origin);
+  }
   const messages = Array.isArray(out.messages) ? out.messages : [];
   const drawn = Array.isArray(out.screen) || out.ask || (out.choices && out.choices.length) || out.confirm;
 

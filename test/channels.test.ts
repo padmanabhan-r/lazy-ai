@@ -194,7 +194,9 @@ describe("the web phone", () => {
     const app = await buildApp({ phones: sampleEngine(), sample: sampleEngine() });
     const res = await app.inject({ method: "GET", url: "/" });
     expect(res.statusCode).toBe(200);
-    expect(res.body).toContain("Apps for any phone");
+    expect(res.body).toContain("AI for people too lazy to prompt.");
+    expect(res.body).toContain('src="/app/"');
+    expect(res.body).toContain("What the AI wrote");
     const health = (await app.inject({ method: "GET", url: "/health" })).json();
     expect(health).toMatchObject({ ok: true, brain: "replay" });
   });

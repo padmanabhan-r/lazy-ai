@@ -1,204 +1,417 @@
-:root {
-  /* Lazy AI, in brick-phone colours: a charcoal plastic body around a green-grey backlit LCD. */
-  /* Page */
-  --bg: #17191b;
-  --bg-2: #202326;
-  --line: #34383c;
-  --ink: #e8ebe4;
-  --ink-2: #aeb3aa;
-  --ink-3: #7b8078;
-  --glow-1: rgba(170, 196, 120, 0.10);
-  --glow-2: rgba(120, 140, 100, 0.06);
-  /* Accent: page buttons, the kicker, keywords. LCD green. */
-  --accent: #b4c98a;
-  --accent-2: #c5d99c;
-  --accent-text: #b4c98a;
-  --on-accent: #1c2414;
-  --good: #9fd38a;
-  --bad: #ff8f8f;
-  /* The phone body */
-  --device-1: #2b2f33;
-  --device-2: #16181a;
-  --device-edge: #3e4348;
-  --device-ring: rgba(180, 201, 138, 0.04);
-  --speaker: #0a0b0c;
-  /* The LCD screen */
-  --screen: #b2c08c;
-  --bar: #a6b581;
-  --bar-line: #8d9c6a;
-  --field: #bccb96;
-  --bubble-in: #a2b27c;
-  --on-bubble-in: #1d2614;
-  --screen-ink: #1d2614;
-  --screen-ink-3: #4f5c3c;
-  --out-bubble: #27311c;
-  --on-out-bubble: #c2d29a;
-  /* OpenUI Lang panel */
-  --code-bg: #101213;
-  --code-ink: #aeb3aa;
-  --code-k: #b4c98a;
-  --code-s: #d9d2a6;
-  --code-a: #8fc7c0;
-  --radius: 14px;
-  color-scheme: dark;
+/* Lazy AI, the landing page: the pitch, the real app in a phone, and the paper with the OpenUI Lang it was drawn from.
+   Same ground, ink, yellow and type as the app itself. */
+
+@font-face {
+  font-family: "Iosevka Charon Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/app/fonts/iosevka-charon-mono-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Iosevka Charon Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/app/fonts/iosevka-charon-mono-500-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Iosevka Charon Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/app/fonts/iosevka-charon-mono-700-latin.woff2") format("woff2");
 }
 
-* { box-sizing: border-box; }
+:root {
+  --page: #f7f7f7;
+  --paper: #ffffff;
+  --ink: #0b0b0b;
+  --ink-2: #474744;
+  --line: #d6d6d0;
+  --yellow: #f9c80e;
+  --yellow-press: #ebba00;
+  --bezel: #121212;
+  --mono: "Iosevka Charon Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
 
 body {
   margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(1200px 600px at 70% -10%, var(--glow-1), transparent 60%),
-    radial-gradient(800px 500px at 0% 110%, var(--glow-2), transparent 60%),
-    var(--bg);
+  background: var(--page);
   color: var(--ink);
-  font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--mono);
+  font-size: 1rem;
+  line-height: 1.45;
 }
 
-.stage {
-  display: grid;
-  grid-template-columns: minmax(260px, 1fr) auto minmax(280px, 1fr);
-  gap: 48px;
-  align-items: start;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 56px 32px;
+a {
+  color: inherit;
 }
 
-.kicker {
-  margin: 0 0 12px;
-  color: var(--accent-text);
-  font-weight: 700;
+:focus-visible {
+  outline: 0.1875rem solid var(--ink);
+  outline-offset: 0.25rem;
+}
+
+/* The bar */
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1rem, 2.2vw, 2rem) clamp(1.25rem, 2.6vw, 2.5rem) 0;
+}
+
+.mark {
+  font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem);
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-size: 13px;
+  text-decoration: none;
+}
+
+.top nav {
+  display: flex;
+  gap: clamp(1rem, 3vw, 3.25rem);
+}
+
+.top nav a {
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.75rem 0;
+}
+
+.top nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* The hero: pitch, phone, paper */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 30fr) minmax(0, 28fr) minmax(0, 37fr);
+  grid-template-areas: "pitch device receipt";
+  align-items: center;
+  gap: 0 clamp(1rem, 3vw, 3.5rem);
+  max-width: 100rem;
+  margin: 0 auto;
+  padding: clamp(0.5rem, 1.5vw, 1.5rem) clamp(1.25rem, 2.6vw, 2.5rem) clamp(1.5rem, 3vw, 3rem);
+  min-height: calc(100svh - 5.5rem);
+}
+
+.pitch {
+  grid-area: pitch;
+  align-self: start;
+  padding-top: clamp(1rem, 6svh, 4.5rem);
 }
 
 h1 {
-  margin: 0 0 20px;
-  font-size: clamp(30px, 3.4vw, 44px);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-}
-
-.lede { margin: 0 0 14px; color: var(--ink-2); max-width: 34ch; }
-.lede strong { color: var(--accent-text); }
-.quiet { color: var(--ink-3); font-size: 15px; }
-
-.controls { display: flex; gap: 10px; margin: 26px 0 18px; flex-wrap: wrap; }
-
-button {
-  font: inherit;
-  font-size: 15px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--bg-2);
-  color: var(--ink);
-  padding: 9px 18px;
-  cursor: pointer;
-  transition: background 120ms, border-color 120ms, transform 80ms;
-}
-button:hover { border-color: var(--accent); }
-button:active { transform: translateY(1px); }
-button:focus-visible, input:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
-button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 650; }
-button.primary:hover { background: var(--accent-2); }
-button[disabled] { opacity: 0.5; cursor: default; }
-
-.mode { display: grid; gap: 8px; font-size: 15px; color: var(--ink-2); }
-.mode label { display: flex; gap: 8px; align-items: baseline; cursor: pointer; }
-.mode label span { color: var(--ink-3); font-size: 13px; }
-.mode label.off { opacity: 0.5; cursor: not-allowed; }
-.mode input { accent-color: var(--accent); }
-
-.reach { margin-top: 24px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); font-size: 14px; color: var(--ink-2); }
-.reach h3 { margin: 0 0 6px; font-size: 13px; color: var(--ink); letter-spacing: 0.04em; text-transform: uppercase; }
-.reach p { margin: 4px 0; }
-.reach code { color: var(--accent-text); }
-
-/* The phone: a small, plain handset. The screen is the point. */
-.device {
-  width: 340px;
-  padding: 18px 12px 22px;
-  border-radius: 34px;
-  background: linear-gradient(160deg, var(--device-1), var(--device-2) 60%);
-  border: 1px solid var(--device-edge);
-  box-shadow: 0 40px 80px -30px var(--shadow, rgba(0, 0, 0, 0.8)), 0 0 0 6px var(--device-ring), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-.speaker { width: 54px; height: 5px; border-radius: 4px; background: var(--speaker); margin: 0 auto 14px; }
-.screen {
-  height: 560px;
-  display: flex;
-  flex-direction: column;
-  border-radius: 22px;
-  background: var(--screen);
-  overflow: hidden;
-  border: 1px solid var(--device-edge);
-}
-
-.thread-head { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--bar-line); background: var(--bar); }
-.thread-head strong { display: block; font-size: 15px; color: var(--screen-ink); }
-.thread-head span#thread-sub { font-size: 12px; color: var(--screen-ink-3); }
-.avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--out-bubble); color: var(--on-out-bubble); font-weight: 800; font-size: 14px; }
-
-.thread { list-style: none; margin: 0; padding: 14px 12px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth; }
-.thread li { max-width: 94%; display: flex; flex-direction: column; }
-.thread li.in { align-self: flex-start; }
-.thread li.out { align-self: flex-end; align-items: flex-end; }
-.bubble { padding: 8px 11px; border-radius: 16px; white-space: pre-wrap; word-wrap: break-word; font-size: 12.5px; line-height: 1.4; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-.in .bubble { background: var(--bubble-in); color: var(--on-bubble-in); border-bottom-left-radius: 5px; }
-.out .bubble { background: var(--out-bubble); color: var(--on-out-bubble); border-bottom-right-radius: 5px; font-family: inherit; font-size: 14px; }
-.meta { font-size: 10.5px; color: var(--screen-ink-3); margin: 3px 6px 0; }
-.note { align-self: center !important; max-width: 92% !important; font-size: 12px; color: var(--screen-ink-3); text-align: center; }
-.typing .bubble { color: var(--screen-ink-3); }
-.typing .bubble::after { content: "..."; animation: dots 1s steps(3) infinite; display: inline-block; width: 0; overflow: hidden; vertical-align: bottom; }
-@keyframes dots { to { width: 1.2em; } }
-
-.chips { display: flex; gap: 6px; padding: 0 10px 8px; overflow-x: auto; scrollbar-width: none; }
-.chips button { flex: none; font-size: 12.5px; padding: 6px 11px; background: var(--field); border-color: var(--bar-line); white-space: nowrap; color: var(--screen-ink); }
-
-.compose { display: flex; gap: 6px; padding: 8px 10px 10px; border-top: 1px solid var(--bar-line); background: var(--bar); }
-.compose input::placeholder { color: var(--screen-ink-3); }
-.compose input { flex: 1; min-width: 0; font: inherit; font-size: 14px; color: var(--screen-ink); background: var(--field); border: 1px solid var(--bar-line); border-radius: 999px; padding: 8px 14px; }
-.compose button { padding: 8px 14px; background: var(--out-bubble); color: var(--on-out-bubble); border-color: var(--out-bubble); font-weight: 650; }
-
-.hood { min-width: 0; }
-.hood-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 8px; }
-.hood-head + .lang + .hood-head { margin-top: 22px; }
-.hood h2 { margin: 0; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
-.status { font-size: 12px; color: var(--ink-3); }
-.status.good { color: var(--good); }
-.status.bad { color: var(--bad); }
-.lang {
   margin: 0;
-  padding: 14px 16px;
-  min-height: 220px;
-  max-height: 380px;
-  overflow: auto;
-  background: var(--code-bg);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  font: 12.5px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  color: var(--code-ink);
-  white-space: pre-wrap;
-  word-break: break-word;
+  max-width: 13em;
+  font-size: clamp(1.75rem, 0.6rem + 1.75vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
-.lang .k { color: var(--code-k); }
-.lang .s { color: var(--code-s); }
-.lang .a { color: var(--code-a); }
-.why { color: var(--ink-3); font-size: 14px; margin: 0; max-width: 46ch; }
 
-@media (max-width: 1080px) {
-  .stage { grid-template-columns: 1fr auto; }
-  .hood { grid-column: 1 / -1; }
+h1 > span {
+  display: block;
 }
-@media (max-width: 720px) {
-  .stage { grid-template-columns: 1fr; padding: 32px 18px; gap: 32px; }
-  .device-wrap { justify-self: center; }
-  .device { width: min(340px, 100%); }
+
+h1 kbd {
+  display: inline-block;
+  min-width: 1.05em;
+  padding: 0 0.14em;
+  border-radius: 0.14em;
+  background: var(--ink);
+  color: var(--page);
+  font: inherit;
+  line-height: 1.12;
+  text-align: center;
 }
+
+.proof {
+  list-style: none;
+  margin: clamp(1.5rem, 5svh, 3rem) 0 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(1rem, 2.6svh, 1.75rem);
+}
+
+.proof li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(0.875rem, 1.5vw, 1.5rem);
+}
+
+.key {
+  display: grid;
+  place-items: center;
+  width: clamp(3.25rem, 2rem + 2.4vw, 4.5rem);
+  aspect-ratio: 1;
+  border: 0.125rem solid var(--ink);
+  border-radius: 0.75rem;
+  background: var(--paper);
+  box-shadow: 0 0.1875rem 0 var(--ink);
+}
+
+.key svg {
+  width: 52%;
+  height: 52%;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.key svg .fill {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.proof li > span:last-child {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.proof b {
+  display: block;
+  font-size: clamp(1.5rem, 0.6rem + 1.75vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.proof .said {
+  font-size: clamp(1.125rem, 0.7rem + 0.8vw, 1.5rem);
+  max-width: 13em;
+}
+
+.try {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-width: min(100%, 22rem);
+  margin-top: clamp(1.75rem, 5svh, 3.25rem);
+  padding: 1.125rem 1.5rem;
+  border: 0.125rem solid var(--ink);
+  border-radius: 0.5rem;
+  background: var(--yellow);
+  box-shadow: 0 0.25rem 0 var(--ink);
+  font-size: clamp(1.25rem, 0.8rem + 0.9vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 160ms var(--ease), box-shadow 160ms var(--ease), background-color 160ms var(--ease);
+}
+
+.try svg {
+  width: 1.4em;
+  height: 1.4em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 200ms var(--ease);
+}
+
+.try:hover {
+  background: var(--yellow-press);
+}
+
+.try:hover svg {
+  transform: translateX(0.25rem);
+}
+
+.try:active {
+  transform: translateY(0.25rem);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+/* The phone, with the real app in it */
+
+.device {
+  grid-area: device;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.phone {
+  width: min(100%, calc((100svh - 8rem) * 0.49), 27rem);
+  aspect-ratio: 9 / 18.6;
+  padding: 0.75rem;
+  border-radius: 3.25rem;
+  background: var(--bezel);
+  box-shadow:
+    inset 0 0 0 0.125rem #2c2c2c,
+    0 2rem 3.5rem -1.5rem rgba(0, 0, 0, 0.45),
+    0 0.5rem 1rem rgba(0, 0, 0, 0.12);
+}
+
+.phone iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 2.5rem;
+  background: var(--page);
+}
+
+/* The paper with the OpenUI Lang on it */
+
+.receipt {
+  grid-area: receipt;
+  position: relative;
+  z-index: 1;
+  margin-left: clamp(-4rem, -3vw, -1rem);
+  align-self: center;
+}
+
+.paper {
+  position: relative;
+  max-height: calc(100svh - 10rem);
+  min-height: min(36rem, calc(100svh - 12rem));
+  padding: clamp(1.25rem, 2.4vw, 2.5rem) clamp(1.25rem, 2.4vw, 2.5rem) clamp(1.5rem, 2.4vw, 2.5rem) clamp(2rem, 4.2vw, 4.75rem);
+  overflow: auto;
+  background:
+    radial-gradient(circle at 0.4rem 0.5rem, var(--page) 0.3rem, transparent 0.32rem) left top / 0.8rem 1.5rem repeat-y,
+    var(--paper);
+  border-radius: 0 0.5rem 0.5rem 0;
+  box-shadow: 0 1.25rem 2.5rem -1.25rem rgba(0, 0, 0, 0.22), 0 0.125rem 0.375rem rgba(0, 0, 0, 0.06);
+  transform: rotate(0.6deg);
+}
+
+.paper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 1rem;
+  border-right: 0.125rem dashed var(--line);
+  pointer-events: none;
+}
+
+.receipt h2 {
+  margin: 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 0.125rem dashed var(--line);
+  font-size: clamp(1rem, 0.8rem + 0.5vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.meta {
+  margin: 0.75rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+
+.receipt pre {
+  margin: 1.25rem 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+  font-size: clamp(0.875rem, 0.75rem + 0.3vw, 1.0625rem);
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.receipt .k {
+  font-weight: 700;
+}
+
+.receipt .c {
+  font-weight: 700;
+}
+
+.receipt .s {
+  color: var(--ink-2);
+}
+
+/* Below the fold: one paragraph, and the way back in */
+
+.foot {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem clamp(1.25rem, 2.6vw, 2.5rem) 4rem;
+  color: var(--ink-2);
+  font-size: 1rem;
+}
+
+/* Narrower screens: pitch, then the phone, then the paper underneath it */
+
+@media (max-width: 75em) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "pitch device"
+      "receipt receipt";
+    gap: 2.5rem clamp(1rem, 3vw, 2.5rem);
+  }
+  .receipt {
+    margin-left: 0;
+  }
+  .paper {
+    max-height: none;
+    min-height: 0;
+    transform: none;
+  }
+}
+
+@media (max-width: 47.5em) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "pitch"
+      "device"
+      "receipt";
+    min-height: 0;
+  }
+  .pitch {
+    padding-top: 0.5rem;
+  }
+  .phone {
+    width: min(100%, 22rem);
+    height: min(80svh, 46rem);
+    aspect-ratio: auto;
+    border-radius: 2.75rem;
+  }
+  .phone iframe {
+    border-radius: 2.125rem;
+  }
+  .try {
+    width: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .thread { scroll-behavior: auto; }
-  .typing .bubble::after { animation: none; width: auto; }
+  .try,
+  .try svg {
+    transition: none;
+  }
 }
