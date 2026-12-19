@@ -96,3 +96,37 @@ describe("the replay", () => {
     expect(home.messages[0]).toMatch(/^LAZY AI/);
   });
 });
+
+describe("a recorded sample", () => {
+  it("replays what each screen looked up", async () => {
+    const tape = {
+      name: "t",
+      start: "s1",
+      script: ["hi"],
+      screens: { s1: { lang: `root = Sms([t])\nt = Title("Rain")`, lookups: ["Weather in Pune"] } },
+    };
+    const e = new Engine({ brain: new ReplayBrain(tape), limiter: new RateLimiter([{ ms: 60_000, max: 1000 }]) });
+    expect((await e.handle(web("hi"))).lookups).toEqual(["Weather in Pune"]);
+  });
+
+  it("is what the server plays when there is one, and the built-in sample otherwise", async () => {
+    const { loadTape } = await import("../src/tape-file");
+    const { existsSync } = await import("node:fs");
+    expect(loadTape(undefined, "no/such/tape.json")).toBe(SAMPLE_TAPE);
+    if (existsSync("tapes/sample.json")) expect(loadTape().name).toMatch(/^Recorded /);
+  });
+
+  it("plays its whole script on the app, every reply a real screen on its path", async () => {
+    const { loadTape } = await import("../src/tape-file");
+    const { existsSync } = await import("node:fs");
+    if (!existsSync("tapes/sample.json")) return;
+    const tape = loadTape();
+    const e = new Engine({ brain: new ReplayBrain(tape), limiter: new RateLimiter([{ ms: 60_000, max: 1000 }]) });
+    for (const text of tape.script) {
+      const out = await e.handle(web(text, "web:sample:recorded"));
+      expect(["screen", "form"], text).toContain(out.source);
+      expect(out.note, text).toBeUndefined();
+      if (out.lang) expect(out.valid, text).toBe(true);
+    }
+  });
+});

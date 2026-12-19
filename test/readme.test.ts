@@ -19,8 +19,8 @@ describe("the README", () => {
 });
 
 describe("loadTape", () => {
-  it("uses the built-in sample with no file, and loads a saved one", () => {
-    expect(loadTape()).toBe(SAMPLE_TAPE);
+  it("uses the built-in sample with no file and no recording, and loads a saved one", () => {
+    expect(loadTape(undefined, "no/recording/here.json")).toBe(SAMPLE_TAPE);
     const dir = mkdtempSync(join(tmpdir(), "lazy-ai-"));
     const file = join(dir, "tape.json");
     writeFileSync(file, JSON.stringify({ name: "t", start: "a", screens: { a: { lang: "root = Sms([])" } }, script: ["hi"] }));

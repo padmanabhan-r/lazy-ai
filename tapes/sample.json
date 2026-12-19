@@ -1,0 +1,98 @@
+{
+  "name": "Recorded 2026-12-19T06:07:35.089Z",
+  "start": "s1",
+  "screens": {
+    "s1": {
+      "lang": "root = Sms([title, intro, menu])\ntitle = Title(\"Lazy AI\")\nintro = Text(\"No typing needed. Tap what you need.\")\nmenu = Choices([c1, c2, c3, c4, c5, c6])\nc1 = Choice(\"Write a message for me\")\nc2 = Choice(\"A health worry\")\nc3 = Choice(\"Split a bill\")\nc4 = Choice(\"What can I cook?\")\nc5 = Choice(\"Teach me something\")\nc6 = Choice(\"Something else\")",
+      "on": {
+        "1": "s2",
+        "4": "s7",
+        "5": "s11",
+        "text": "s15"
+      }
+    },
+    "s2": {
+      "lang": "root = Sms([title, ask, who])\ntitle = Title(\"Write a message\")\nask = Text(\"Who is it for?\")\nwho = Choices([boss, family, friend, landlord, shop, other])\nboss = Choice(\"My boss\")\nfamily = Choice(\"Family\")\nfriend = Choice(\"A friend\")\nlandlord = Choice(\"My landlord\")\nshop = Choice(\"A shop or company\")\nother = Choice(\"Someone else\")",
+      "on": {
+        "1": "s3"
+      }
+    },
+    "s3": {
+      "lang": "root = Sms([title, ask, kinds])\ntitle = Title(\"Message to your boss\")\nask = Text(\"What is it about?\")\nkinds = Choices([leave, late, raise, resign, apology, other])\nleave = Choice(\"Taking leave today\")\nlate = Choice(\"Running late\")\nraise = Choice(\"Asking for a raise\")\nresign = Choice(\"Resigning\")\napology = Choice(\"Sorry for a mistake\")\nother = Choice(\"Something else\")",
+      "on": {
+        "1": "s4"
+      }
+    },
+    "s4": {
+      "lang": "root = Sms([title, card, next])\ntitle = Title(\"Leave message\")\ncard = Card(\"To your boss, today\", [greet, body1, body2, close])\ngreet = Text(\"Hi [boss's name],\")\nbody1 = Text(\"I need to take today off. [Reason: I'm unwell / I have a family matter to handle].\")\nbody2 = Text(\"I'll keep an eye on messages for anything urgent, and I'll be back at work tomorrow. Please let me know if you need anything from me before then.\")\nclose = Text(\"Thank you, [your name]\")\nnext = Choices([shorter, formal, reason, again])\nshorter = Choice(\"Make it shorter\")\nformal = Choice(\"More formal\")\nreason = Choice(\"Add a reason\")\nagain = Choice(\"Start over\", @StartOver())",
+      "on": {
+        "1": "s5"
+      }
+    },
+    "s5": {
+      "lang": "root = Sms([title, card, next])\ntitle = Title(\"Shorter version\")\ncard = Card(\"To your boss, today\", [greet, body, close])\ngreet = Text(\"Hi [boss's name],\")\nbody = Text(\"I'm taking today off — [reason]. I'll be back tomorrow and will check messages for anything urgent.\")\nclose = Text(\"Thanks, [your name]\")\nnext = Choices([formal, longer, reason, again])\nformal = Choice(\"More formal\")\nlonger = Choice(\"Back to longer version\")\nreason = Choice(\"Add a reason\")\nagain = Choice(\"Start over\", @StartOver())",
+      "on": {}
+    },
+    "s7": {
+      "lang": "root = Sms([title, intro, have])\ntitle = Title(\"What can I cook?\")\nintro = Text(\"Tell me what is in your kitchen and I will give you a recipe with amounts and steps.\")\nhave = Choices([rice, eggs, veg, chicken, little, other])\nrice = Choice(\"Rice, dal, atta\")\neggs = Choice(\"Eggs and bread\")\nveg = Choice(\"Some vegetables\")\nchicken = Choice(\"Chicken or fish\")\nlittle = Choice(\"Almost nothing\")\nother = Choice(\"Something else\")",
+      "on": {
+        "text": "s8"
+      }
+    },
+    "s8": {
+      "lang": "root = Sms([title, card, next])\ntitle = Title(\"Egg onion fried rice\")\ncard = Card(\"Serves 2, about 20 minutes\", [ings, steps, tip])\nings = List([\"2 cups cooked rice, cold (1 cup raw rice cooked earlier)\", \"3 eggs\", \"2 onions, sliced thin\", \"2 tbsp oil\", \"1/2 tsp salt\", \"1/4 tsp turmeric\", \"1/2 tsp chilli powder\", \"1 green chilli, chopped (optional)\", \"1 tsp soy sauce if you have it\", \"Coriander leaves to finish\"], \"bullet\")\nsteps = List([\"Beat the 3 eggs with a pinch of salt.\", \"Heat 1 tbsp oil in a wide pan on high. Pour in the eggs and scramble for 1 minute until just set. Take them out on a plate.\", \"Add the last 1 tbsp oil. Put in the onions and green chilli. Fry 3 to 4 minutes until the onions turn golden at the edges.\", \"Add turmeric, chilli powder and salt. Stir for 10 seconds.\", \"Add the cold rice. Mix gently and press it down for 2 minutes so some grains get a little crisp.\", \"Put the eggs back in, add soy sauce if using, and toss for 1 minute.\", \"Taste for salt, scatter coriander, and serve hot.\"], \"numbered\")\ntip = Text(\"Cold rice from yesterday works best. Fresh hot rice turns sticky.\")\nnext = Choices([more, veg, less, again])\nmore = Choice(\"Add more protein\")\nveg = Choice(\"Make it with vegetables\")\nless = Choice(\"Make it less spicy\")\nagain = Choice(\"Start over\", @StartOver())",
+      "on": {
+        "1": "s9"
+      }
+    },
+    "s9": {
+      "lang": "root = Sms([title, card, swaps, next])\ntitle = Title(\"High-protein version\")\ncard = Card(\"Serves 2, about 25 minutes\", [ings, steps, protein])\nings = List([\"2 cups cooked cold rice\", \"5 eggs (up from 3)\", \"2 onions, sliced thin\", \"1 handful peanuts (30 g), roughly crushed\", \"3 tbsp curd on the side\", \"2 tbsp oil\", \"1/2 tsp salt, 1/4 tsp turmeric, 1/2 tsp chilli powder\", \"1 green chilli, chopped\", \"Coriander leaves\"], \"bullet\")\nsteps = List([\"Beat the 5 eggs with a pinch of salt.\", \"Heat 1 tbsp oil on high. Scramble the eggs for 1 minute until just set, then take them out.\", \"Add the last 1 tbsp oil, the onions and green chilli. Fry 3 to 4 minutes until golden at the edges.\", \"Add turmeric, chilli powder and salt. Stir 10 seconds.\", \"Add the crushed peanuts and fry 1 minute, until they smell nutty.\", \"Add the cold rice, mix gently and press down 2 minutes so some grains crisp.\", \"Put the eggs back, toss 1 minute, taste for salt, add coriander.\", \"Serve with the curd on the side.\"], \"numbered\")\nprotein = Text(\"About 50 g of protein in the whole pan, roughly 25 g a plate. The eggs and peanuts do most of the work.\")\nswaps = Card(\"If you have one of these, use it instead\", [sw1, sw2, sw3])\nsw1 = Text(\"Paneer: 150 g, cubed and fried first, then set aside like the eggs. Adds about 27 g protein.\")\nsw2 = Text(\"Soya chunks: 1 cup dry, boiled 5 minutes and squeezed. Adds about 26 g protein and costs very little.\")\nsw3 = Text(\"Chicken: 200 g small pieces, fried 6 minutes before the onions. Adds about 40 g protein.\")\nnext = Choices([veg, less, again, other])\nveg = Choice(\"Make it with vegetables\")\nless = Choice(\"Make it less spicy\")\nagain = Choice(\"Start over\", @StartOver())\nother = Choice(\"Something else to cook\")",
+      "on": {}
+    },
+    "s11": {
+      "lang": "root = Sms([title, intro, topics])\ntitle = Title(\"Teach me something\")\nintro = Text(\"Pick a topic and I will explain it in plain words, with an example.\")\ntopics = Choices([t1, t2, t3, t4, t5, t6])\nt1 = Choice(\"How money grows over time\")\nt2 = Choice(\"Why the sky is blue\")\nt3 = Choice(\"How the internet works\")\nt4 = Choice(\"How to read a blood report\")\nt5 = Choice(\"A trick for quick maths\")\nt6 = Choice(\"Something else\")",
+      "on": {
+        "1": "s12"
+      }
+    },
+    "s12": {
+      "lang": "root = Sms([title, card, next])\ntitle = Title(\"How money grows\")\ncard = Card(\"Compound interest, in plain words\", [t1, t2, facts, t3, t4, t5])\nt1 = Text(\"Interest is rent paid for the use of money. If you leave the interest in, next year you earn interest on the bigger amount too. That is compounding.\")\nt2 = Text(\"Example: Rs 10,000 kept at 12% a year, with nothing taken out.\")\nfacts = Facts([f1, f2, f3, f4])\nf1 = Fact(\"After 1 year\", @Money(y1, \"Rs \"))\nf2 = Fact(\"After 10 years\", @Money(y10, \"Rs \"))\nf3 = Fact(\"Of that, interest earned\", @Money(gain, \"Rs \"))\nf4 = Fact(\"Same money, simple interest\", @Money(simple, \"Rs \"))\nt3 = Text(\"Simple interest pays only on the original amount. Compounding pays on the interest as well, so the gap widens every year.\")\nt4 = Text(\"Quick rule: divide 72 by the rate to see roughly how long money takes to double. At 12% a year, about 6 years.\")\nt5 = Text(\"The catch works both ways. Loans and credit card dues compound against you at the same speed.\")\nnext = Choices([own, safe, start])\nown = Choice(\"Try it with my numbers\")\nsafe = Choice(\"Where can I save safely?\")\nstart = Choice(\"Start over\", @StartOver())\nstart_amt = 10000\ny1 = start_amt * 1.12\ny10 = y1 * 1.12 * 1.12 * 1.12 * 1.12 * 1.12 * 1.12 * 1.12 * 1.12 * 1.12\ngain = y10 - start_amt\nsimple = start_amt + start_amt * 0.12 * 10",
+      "on": {
+        "2": "s13"
+      }
+    },
+    "s13": {
+      "lang": "root = Sms([title, intro, card, note, next])\ntitle = Title(\"Where to save safely\")\nintro = Text(\"In India, the safest places are a bank or post office deposit, and small savings schemes backed by the government. Your money is protected; the return is modest.\")\ncard = Card(\"Roughly what they pay now\", [r1, r2, r3, r4, r5, cmp])\nr1 = Fact(\"Savings account\", \"about 2.75% to 4%\")\nr2 = Fact(\"Bank FD, 1 year\", \"about 6.25%\")\nr3 = Fact(\"Bank FD, 2 to 3 years\", \"about 6.45% to 6.95%\")\nr4 = Fact(\"Post Office 1 to 3 year FD\", \"6.90% to 7.10%\")\nr5 = Fact(\"Post Office 5 year FD\", \"7.50%\")\ncmp = Text(\"On Rs 1,00,000 left for 5 years, a 7.5% deposit grows to about \" + @Money(grow, \"Rs \") + \". The same money in a 4% savings account reaches about \" + @Money(slow, \"Rs \") + \". That gap is why people move idle money into a deposit.\")\nnote = Text(\"Rates are revised every quarter, so check the post office or your bank counter for today's number. Keep one to two months of expenses in the savings account for emergencies, and put only money you will not need for the deposit period into an FD, because breaking it early costs a penalty. Senior citizens usually get about 0.5% extra. From basunivesh.com and CNBC TV18, rates for the Oct to Dec 2025 quarter.\")\nnext = Choices([mine, ppf, start])\nmine = Choice(\"Try it with my numbers\")\nppf = Choice(\"What about PPF?\")\nstart = Choice(\"Start over\", @StartOver())\ngrow = 100000 * 1.075 * 1.075 * 1.075 * 1.075 * 1.075\nslow = 100000 * 1.04 * 1.04 * 1.04 * 1.04 * 1.04",
+      "on": {},
+      "lookups": [
+        "Searched: India savings account interest rate and fixed deposit rates 2025 SBI HDFC post office time deposit",
+        "Today's date"
+      ]
+    },
+    "s15": {
+      "lang": "root = Sms([title, card, next])\ntitle = Title(\"Rain in Bengaluru\")\ncard = Card(\"Tomorrow, Sunday 20 December\", [answer, temp, sky, wind, src])\nanswer = Text(\"No rain expected. The chance of rain is 0 percent.\")\ntemp = Fact(\"Temperature\", \"17°C to 27°C\")\nsky = Fact(\"Sky\", \"Cloudy\")\nwind = Text(\"Right now it is partly cloudy at 27°C, with a light wind.\")\nsrc = Text(\"From open-meteo.com\")\nnext = Choices([c1, c2, c3, c4])\nc1 = Choice(\"What should I wear?\")\nc2 = Choice(\"Weather for the next 3 days\")\nc3 = Choice(\"Weather in another city\")\nc4 = Choice(\"Start over\", @StartOver())",
+      "on": {},
+      "lookups": [
+        "Weather in Bengaluru",
+        "Today's date"
+      ]
+    }
+  },
+  "script": [
+    "hi",
+    "1",
+    "1",
+    "1",
+    "make it shorter",
+    "menu",
+    "4",
+    "rice, eggs, onions",
+    "1",
+    "menu",
+    "5",
+    "1",
+    "2",
+    "menu",
+    "Will it rain in Bengaluru tomorrow?"
+  ]
+}

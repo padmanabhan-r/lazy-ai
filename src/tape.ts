@@ -16,6 +16,8 @@ export interface TapeScreen {
    * answer), "text" (any free text), or "~pattern" (free text matching a pattern).
    */
   on?: Record<string, Edge>;
+  /** What the model looked up when it wrote this screen, as the app shows it. */
+  lookups?: string[];
 }
 
 export interface Tape {

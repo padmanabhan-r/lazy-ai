@@ -51,7 +51,7 @@ export class ReplayBrain implements Brain {
 
     if (turn.kind === "start") {
       memo.at = this.tape.start;
-      return { text: this.screen(memo.at, vars) };
+      return this.reply(memo.at, vars);
     }
     const here = this.tape.screens[memo.at ?? ""];
     if (!here) {
@@ -79,7 +79,12 @@ export class ReplayBrain implements Brain {
     if (set) Object.assign(vars, set);
     for (const [k, n] of Object.entries(add ?? {})) vars[k] = (Number(vars[k]) || 0) + n;
     memo.at = to;
-    return { text: this.screen(to, vars) };
+    return this.reply(to, vars);
+  }
+
+  private reply(id: string, vars: Record<string, unknown>): BrainReply {
+    const lookups = this.tape.screens[id]?.lookups;
+    return lookups?.length ? { text: this.screen(id, vars), lookups } : { text: this.screen(id, vars) };
   }
 
   private screen(id: string, vars: Record<string, unknown>): string {

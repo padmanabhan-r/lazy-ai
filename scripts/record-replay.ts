@@ -13,6 +13,7 @@ import { Engine } from "../src/engine";
 import { RateLimiter } from "../src/limits";
 import { render } from "../src/render";
 import { SAMPLE_TAPE, type Tape } from "../src/tape";
+import { defaultTools } from "../src/tools";
 
 if (!process.env.NEBIUS_API_KEY) {
   console.error("Set NEBIUS_API_KEY in .env first.");
@@ -20,7 +21,12 @@ if (!process.env.NEBIUS_API_KEY) {
 }
 
 const script = process.argv.slice(2).length ? process.argv.slice(2) : SAMPLE_TAPE.script;
-const nebius = new NebiusBrain({ apiKey: process.env.NEBIUS_API_KEY, model: process.env.AI_MODEL || DEFAULT_MODEL });
+// Recorded as the app sees it, with the same tools, so a looked-up answer carries its real facts and sources.
+const nebius = new NebiusBrain({
+  apiKey: process.env.NEBIUS_API_KEY,
+  model: process.env.AI_MODEL || DEFAULT_MODEL,
+  tools: defaultTools({ tavilyKey: process.env.TAVILY_API_KEY || undefined }),
+});
 
 const tape: Tape = { name: `Recorded ${new Date().toISOString()}`, start: "s1", screens: {}, script };
 let count = 0;
@@ -31,26 +37,30 @@ const recorder: Brain = {
   name: "recorder",
   live: true,
   async write(req: BrainRequest): Promise<BrainReply> {
+    // Every "menu" leads back to the one home screen: the replay always starts over there.
+    if (req.turn.kind === "start" && count > 0) {
+      at = tape.start;
+      console.log(`> ${req.turn.text}  ->  ${at}`);
+      return { text: tape.screens[at]!.lang };
+    }
     const reply = await nebius.write(req);
-    const r = render(reply.text, "sms");
+    const r = render(reply.text, "web");
     if (!r.drawn) return reply; // The engine will ask again; only drawn screens are kept.
     const id = `s${++count}`;
-    tape.screens[id] = { lang: r.source, on: {} };
+    tape.screens[id] = { lang: r.source, on: {}, ...(reply.lookups?.length ? { lookups: reply.lookups } : {}) };
     const t = req.turn;
     const key = t.kind === "start" ? null : t.kind === "pick" ? String(t.n) : t.kind === "confirm" ? (t.yes ? "yes" : "no") : t.kind === "form" ? "form" : "text";
-    if (t.kind === "start") {
-      if (count === 1) tape.start = id;
-      else tape.screens[at!]!.on!["~^(menu|restart|start over|home)$"] = id;
-    } else if (at && key) tape.screens[at]!.on![key] = id;
+    if (t.kind === "start") tape.start = id;
+    else if (at && key) tape.screens[at]!.on![key] = id;
     at = id;
     console.log(`> ${t.kind === "text" || t.kind === "start" ? t.text : key}  ->  ${id}${r.valid ? "" : "  (with problems: " + r.errors.join("; ") + ")"}`);
     return reply;
   },
 };
 
-const engine = new Engine({ brain: recorder, limiter: new RateLimiter([{ ms: 60_000, max: 1000 }]) });
+const engine = new Engine({ brain: Object.assign(recorder, { toolNames: nebius.toolNames }), limiter: new RateLimiter([{ ms: 60_000, max: 1000 }]) });
 for (const text of script) {
-  const out = await engine.handle({ channel: "sms", from: "recorder", text });
+  const out = await engine.handle({ channel: "web", from: "recorder", text });
   if (out.source === "form") console.log(`> ${text}  (form)`);
   if (out.source === "error") console.log(`> ${text}  failed: ${out.messages.join(" ")}`);
 }
