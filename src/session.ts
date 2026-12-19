@@ -20,6 +20,8 @@ export interface Session {
   form?: FormState;
   /** Scratch space for whatever writes the screens (the replay keeps its place here). */
   memo: Record<string, unknown>;
+  /** The language the person reads, when their channel said. */
+  locale?: string;
   /** A model answer is being written: a second text waits for it. */
   busy: boolean;
 }

@@ -21,6 +21,8 @@ export interface Inbound {
   /** The sender's address on its channel: a phone number, "whatsapp:+1...", a Telegram chat id, a browser id. */
   from: string;
   text: string;
+  /** The language the person reads, as BCP 47 ("hi", "kn", "en-IN"), when the channel knows it. */
+  locale?: string;
 }
 
 export type Source = "screen" | "form" | "local" | "limited" | "busy" | "error";
@@ -99,6 +101,7 @@ export class Engine {
     if (!text) return this.local(msg.channel, "Lazy AI reads text only. Text MENU to start.", "local");
 
     const session = this.sessions.get(msg.from);
+    if (msg.locale) session.locale = msg.locale;
     if (session.busy) return this.local(msg.channel, BUSY, "busy");
 
     const out = await this.respond(session, msg.channel, text);
@@ -158,7 +161,7 @@ export class Engine {
 
   /** Asks the brain for the next screen, renders it, and moves the session onto it. */
   private async ask(session: Session, channel: Channel, turn: Turn): Promise<Outbound> {
-    const prompt = describeTurn(turn, channel);
+    const prompt = describeTurn(turn, channel, session.locale);
     session.busy = true;
     try {
       let rendered: Rendered | undefined;

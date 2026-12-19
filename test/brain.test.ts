@@ -59,3 +59,10 @@ describe("describeTurn", () => {
     expect(describeTurn({ kind: "start", text: "hi" }, "telegram")).toBe('A new conversation (via Telegram). Their first text: "hi"');
   });
 });
+
+describe("the person's language", () => {
+  it("tells the model which language the person reads", () => {
+    expect(describeTurn({ kind: "start", text: "hi" }, "telegram", "hi")).toMatch(/The person reads Hindi\. Write everything in Hindi/);
+    expect(describeTurn({ kind: "start", text: "hi" }, "telegram")).not.toMatch(/The person reads/);
+  });
+});

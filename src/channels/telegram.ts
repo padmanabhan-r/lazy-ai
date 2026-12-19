@@ -71,7 +71,7 @@ export function registerTelegram(app: FastifyInstance, engine: Engine, opts: Tel
     if (opts.secret && !secretMatches(opts.secret, req.headers["x-telegram-bot-api-secret-token"])) {
       return reply.code(403).send({ ok: false });
     }
-    const update = (req.body ?? {}) as { message?: { chat?: { id?: number }; text?: string } };
+    const update = (req.body ?? {}) as { message?: { chat?: { id?: number }; from?: { language_code?: string }; text?: string } };
     const msg = update.message;
     const chatId = msg?.chat?.id;
     // Answer Telegram at once; the reply goes out as its own call when it is ready.
@@ -83,7 +83,8 @@ export function registerTelegram(app: FastifyInstance, engine: Engine, opts: Tel
     const work = (async () => {
       try {
         await callTelegram(opts, "sendChatAction", { chat_id: chatId, action: "typing" }).catch(() => undefined);
-        const out = await engine.handle({ channel: "telegram", from, text });
+        const locale = msg?.from?.language_code || undefined;
+        const out = await engine.handle({ channel: "telegram", from, text, locale });
         for (const m of telegramMessages(chatId, out.messages, out.buttons)) {
           const res = await callTelegram(opts, "sendMessage", m);
           // If the markup was refused, send the same words plainly rather than nothing.

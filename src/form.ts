@@ -86,8 +86,10 @@ export function askField(form: FormState, style: Style): string {
   if (field.kind === "pick" && field.options) {
     field.options.forEach((o, i) => lines.push(`${i + 1}) ${style.text(o)}`));
   }
-  const hint = field.kind === "pick" ? "Reply with a number" : HINTS[field.kind];
-  const extras = [hint, field.optional ? "SKIP to leave it out" : "", form.index > 0 ? "BACK to change the last answer" : ""].filter(Boolean);
+  const hint = field.hint ?? (field.kind === "pick" ? "Reply with a number" : HINTS[field.kind]);
+  // The app draws Skip and Back as buttons; only a typed channel needs the words.
+  const typed = style.channel !== "web";
+  const extras = [hint, typed && field.optional ? "SKIP to leave it out" : "", typed && form.index > 0 ? "BACK to change the last answer" : ""].filter(Boolean);
   if (extras.length) lines.push(style.text(extras.join(". ")));
   return lines.join("\n");
 }

@@ -43,7 +43,8 @@ export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
   }));
 
   app.post("/api/phone", async (req, reply) => {
-    const body = (req.body ?? {}) as { id?: unknown; text?: unknown; mode?: unknown };
+    const body = (req.body ?? {}) as { id?: unknown; text?: unknown; mode?: unknown; locale?: unknown };
+    const locale = typeof body.locale === "string" && /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(body.locale) ? body.locale : undefined;
     const id = typeof body.id === "string" && ID.test(body.id) ? body.id : null;
     if (!id || typeof body.text !== "string") return reply.code(400).send({ error: "Send { id, text, mode }" });
     const wantLive = body.mode === "live";
@@ -53,7 +54,7 @@ export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
       return reply.code(429).send({ error: "That's a lot of live texts from here. Try the sample, or come back in an hour." });
     }
     const engine = wantLive ? opts.live! : opts.sample;
-    const out = await engine.handle({ channel: "web", from: `web:${wantLive ? "live" : "sample"}:${id}`, text: body.text });
+    const out = await engine.handle({ channel: "web", from: `web:${wantLive ? "live" : "sample"}:${id}`, text: body.text, locale });
     if (wantLive && (out.source === "screen" || out.source === "error")) perAddress.hit(req.ip);
     return {
       ...out,

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { askField, readAnswer, startForm, stepForm } from "../src/form";
 import { readNumber, readYesNo, wordsToNumber } from "../src/words";
 import { styleFor } from "../src/style";
+import { render } from "../src/render";
 import type { FieldSpec } from "../src/library";
 
 const sms = styleFor("sms");
@@ -82,5 +83,24 @@ describe("form fields", () => {
     expect(stepForm(form, "back", sms)).toEqual({ done: false, reply: "(1/2) How much?\nAn amount, like 24.50" });
     stepForm(form, "45", sms);
     expect(stepForm(form, "aisle", sms)).toEqual({ done: true, values: { total: 45, seat: "Aisle" } });
+  });
+
+  it("uses a field's own hint instead of the English one", () => {
+    const form = startForm({ fields: [{ name: "total", question: "बिल कितने का था?", kind: "money", hint: "जैसे 1200" }] });
+    const asked = askField(form, sms);
+    expect(asked).toContain("जैसे 1200");
+    expect(asked).not.toContain("An amount, like 24.50");
+  });
+
+  it("reads a hint the model wrote on a Field", () => {
+    const r = render(`root = Sms([f])\nf = Form([a, b])\na = Field("total", "बिल?", "money", null, null, "जैसे 1200")\nb = Field("people", "कितने लोग?", "number")`, "web");
+    expect(r.interaction.form?.fields[0]?.hint).toBe("जैसे 1200");
+  });
+
+  it("names BACK and SKIP only where they are typed, not in the app", () => {
+    const form = startForm({ fields: [{ name: "a", question: "A?", kind: "number" }, { name: "b", question: "B?", kind: "text", optional: true }] });
+    stepForm(form, "1", sms);
+    expect(askField(form, sms)).toMatch(/SKIP to leave it out. BACK to change the last answer/);
+    expect(askField(form, styleFor("web"))).not.toMatch(/SKIP|BACK/);
   });
 });

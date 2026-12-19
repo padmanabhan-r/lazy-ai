@@ -205,4 +205,29 @@ describe("the web phone", () => {
     const res = await app.inject({ method: "GET", url: "/ip", headers: { "x-forwarded-for": "1.1.1.1, 2.2.2.2" } });
     expect(res.json().ip).toBe("2.2.2.2");
   });
+
+  it("passes the app's chosen language to the engine", async () => {
+    const live = new Engine({ brain: new FakeBrain([HOME]), limiter: open() });
+    const seen: unknown[] = [];
+    const handle = live.handle.bind(live);
+    live.handle = async (m) => (seen.push(m), handle(m));
+    const app = await buildApp({ phones: live, sample: sampleEngine(), live, page: false });
+    await app.inject({ method: "POST", url: "/api/phone", payload: { id: "browser-tab-1", text: "hi", mode: "live", locale: "kn" } });
+    expect(seen[0]).toMatchObject({ locale: "kn" });
+  });
+});
+
+describe("Telegram's language", () => {
+  it("language_code reaches the engine", async () => {
+    const engine = sampleEngine();
+    const seen: unknown[] = [];
+    const handle = engine.handle.bind(engine);
+    engine.handle = async (m) => (seen.push(m), handle(m));
+    const rec = recorder();
+    const jobs: Promise<void>[] = [];
+    const app = await buildApp({ phones: engine, sample: sampleEngine(), telegram: { token: "1:A", fetch: rec.fn, track: (w) => jobs.push(w) }, page: false });
+    await app.inject({ method: "POST", url: "/telegram/webhook", payload: { update_id: 1, message: { message_id: 1, chat: { id: 7 }, from: { id: 7, language_code: "hi" }, text: "hi" } } });
+    await Promise.all(jobs);
+    expect(seen[0]).toMatchObject({ locale: "hi" });
+  });
 });

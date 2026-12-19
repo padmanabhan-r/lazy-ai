@@ -183,4 +183,10 @@ f = Form([Field("total", "How much?", "money"), Field("who", "Who paid?", "pick"
     expect(r.valid).toBe(false);
     expect(r.errors.length).toBeGreaterThan(0);
   });
+
+  it("writes rupees with Indian grouping", () => {
+    const r = render(`root = Sms([a, b])\na = Fact("Total", @Money(110000, "Rs "))\nb = Fact("Each", @Money(1234567.5, "₹"))`, "telegram");
+    expect(r.text).toContain("Rs 1,10,000.00");
+    expect(r.text).toContain("₹12,34,567.50");
+  });
 });

@@ -48,8 +48,25 @@ const CHANNEL_WORDS: Record<Channel, string> = {
 };
 
 /** The turn as the model reads it. */
-export function describeTurn(turn: Turn, channel: Channel): string {
-  const via = `(via ${CHANNEL_WORDS[channel]})`;
+export function describeTurn(turn: Turn, channel: Channel, locale?: string): string {
+  const said = turnWords(turn, `(via ${CHANNEL_WORDS[channel]})`);
+  const lang = languageName(locale);
+  return lang ? `${said}\nThe person reads ${lang}. Write everything in ${lang}, button labels and Field hints included.` : said;
+}
+
+/** "hi" is Hindi, "kn-IN" is Kannada; undefined for English or anything unreadable. */
+export function languageName(locale?: string): string | undefined {
+  if (!locale) return undefined;
+  try {
+    const base = new Intl.Locale(locale).language;
+    if (base === "en") return undefined;
+    return new Intl.DisplayNames(["en"], { type: "language" }).of(base) ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function turnWords(turn: Turn, via: string): string {
   switch (turn.kind) {
     case "start":
       return `A new conversation ${via}. Their first text: ${JSON.stringify(turn.text)}`;

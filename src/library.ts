@@ -26,6 +26,8 @@ export interface FieldSpec {
   kind: FieldKind;
   options?: string[];
   optional?: boolean;
+  /** How to answer, in the person's language; replaces the built-in English hint. */
+  hint?: string;
 }
 
 export interface FormSpec {
@@ -246,13 +248,14 @@ export const FIELD_KINDS = ["text", "number", "money", "percent", "yesno", "pick
 const Field = defineComponent({
   name: "Field",
   description:
-    'One question of a Form. name is a short key for the answer. kind: "text", "number", "money", "percent", "yesno", "pick" (give options), "date" or "time". optional fields can be skipped.',
+    'One question of a Form. name is a short key for the answer. kind: "text", "number", "money", "percent", "yesno", "pick" (give options), "date" or "time". optional fields can be skipped. hint is a few words on how to answer, in the person\'s language, e.g. "जैसे 1200"; leave it out in English.',
   props: z.object({
     name: z.string(),
     question: z.string(),
     kind: z.enum(FIELD_KINDS).optional(),
     options: z.array(z.string()).optional(),
     optional: z.boolean().optional(),
+    hint: z.string().optional(),
   }),
   component: (() => null) as Draw<unknown>,
 });
@@ -275,6 +278,7 @@ const Form = defineComponent({
         kind: kind === "pick" && !options?.length ? "text" : kind,
         options,
         optional: p.optional === true,
+        hint: str(p.hint) || undefined,
       });
     }
     if (!specs.length) return null;
@@ -300,14 +304,15 @@ const functions = [
   }),
   defineFunction({
     name: "Money",
-    description: 'An amount written as money with two decimals, e.g. @Money(12.5) is "$12.50"; symbol defaults to "$"',
+    description: 'An amount written as money with two decimals, e.g. @Money(12.5) is "$12.50"; symbol defaults to "$". With "Rs " or "₹" it groups the Indian way: @Money(110000, "Rs ") is "Rs 1,10,000.00"',
     params: z.object({ amount: num, symbol: z.string().optional() }),
     returns: z.string(),
     fn: ({ amount, symbol }) => {
       if (!Number.isFinite(amount)) return "?";
       const s = symbol ?? "$";
       const sign = amount < 0 ? "-" : "";
-      const body = Math.abs(round(amount, 2)).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const indian = /^(rs\.?|₹|inr)$/i.test(s.trim());
+      const body = Math.abs(round(amount, 2)).toLocaleString(indian ? "en-IN" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       return `${sign}${s}${body}`;
     },
   }),
