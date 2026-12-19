@@ -1,15 +1,44 @@
 :root {
-  --bg: #16110e;
-  --bg-2: #1f1814;
-  --line: #3a2c24;
-  --ink: #f6ece4;
-  --ink-2: #c9b6a8;
-  --ink-3: #8e7a6c;
-  --ember: #ff6a2b;
-  --ember-2: #ff8a3d;
-  --flame: #e5392b;
-  --bubble-in: #2b211b;
-  --screen: #0f0b09;
+  /* Brick phone: a charcoal plastic body around a green-grey backlit LCD. */
+  /* Page */
+  --bg: #17191b;
+  --bg-2: #202326;
+  --line: #34383c;
+  --ink: #e8ebe4;
+  --ink-2: #aeb3aa;
+  --ink-3: #7b8078;
+  --glow-1: rgba(170, 196, 120, 0.10);
+  --glow-2: rgba(120, 140, 100, 0.06);
+  /* Accent: page buttons, the kicker, keywords. LCD green. */
+  --accent: #b4c98a;
+  --accent-2: #c5d99c;
+  --accent-text: #b4c98a;
+  --on-accent: #1c2414;
+  --good: #9fd38a;
+  --bad: #ff8f8f;
+  /* The phone body */
+  --device-1: #2b2f33;
+  --device-2: #16181a;
+  --device-edge: #3e4348;
+  --device-ring: rgba(180, 201, 138, 0.04);
+  --speaker: #0a0b0c;
+  /* The LCD screen */
+  --screen: #b2c08c;
+  --bar: #a6b581;
+  --bar-line: #8d9c6a;
+  --field: #bccb96;
+  --bubble-in: #a2b27c;
+  --on-bubble-in: #1d2614;
+  --screen-ink: #1d2614;
+  --screen-ink-3: #4f5c3c;
+  --out-bubble: #27311c;
+  --on-out-bubble: #c2d29a;
+  /* OpenUI Lang panel */
+  --code-bg: #101213;
+  --code-ink: #aeb3aa;
+  --code-k: #b4c98a;
+  --code-s: #d9d2a6;
+  --code-a: #8fc7c0;
   --radius: 14px;
   color-scheme: dark;
 }
@@ -20,8 +49,8 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(1200px 600px at 70% -10%, rgba(255, 106, 43, 0.14), transparent 60%),
-    radial-gradient(800px 500px at 0% 110%, rgba(229, 57, 43, 0.10), transparent 60%),
+    radial-gradient(1200px 600px at 70% -10%, var(--glow-1), transparent 60%),
+    radial-gradient(800px 500px at 0% 110%, var(--glow-2), transparent 60%),
     var(--bg);
   color: var(--ink);
   font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -39,7 +68,7 @@ body {
 
 .kicker {
   margin: 0 0 12px;
-  color: var(--ember);
+  color: var(--accent-text);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -54,7 +83,7 @@ h1 {
 }
 
 .lede { margin: 0 0 14px; color: var(--ink-2); max-width: 34ch; }
-.lede strong { color: var(--ember-2); }
+.lede strong { color: var(--accent-text); }
 .quiet { color: var(--ink-3); font-size: 15px; }
 
 .controls { display: flex; gap: 10px; margin: 26px 0 18px; flex-wrap: wrap; }
@@ -70,34 +99,34 @@ button {
   cursor: pointer;
   transition: background 120ms, border-color 120ms, transform 80ms;
 }
-button:hover { border-color: var(--ember); }
+button:hover { border-color: var(--accent); }
 button:active { transform: translateY(1px); }
-button:focus-visible, input:focus-visible { outline: 2px solid var(--ember-2); outline-offset: 2px; }
-button.primary { background: var(--ember); border-color: var(--ember); color: #1b0f08; font-weight: 650; }
-button.primary:hover { background: var(--ember-2); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 650; }
+button.primary:hover { background: var(--accent-2); }
 button[disabled] { opacity: 0.5; cursor: default; }
 
 .mode { display: grid; gap: 8px; font-size: 15px; color: var(--ink-2); }
 .mode label { display: flex; gap: 8px; align-items: baseline; cursor: pointer; }
 .mode label span { color: var(--ink-3); font-size: 13px; }
 .mode label.off { opacity: 0.5; cursor: not-allowed; }
-.mode input { accent-color: var(--ember); }
+.mode input { accent-color: var(--accent); }
 
 .reach { margin-top: 24px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); font-size: 14px; color: var(--ink-2); }
 .reach h3 { margin: 0 0 6px; font-size: 13px; color: var(--ink); letter-spacing: 0.04em; text-transform: uppercase; }
 .reach p { margin: 4px 0; }
-.reach code { color: var(--ember-2); }
+.reach code { color: var(--accent-text); }
 
 /* The phone: a small, plain handset. The screen is the point. */
 .device {
   width: 340px;
   padding: 18px 12px 22px;
   border-radius: 34px;
-  background: linear-gradient(160deg, #2c221c, #1a1411 60%);
-  border: 1px solid #4a372c;
-  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8), 0 0 0 6px rgba(255, 106, 43, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background: linear-gradient(160deg, var(--device-1), var(--device-2) 60%);
+  border: 1px solid var(--device-edge);
+  box-shadow: 0 40px 80px -30px var(--shadow, rgba(0, 0, 0, 0.8)), 0 0 0 6px var(--device-ring), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
-.speaker { width: 54px; height: 5px; border-radius: 4px; background: #0c0907; margin: 0 auto 14px; }
+.speaker { width: 54px; height: 5px; border-radius: 4px; background: var(--speaker); margin: 0 auto 14px; }
 .screen {
   height: 560px;
   display: flex;
@@ -105,58 +134,59 @@ button[disabled] { opacity: 0.5; cursor: default; }
   border-radius: 22px;
   background: var(--screen);
   overflow: hidden;
-  border: 1px solid #000;
+  border: 1px solid var(--device-edge);
 }
 
-.thread-head { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-bottom: 1px solid #241b16; background: #140f0c; }
-.thread-head strong { display: block; font-size: 15px; }
-.thread-head span#thread-sub { font-size: 12px; color: var(--ink-3); }
-.avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--ember); color: #1b0f08; font-weight: 800; font-size: 14px; }
+.thread-head { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--bar-line); background: var(--bar); }
+.thread-head strong { display: block; font-size: 15px; color: var(--screen-ink); }
+.thread-head span#thread-sub { font-size: 12px; color: var(--screen-ink-3); }
+.avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--out-bubble); color: var(--on-out-bubble); font-weight: 800; font-size: 14px; }
 
 .thread { list-style: none; margin: 0; padding: 14px 12px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth; }
 .thread li { max-width: 94%; display: flex; flex-direction: column; }
 .thread li.in { align-self: flex-start; }
 .thread li.out { align-self: flex-end; align-items: flex-end; }
 .bubble { padding: 8px 11px; border-radius: 16px; white-space: pre-wrap; word-wrap: break-word; font-size: 12.5px; line-height: 1.4; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-.in .bubble { background: var(--bubble-in); color: var(--ink); border-bottom-left-radius: 5px; }
-.out .bubble { background: var(--ember); color: #1b0f08; border-bottom-right-radius: 5px; font-family: inherit; font-size: 14px; }
-.meta { font-size: 10.5px; color: var(--ink-3); margin: 3px 6px 0; }
-.note { align-self: center !important; max-width: 92% !important; font-size: 12px; color: var(--ink-3); text-align: center; }
-.typing .bubble { color: var(--ink-3); }
+.in .bubble { background: var(--bubble-in); color: var(--on-bubble-in); border-bottom-left-radius: 5px; }
+.out .bubble { background: var(--out-bubble); color: var(--on-out-bubble); border-bottom-right-radius: 5px; font-family: inherit; font-size: 14px; }
+.meta { font-size: 10.5px; color: var(--screen-ink-3); margin: 3px 6px 0; }
+.note { align-self: center !important; max-width: 92% !important; font-size: 12px; color: var(--screen-ink-3); text-align: center; }
+.typing .bubble { color: var(--screen-ink-3); }
 .typing .bubble::after { content: "..."; animation: dots 1s steps(3) infinite; display: inline-block; width: 0; overflow: hidden; vertical-align: bottom; }
 @keyframes dots { to { width: 1.2em; } }
 
 .chips { display: flex; gap: 6px; padding: 0 10px 8px; overflow-x: auto; scrollbar-width: none; }
-.chips button { flex: none; font-size: 12.5px; padding: 6px 11px; background: #1d1612; white-space: nowrap; }
+.chips button { flex: none; font-size: 12.5px; padding: 6px 11px; background: var(--field); border-color: var(--bar-line); white-space: nowrap; color: var(--screen-ink); }
 
-.compose { display: flex; gap: 6px; padding: 8px 10px 10px; border-top: 1px solid #241b16; background: #140f0c; }
-.compose input { flex: 1; min-width: 0; font: inherit; font-size: 14px; color: var(--ink); background: #1d1612; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
-.compose button { padding: 8px 14px; background: var(--ember); color: #1b0f08; border-color: var(--ember); font-weight: 650; }
+.compose { display: flex; gap: 6px; padding: 8px 10px 10px; border-top: 1px solid var(--bar-line); background: var(--bar); }
+.compose input::placeholder { color: var(--screen-ink-3); }
+.compose input { flex: 1; min-width: 0; font: inherit; font-size: 14px; color: var(--screen-ink); background: var(--field); border: 1px solid var(--bar-line); border-radius: 999px; padding: 8px 14px; }
+.compose button { padding: 8px 14px; background: var(--out-bubble); color: var(--on-out-bubble); border-color: var(--out-bubble); font-weight: 650; }
 
 .hood { min-width: 0; }
 .hood-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 8px; }
 .hood-head + .lang + .hood-head { margin-top: 22px; }
 .hood h2 { margin: 0; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
 .status { font-size: 12px; color: var(--ink-3); }
-.status.good { color: #8fd18a; }
-.status.bad { color: var(--flame); }
+.status.good { color: var(--good); }
+.status.bad { color: var(--bad); }
 .lang {
   margin: 0;
   padding: 14px 16px;
   min-height: 220px;
   max-height: 380px;
   overflow: auto;
-  background: #0f0b09;
+  background: var(--code-bg);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   font: 12.5px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  color: var(--ink-2);
+  color: var(--code-ink);
   white-space: pre-wrap;
   word-break: break-word;
 }
-.lang .k { color: var(--ember-2); }
-.lang .s { color: #e8c39e; }
-.lang .a { color: #f08a7a; }
+.lang .k { color: var(--code-k); }
+.lang .s { color: var(--code-s); }
+.lang .a { color: var(--code-a); }
 .why { color: var(--ink-3); font-size: 14px; margin: 0; max-width: 46ch; }
 
 @media (max-width: 1080px) {

@@ -6,16 +6,16 @@
 
 **Apps for any phone, by text message.**
 
-[![Set up and run](https://img.shields.io/badge/Set_up_and_run-SETUP.md-ff6a2b?style=for-the-badge&logo=gnubash&logoColor=white)](SETUP.md)
-[![Try it without a phone](https://img.shields.io/badge/Try_it-without_a_phone-c9b6a8?style=for-the-badge&logo=googlechrome&logoColor=16110e)](#try-it-without-a-phone)
-[![Build log](https://img.shields.io/badge/Build_log-devlog.md-3a2c24?style=for-the-badge&logo=readthedocs&logoColor=white)](devlog.md)
+[![Set up and run](https://img.shields.io/badge/Set_up_and_run-SETUP.md-b4c98a?style=for-the-badge&logo=gnubash&logoColor=1c2414)](SETUP.md)
+[![Try it without a phone](https://img.shields.io/badge/Try_it-without_a_phone-aeb3aa?style=for-the-badge&logo=googlechrome&logoColor=17191b)](#try-it-without-a-phone)
+[![Build log](https://img.shields.io/badge/Build_log-devlog.md-34383c?style=for-the-badge&logo=readthedocs&logoColor=white)](devlog.md)
 
-[![Burn The Chat](https://img.shields.io/badge/Burn_The_Chat-OpenUI_buildathon-ff6a2b?style=flat-square&labelColor=16110e)](https://www.burnthechat.com/)
-![Track](https://img.shields.io/badge/track-Wildcard-ff8a3d?style=flat-square&labelColor=16110e)
-![Renders](https://img.shields.io/badge/renders-OpenUI_Lang-f6ece4?style=flat-square&labelColor=16110e)
-![Channels](https://img.shields.io/badge/channels-SMS_%C2%B7_WhatsApp_%C2%B7_Telegram_%C2%B7_web-c9b6a8?style=flat-square&labelColor=16110e)
-![Tests](https://img.shields.io/badge/tests-125_passing-3fb950?style=flat-square&labelColor=16110e)
-[![License](https://img.shields.io/badge/license-MIT-8e7a6c?style=flat-square&labelColor=16110e)](LICENSE)
+[![Burn The Chat](https://img.shields.io/badge/Burn_The_Chat-OpenUI_buildathon-b4c98a?style=flat-square&labelColor=17191b)](https://www.burnthechat.com/)
+![Track](https://img.shields.io/badge/track-Wildcard-c5d99c?style=flat-square&labelColor=17191b)
+![Renders](https://img.shields.io/badge/renders-OpenUI_Lang-e8ebe4?style=flat-square&labelColor=17191b)
+![Channels](https://img.shields.io/badge/channels-SMS_%C2%B7_WhatsApp_%C2%B7_Telegram_%C2%B7_web-aeb3aa?style=flat-square&labelColor=17191b)
+![Tests](https://img.shields.io/badge/tests-125_passing-3fb950?style=flat-square&labelColor=17191b)
+[![License](https://img.shields.io/badge/license-MIT-7b8078?style=flat-square&labelColor=17191b)](LICENSE)
 
 <table align="center">
 <tr>
@@ -47,11 +47,11 @@
 </tr>
 </table>
 
-![Node](https://img.shields.io/badge/Node-22+-5fa04e?style=flat-square&logo=nodedotjs&logoColor=white&labelColor=16110e)
-![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?style=flat-square&logo=typescript&logoColor=white&labelColor=16110e)
-![Fastify](https://img.shields.io/badge/Fastify-5-f6ece4?style=flat-square&logo=fastify&logoColor=white&labelColor=16110e)
-![Vitest](https://img.shields.io/badge/Vitest-5-6e9f18?style=flat-square&logo=vitest&logoColor=white&labelColor=16110e)
-![Zod](https://img.shields.io/badge/Zod-4-3e67b1?style=flat-square&logo=zod&logoColor=white&labelColor=16110e)
+![Node](https://img.shields.io/badge/Node-22+-5fa04e?style=flat-square&logo=nodedotjs&logoColor=white&labelColor=17191b)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?style=flat-square&logo=typescript&logoColor=white&labelColor=17191b)
+![Fastify](https://img.shields.io/badge/Fastify-5-e8ebe4?style=flat-square&logo=fastify&logoColor=white&labelColor=17191b)
+![Vitest](https://img.shields.io/badge/Vitest-5-6e9f18?style=flat-square&logo=vitest&logoColor=white&labelColor=17191b)
+![Zod](https://img.shields.io/badge/Zod-4-3e67b1?style=flat-square&logo=zod&logoColor=white&labelColor=17191b)
 
 </div>
 
