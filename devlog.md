@@ -4,7 +4,7 @@
 - **Event:** Burn The Chat, the OpenUI buildathon
 - **What it does:** AI for people too lazy to prompt: every answer is an app screen the AI writes in OpenUI Lang, with big numbered choices to tap, so you never have to write a prompt.
 - **Problem:** A chat box asks you to know what to type. Many people who would gain the most from AI never get past that empty box.
-- **Status:** deployed
+- **Status:** submitted to Burn The Chat on 19 December 2026; in review
 - **Live app:** https://lazy-ai-production-e4afb6f0.up.railway.app
 - **Demo:** https://youtu.be/wf_CIvLdPiQ (1:20)
 - **Repo:** https://github.com/padmanabhan-r/lazy-ai
@@ -13,7 +13,7 @@
 - **Auth:** none
 - **External services:** Nebius Token Factory, Tavily (web search), Open-Meteo (weather). Twilio and Telegram code is kept but off unless configured
 - **AI models (product):** `deepseek-ai/DeepSeek-V4.1-Flash-1017` on Nebius Token Factory writes each screen in OpenUI Lang and calls the tools; `google/gemma-3-27b-it` on Nebius reads photos
-- **Track:** Application (confirmed on the form at submission)
+- **Track:** Application
 - **OpenUI packages used:** `@openuidev/lang-core` 1.3.0 (`createLibrary`, `defineComponent`, `defineFunction`, `defineAction`, `createParser`, `evaluateRoot`, `generateSystemPrompt`)
 - **Model (Nebius):** `deepseek-ai/DeepSeek-V4.1-Flash-1017`, temperature 0.3, 2500 tokens by default
 - **Credits spent:** under $0.10 of Nebius usage across every logged live run (estimated from token counts); web search within Tavily's free monthly searches
@@ -129,6 +129,14 @@ date, the time and anything local (places, money, weather) follow where the pers
 ### 2026-12-19 - v1.0.0
 The demo video is up, and the landing page, banner and README now say "It asks, you tap." The landing page gives
 the cost of a screen in cents. Released as Lazy AI 1.0.
+
+### 2026-12-19 - submitted
+Entered in Burn The Chat on the Application track, with the public repository, the demo video and the live app, and
+listed on the leaderboard. The public post that confirms the entry is
+https://x.com/limb404/status/2134270328096661851. The entry is in review while that post is checked.
+
+- **Evidence:** a fresh clone of the public repository installed and started with no keys, and served the app on its
+  recorded sample.
 
 ## Known limitations
 - Conversations live in memory, so a restart forgets them.
