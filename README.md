@@ -1,11 +1,12 @@
 <div align="center">
 
-<img src="assets/banner.jpg" width="100%" alt="Lazy AI: AI for people too lazy to prompt. It asks, you press 2. On the left, the headline. In the middle, the OpenUI Lang the AI wrote for a 'What can I cook?' screen. On the right, a phone showing that screen with big numbered choices." />
+<img src="assets/banner.jpg" width="100%" alt="Lazy AI: AI for people too lazy to prompt. It asks, you tap. On the left, the headline. In the middle, the OpenUI Lang the AI wrote for a 'What can I cook?' screen. On the right, a phone showing that screen with big numbered choices." />
 
 # Lazy AI
 
-**AI for people too lazy to prompt. It asks, you press 2.**
+**AI for people too lazy to prompt. It asks, you tap.**
 
+[![Watch the demo](https://img.shields.io/badge/Watch_the_demo-1:20-c8281c?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/wf_CIvLdPiQ)
 [![Open the app](https://img.shields.io/badge/Open_the_app-live-f9c80e?style=for-the-badge&logo=googlechrome&logoColor=0b0b0b)](https://lazy-ai-production-e4afb6f0.up.railway.app/app/)
 [![See the OpenUI](https://img.shields.io/badge/See_the_OpenUI-landing_page-0b0b0b?style=for-the-badge&logo=htmx&logoColor=white)](https://lazy-ai-production-e4afb6f0.up.railway.app/)
 [![Set up and run](https://img.shields.io/badge/Set_up_and_run-SETUP.md-474744?style=for-the-badge&logo=gnubash&logoColor=white)](SETUP.md)
@@ -47,14 +48,14 @@
 
 </div>
 
-Your mother wants to know if it will rain in Mysuru tomorrow. Your uncle has a bill he can't make sense of. Your
-neighbour needs a message for her boss, because she's sick today.
+Mom wants to know if it will rain tomorrow. Dad has a bill he can't make sense of. Grandpa needs a message for his
+landlord, because the kitchen tap is leaking again.
 
 None of them will type a prompt. Most of them never will. A blank box with a blinking cursor asks you to know what
 to say, how to say it, and what the AI can do. That's a lot to ask of someone who just wants an answer.
 
-Lazy AI turns it around. **It asks, and you press a number.** Every answer arrives as a small screen: a title, a few
-facts, a card, and big numbered choices for what you'd want next. Tap 2. Or show it a photo. Or say it out loud.
+Lazy AI turns it around. **It asks, and you tap.** Every answer arrives as a small screen: a title, a few
+facts, a card, and big numbered choices for what you'd want next. Tap one. Or show it a photo. Or say it out loud.
 Typing is always there, and never needed.
 
 Behind every screen, the AI has written a tiny app in OpenUI Lang. Lazy AI parses it with OpenUI and draws it, one
@@ -67,6 +68,13 @@ Lazy AI is an entry in **Burn The Chat**, the OpenUI buildathon.
 tap. Or open the [landing page](https://lazy-ai-production-e4afb6f0.up.railway.app/) on a laptop to watch the
 OpenUI Lang change beside the phone as you tap. To run it yourself, `pnpm install && pnpm start` plays a recorded
 sample with no keys at all. [Set up and run](SETUP.md) has the rest.
+
+## Watch it
+
+<a href="https://youtu.be/wf_CIvLdPiQ"><img src="assets/video-thumbnail.jpg" width="720" alt="Lazy AI demo video, 1 minute 20: too lazy to prompt? It asks, you tap. A phone shows the home screen with six numbered choices." /></a>
+
+A message to a landlord in five taps, a bill read from a photo, a recipe, a bill split four ways and the live
+weather, each one its own screen.
 
 ## How it works
 

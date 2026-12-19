@@ -2,7 +2,7 @@
   "name": "lazy-ai",
   "version": "0.1.0",
   "private": true,
-  "description": "AI for people too lazy to prompt. It asks, you press 2. The AI answers in OpenUI Lang; Lazy AI draws it as an app screen you tap.",
+  "description": "AI for people too lazy to prompt. It asks, you tap. The AI answers in OpenUI Lang; Lazy AI draws it as an app screen you tap.",
   "type": "module",
   "packageManager": "pnpm@10.33.2",
   "engines": {

@@ -6,8 +6,8 @@
 - **Problem:** A chat box asks you to know what to type. Many people who would gain the most from AI never get past that empty box.
 - **Status:** deployed
 - **Live app:** https://lazy-ai-production-e4afb6f0.up.railway.app
-- **Demo:** not recorded
-- **Repo:** private
+- **Demo:** https://youtu.be/wf_CIvLdPiQ (1:20)
+- **Repo:** https://github.com/padmanabhan-r/lazy-ai
 - **Stack:** TypeScript, Node 22, Fastify 5, Zod 4, plain HTML, CSS and JavaScript for the app (an installable PWA) and the landing page
 - **Hosting:** Railway, from the repository's `Dockerfile`
 - **Auth:** none
@@ -113,6 +113,22 @@ screen offers to add Lazy AI to the home screen: Chrome's own install dialog on 
 - **Tests:** `pnpm test` ran, 178 passed. `pnpm typecheck` clean. No sideways scroll at 390, 820, 1280, 1440 and
   1600 wide, nor at 200% text.
 - **Evidence:** installed from the card on an Android phone, 19 December.
+
+### 2026-12-19 - 9ab4ad2..397bf35
+The chosen language now holds on the first screen and after Start over. Details a person can guess at, like a
+number of people or a tip, are asked as choices instead of typed fields, and English forms no longer carry Hindi
+hints. The date tool used to answer in India time for everyone; the app now sends the phone's own time zone, so the
+date, the time and anything local (places, money, weather) follow where the person is (`src/tools.ts`,
+`src/brain.ts`, `src/engine.ts`, `src/channels/web.ts`, `public/app/app.js`).
+
+- **Tests:** `pnpm test` ran, 186 passed, including a London and a New York morning and an invalid zone falling back.
+  `pnpm typecheck` clean.
+- **Evidence:** on the live app as a New York phone, "Weather and what to wear" answered for New York in °F, and a
+  bill split came out in dollars: $84 for four with a 20% tip, $25.20 each.
+
+### 2026-12-19 - v1.0.0
+The demo video is up, and the landing page, banner and README now say "It asks, you tap." The landing page gives
+the cost of a screen in cents. Released as Lazy AI 1.0.
 
 ## Known limitations
 - Conversations live in memory, so a restart forgets them.
